@@ -508,6 +508,24 @@
   const offIO = new IntersectionObserver((en) => en.forEach((e) => e.target.classList.toggle("is-off", !e.isIntersecting)), { rootMargin: "100px" });
   document.querySelectorAll("main > section, .final").forEach((n) => offIO.observe(n));
 
+
+  // Long in-page jumps: skip the fast smooth-scroll through bright sections (it flickers), jump and fade in instead.
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey) return;
+    const id = a.getAttribute("href").slice(1);
+    const t = id && document.getElementById(id);
+    if (!t) return;
+    const dist = Math.abs(t.getBoundingClientRect().top);
+    if (dist < innerHeight * 1.5) return;
+    e.preventDefault();
+    const html = document.documentElement;
+    html.style.scrollBehavior = "auto";
+    t.scrollIntoView();
+    html.style.scrollBehavior = "";
+    history.pushState(null, "", "#" + id);
+    if (!reduce) { t.classList.remove("jump-in"); void t.offsetWidth; t.classList.add("jump-in"); }
+  });
   document.querySelectorAll("[data-year]").forEach((n) => (n.textContent = new Date().getFullYear()));
   requestAnimationFrame(() => document.documentElement.classList.add("is-loaded"));
 })();

@@ -24,7 +24,7 @@
   --wrap:1180px;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth; scroll-padding-top:90px; -webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth; scroll-padding-top:90px; -webkit-text-size-adjust:100%; background:#3a1a0c; color-scheme:light}
 body{
   margin:0; font-family:var(--sans); color:var(--ink); font-size:16.5px; line-height:1.6;
   background: radial-gradient(120% 70% at 50% 0%, #d08a48 0%, #a5541e 35%, #5a2a12 75%, #3a1a0c 100%) no-repeat #3a1a0c;
@@ -140,7 +140,7 @@ svg use{pointer-events:none}
 .feel__send.is-ready{background:var(--amber-500); color:var(--brown-950); border:1px solid var(--amber-500); font-weight:600}
 
 /* MERGE: scroll scene */
-.merge{height:260vh; position:relative; background:var(--cream-50)}
+.merge{height:260vh; position:relative; background:var(--cream-50); margin-top:-34px; border-radius:34px 34px 0 0; z-index:1; box-shadow:0 -24px 50px -18px rgba(34,16,10,.55)}
 .merge__stage{position:sticky; top:0; height:100vh; height:100svh; overflow:hidden; display:flex; flex-direction:column; align-items:center; padding:96px 20px 34px}
 .merge__dial{will-change:transform; position:absolute; left:50%; top:58%; width:min(980px,150vw); aspect-ratio:1; translate:-50% -50%; pointer-events:none}
 .merge__dial line{stroke:var(--brown-700); stroke-opacity:.22; stroke-width:2}
@@ -852,3 +852,9 @@ svg use{pointer-events:none}
   .sa-nums,.sa-steps,.sa-why{margin-top:56px}
   .about__photo{max-height:560px}
 }
+
+/* smooth hand-off from hero to the first light section */
+.hero::after{content:""; position:absolute; left:0; right:0; bottom:0; height:160px; z-index:-1; pointer-events:none; background:linear-gradient(180deg, rgba(34,16,10,0), rgba(34,16,10,.55))}
+/* soft arrival after long in-page jumps */
+.jump-in{animation:jumpIn .45s var(--ease)}
+@keyframes jumpIn{from{opacity:.25}}
