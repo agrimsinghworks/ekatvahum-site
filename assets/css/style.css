@@ -982,3 +982,5 @@ button.sticky-cta{border:0; font-family:var(--sans); cursor:pointer}
   .scard__body{padding:22px 20px 24px}
   .mine{padding:18px; margin-top:60px}
 }
+#book.has-gcal{width:min(860px,100%)}
+#book.has-gcal .gcal iframe{height:calc(100vh - 230px); min-height:520px}

@@ -9,7 +9,7 @@ window.EKAT = {
      "https://calendar.app.google/AbC123xyz".
      Leave it empty ("") and the site shows its own day/time picker
      that sends the chosen slot to you on WhatsApp. */
-  calendarUrl: "",
+  calendarUrl: "https://calendar.google.com/calendar/appointments/schedules/AcZssZ2hHFHRIqPQmbxRgPWfasSmWVXyfgyOSZU3DzN5STPU_k1j8G-mUpwDwo9V65FUqMpW-bH9jPRK",
 
   // Used by the built-in picker (IST, Monday to Saturday)
   callDays: [1, 2, 3, 4, 5, 6],      // 0 = Sunday

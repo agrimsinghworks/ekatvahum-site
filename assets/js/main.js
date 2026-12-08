@@ -669,7 +669,7 @@
       if (C.calendarUrl) {
         const g = $("[data-gcal]", book);
         if (!g.firstChild) g.innerHTML = `<iframe src="${C.calendarUrl}${C.calendarUrl.includes("?") ? "&" : "?"}gv=true" title="Book a time with Agrim" loading="lazy"></iframe><a class="gcal__alt" href="${C.calendarUrl}" target="_blank" rel="noopener">Open the booking page in a new tab →</a>`;
-        g.hidden = false; $("[data-picker]", book).hidden = true;
+        g.hidden = false; $("[data-picker]", book).hidden = true; book.classList.add("has-gcal");
       } else { if (!pickDay) pickDay = slotDays()[0]; renderDays(); renderTimes(); paintBook(); }
       return open("book");
     };
