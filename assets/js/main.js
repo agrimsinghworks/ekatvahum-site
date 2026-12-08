@@ -487,7 +487,7 @@
       list.style.transform = `translate3d(0, ${(-y).toFixed(1)}px, 0)`;
       prog.style.transform = `scaleX(${p})`;
       const n = Math.min(imgs.length, Math.floor((y + scrH * 0.5) / (listH / imgs.length)) + 1);
-      if (n !== lastN) { lastN = n; nEl.textContent = n; }
+      if (n !== lastN) { lastN = n; if (nEl) nEl.textContent = n; }
       let k = 0; for (const key in HL) if (+key <= n) k = +key;
       if (k !== lastQ) {
         lastQ = k;

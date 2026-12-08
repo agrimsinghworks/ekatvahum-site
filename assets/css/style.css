@@ -643,40 +643,14 @@ svg use{pointer-events:none}
 .niche li::before{content:""; position:absolute; left:0; top:.45em; width:12px; height:7px; border-left:1.8px solid var(--amber-500); border-bottom:1.8px solid var(--amber-500); transform:rotate(-45deg)}
 .niche__cta{margin:0 26px 26px; font-weight:600; font-size:15px; text-decoration:none; display:inline-flex; gap:8px; align-items:center; padding:12px 18px; border-radius:999px; background:var(--brown-800); color:var(--cream-50); transition:gap .3s}
 .niche__cta:hover{gap:12px}
-/* app-style scenes: each flips between "before" and "after" every 7s */
-.nart{width:100%; height:auto; display:block}
-.nart text{font-family:var(--sans); font-size:11px; fill:rgba(248,236,218,.55)}
-.nart .nart__h{font-family:var(--display); font-weight:600; font-size:14px; fill:var(--cream-50)}
-.nart .nart__tiny{font-size:9.5px; fill:rgba(248,236,218,.45)}
-.nart .nart__st{font-weight:700; font-size:12px}
-.nart .nart__st--a,.nart .nart__foot--a{fill:#e8876a}
-.nart .nart__st--b,.nart .nart__foot--b{fill:#7fd19b}
-.nart .nart__foot{font-weight:600; font-size:11.5px}
-.nart__grid{stroke:rgba(255,236,214,.1); stroke-width:1; fill:none}
-.nart__zone{stroke:rgba(127,209,155,.35); stroke-width:1; stroke-dasharray:3 5; fill:none}
-.nart__st--b,.nart__foot--b,.sl-b{opacity:0}
-.is-in .nart__st--a,.is-in .nart__foot--a,.is-in .sl-a{animation:nA 7s ease infinite}
-.is-in .nart__st--b,.is-in .nart__foot--b,.is-in .sl-b{animation:nB 7s ease infinite}
-@keyframes nA{0%,40%{opacity:1}50%,92%{opacity:0}100%{opacity:1}}
-@keyframes nB{0%,40%{opacity:0}50%,92%{opacity:1}100%{opacity:0}}
-.ebar{fill:var(--amber-400); transform-box:fill-box; transform-origin:50% 100%; transform:scaleY(var(--b))}
-.ebar--late{fill:#e8876a}
-.is-in .ebar{animation:eBar 7s var(--ease) infinite; animation-delay:calc(var(--i) * 40ms)}
-.is-in .ebar--late{animation:eBar 7s var(--ease) infinite, eLate 7s ease infinite; animation-delay:calc(var(--i) * 40ms)}
-@keyframes eBar{0%,40%{transform:scaleY(var(--b))}52%,92%{transform:scaleY(var(--a))}100%{transform:scaleY(var(--b))}}
-@keyframes eLate{0%,40%{fill:#e8876a}52%,92%{fill:#7fd19b}100%{fill:#e8876a}}
-.sl--aw{fill:#e8876a}.sl--rem{fill:#e9b27a}.sl--li{fill:#b8692f}.sl--de{fill:#f6e3c6}
-.cbar{fill:var(--amber-400); transform-box:fill-box; transform-origin:50% 100%}
-.cbar[style*="--i:7"]{fill:#7fd19b}
-.is-in .cbar{animation:cBar 7s var(--ease) infinite; animation-delay:calc(var(--i) * 180ms)}
-@keyframes cBar{0%{transform:scaleY(0)}12%,88%{transform:scaleY(1)}96%,100%{transform:scaleY(0)}}
-.is-in .nart__reps{animation:nB 7s ease infinite}
-.chk rect{fill:rgba(255,236,214,.06); stroke:rgba(255,236,214,.14)}
-.chk text{font-size:11px; font-weight:600; text-anchor:middle; fill:rgba(248,236,218,.45)}
-.is-in .chk rect{animation:chkR 7s ease infinite; animation-delay:calc(1.6s + var(--i) * .4s)}
-.is-in .chk text{animation:chkT 7s ease infinite; animation-delay:calc(1.6s + var(--i) * .4s)}
-@keyframes chkR{0%{fill:rgba(255,236,214,.06)}8%,70%{fill:rgba(127,209,155,.2); stroke:#7fd19b}80%,100%{fill:rgba(255,236,214,.06)}}
-@keyframes chkT{0%{fill:rgba(248,236,218,.45)}8%,70%{fill:#c9f0d5}80%,100%{fill:rgba(248,236,218,.45)}}
+/* problem photos */
+.niche__art{position:relative; padding:0 !important; overflow:hidden; aspect-ratio:16/10; background:#2a140a}
+.niche__art img{width:100%; height:100%; object-fit:cover; display:block; transform:scale(1.02); transition:transform 1.2s var(--ease)}
+.niche.is-in .niche__art img{animation:kb 14s ease-in-out infinite alternate}
+.niche:hover .niche__art img{animation-play-state:paused}
+@keyframes kb{to{transform:scale(1.1) translate(-1.5%,-1%)}}
+.niche__art::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg,transparent 55%,rgba(22,9,3,.55))}
+.niche__art .niche__num{position:absolute; z-index:1; left:14px; bottom:10px; margin:0; font-size:34px; color:#fff; -webkit-text-stroke:0; text-shadow:0 2px 12px rgba(0,0,0,.4)}
 
 /* hero: link to the About story */
 .hero__me{display:inline-flex; align-items:center; gap:12px; margin-top:26px; padding:7px 16px 7px 7px; border-radius:999px; background:rgba(30,12,4,.35); border:1px solid rgba(255,235,210,.25); backdrop-filter:blur(8px); color:var(--cream-50); text-decoration:none; transition:background .3s, transform .4s var(--ease)}
@@ -838,7 +812,43 @@ svg use{pointer-events:none}
   *,*::before,*::after{animation:none !important; transition:none !important; scroll-behavior:auto !important}
   .reveal{opacity:1; transform:none}
   .hero__title .line>span{transform:none}
-  .ebar{transform:scaleY(var(--a))} .ebar--late{fill:#7fd19b}
-  .nart__st--a,.nart__foot--a,.sl-a{opacity:0} .nart__st--b,.nart__foot--b,.sl-b{opacity:1}
   .wheel__seg{opacity:.8}
+}
+
+/* ===== tighter layout so each section fits one laptop screen ===== */
+@media (min-width:861px){
+  .section{padding:92px 0}
+  .h2{font-size:clamp(32px,3.6vw,50px)}
+  .lead{font-size:17px}
+  .sec-head--center .lead{margin-inline:auto}
+  .prog-grid{max-width:1000px; margin:30px auto 0; gap:22px}
+  .pcard__fig{aspect-ratio:16/10; padding:16px}
+  .call__name,.call__cue{font-size:10px !important; padding:2px 6px !important}
+  .call__tile .fig{max-height:58%}
+  .pcard__fig:not(.call) .wheel{width:auto; height:100%; max-height:240px}
+  .call{padding:14px; gap:8px; overflow:hidden; min-height:0}
+  .call__grid{grid-template-rows:repeat(3,minmax(0,1fr)); gap:6px}
+  .call__grid>*{min-height:0; overflow:hidden}
+  .call__tile .fig{max-height:70%}
+  .call__coach img{height:100%}
+  .pcard h3{font-size:clamp(26px,2.3vw,32px)}
+  .pcard__body{padding:4px 28px 28px}
+  .pcard__body>p{font-size:15.5px}
+  .pcard__for{font-size:14.5px; padding:10px 12px}
+  .pcard__meta{margin-bottom:20px}
+  .niche-sec .sec-head{align-items:center; text-align:center}
+  .niche-sec .h2{max-width:none}
+  .niche-grid{gap:16px; margin-top:32px; max-width:1060px; margin-inline:auto}
+  .niche summary{padding:16px 16px 20px}
+  .niche__art{margin-bottom:16px; border-radius:14px}
+  .niche__who{font-size:11px; margin-bottom:6px}
+  .niche__hook{font-size:clamp(19px,1.6vw,22px); margin-bottom:8px}
+  .niche__pain{font-size:14.5px; margin-bottom:16px}
+  .niche ul{padding:0 16px} .niche__cta{margin:0 16px 18px}
+  .stats-band{padding:56px 0 52px}
+  .stats .flip{height:190px}
+  .stats .flip__n{font-size:clamp(42px,4.2vw,60px)}
+  .web__fig{max-width:480px}
+  .sa-nums,.sa-steps,.sa-why{margin-top:56px}
+  .about__photo{max-height:560px}
 }
