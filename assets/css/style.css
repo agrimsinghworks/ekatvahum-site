@@ -888,3 +888,4 @@ svg use{pointer-events:none}
   .hero__img img{--hs:1; transform:none !important; object-position:50% 20%}
   @supports (height:100svh){ .merge{height:240svh} }
 }
+.niche__art img{object-position:50% 22%}
