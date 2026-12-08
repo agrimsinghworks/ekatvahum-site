@@ -215,10 +215,25 @@
       links.push({ a: i, b: j, n: el("path", { class: "lk", d: `M${x1} ${y1} Q${mx} ${my} ${x2} ${y2}` }, web) });
     }
     const youG = el("g", { class: "you" }, web);
-    el("circle", { class: "you__glow", cx, cy, r: 92 }, youG);
-    el("circle", { class: "you__c", cx, cy, r: 58 }, youG);
-    const yt = el("text", { x: cx, y: cy - 6 }, youG); yt.textContent = "You";
-    const ys = el("text", { class: "you__s", x: cx, y: cy + 18 }, youG); ys.textContent = "all of it";
+    // A person in the middle. Set data-you-img on the svg to a photo path to show a real photo instead.
+    const YR = 104;
+    el("circle", { class: "you__glow", cx, cy, r: YR + 26 }, youG);
+    el("circle", { class: "you__c", cx, cy, r: YR }, youG);
+    const youImg = web.dataset.youImg;
+    if (youImg) {
+      const cp = el("clipPath", { id: "youClip" }, defs);
+      el("circle", { cx, cy, r: YR - 4 }, cp);
+      el("image", { href: youImg, x: cx - YR, y: cy - YR, width: YR * 2, height: YR * 2, preserveAspectRatio: "xMidYMid slice", "clip-path": "url(#youClip)" }, youG);
+    } else {
+      const bg = el("linearGradient", { id: "youBody", x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
+      el("stop", { offset: "0", "stop-color": "#f3cf9f" }, bg);
+      el("stop", { offset: "1", "stop-color": "#c7782f" }, bg);
+      const body = el("g", { class: "you__body", transform: `translate(${cx} ${cy - 6})` }, youG);
+      el("circle", { cx: 0, cy: -62, r: 13 }, body);
+      el("path", { d: "M-7 -48h14l1 7c13 2 25 6 28 14l7 34c1 5-4 7-6 2l-7-26h-3l-1 30-2 56c0 6-9 6-10 0l-9-48h-12l-9 48c-1 6-10 6-10 0l-2-56-1-30h-3l-7 26c-2 5-7 3-6-2l7-34c3-8 15-12 28-14z" }, body);
+      [[0, -62], [0, -24], [0, 4], [-24, 30], [24, 30]].forEach(([x, y], k) => el("circle", { class: "you__pt", cx: x, cy: y, r: 3.2, style: `--k:${k}` }, body));
+    }
+    const ys = el("text", { class: "you__s", x: cx, y: cy + YR + 22 }, youG); ys.textContent = "You · all of it";
     const nodes = items.map(([name], i) => {
       const g = el("g", { class: "nd", tabindex: 0, role: "button", "aria-label": name }, web);
       el("circle", { class: "nd__glow", cx: pos[i][0], cy: pos[i][1], r: 86, fill: "url(#ndGlow)" }, g);

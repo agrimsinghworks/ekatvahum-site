@@ -170,6 +170,11 @@
       <a class="btn btn--light" href="#programmes">See programmes <span class="btn__icon" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></a>
       <a class="btn btn--ghost" href="#why">How it works</a>
     </div>
+    <a class="hero__me reveal" href="#about">
+      <img src="assets/img/agrim-thumb.jpg" alt="" width="56" height="56">
+      <span class="hero__me-t"><b>Agrim Singh</b><span>Wellness coach</span></span>
+      <span class="hero__me-k">Know more <span aria-hidden="true">→</span></span>
+    </a>
   </div>
 
   <form class="feel reveal" aria-labelledby="feel-title">
@@ -220,7 +225,7 @@
       <p class="web__caption reveal" aria-live="polite"><b data-web-title>Sleep</b><span data-web-text>Short sleep makes you hungrier and more likely to snack the next day.</span></p>
     </div>
     <div class="web__fig reveal">
-      <svg class="web__svg" viewBox="0 0 600 600" role="group" aria-label="How sleep, stress, weight, energy, cravings and mood affect each other"></svg>
+      <svg class="web__svg" data-you-img="" viewBox="0 0 600 600" role="group" aria-label="How sleep, stress, weight, energy, cravings and mood affect each other"></svg>
     </div>
   </div>
 </section>
@@ -228,12 +233,16 @@
 <!-- STATS: tap to flip -->
 <section class="stats-band" aria-labelledby="stats-title">
   <div class="wrap">
-    <p class="stats__hint" id="stats-title"><span class="stats__tap" aria-hidden="true"></span>The numbers so far. Tap one.</p>
+    <div class="stats__head">
+      <p class="tag tag--dark reveal"><span class="tag__dot"></span>My work so far</p>
+      <h2 class="h2 reveal" id="stats-title">The work I have done <em>so far.</em></h2>
+      <p class="stats__hint"><span class="stats__tap" aria-hidden="true"></span>Tap a number to see more</p>
+    </div>
     <div class="stats">
       <button class="flip reveal" type="button" aria-pressed="false">
         <span class="flip__in">
-          <span class="flip__f"><span class="flip__ic"><svg><use href="#i-people"/></svg></span><span class="flip__n"><span data-count="1025">0</span></span><span class="flip__l">people coached</span></span>
-          <span class="flip__b"><b>1,025 people</b><span>Busy parents, desk workers, and one 60-year-old on his first ever diet plan.</span></span>
+          <span class="flip__f"><span class="flip__ic"><svg><use href="#i-people"/></svg></span><span class="flip__n"><span data-count="1000">0</span>+</span><span class="flip__l">people coached</span></span>
+          <span class="flip__b"><b>1,000+ people</b><span>Busy parents, desk workers, and one 60-year-old on his first ever diet plan.</span></span>
         </span>
       </button>
       <button class="flip reveal" type="button" aria-pressed="false">
@@ -303,7 +312,7 @@
   <div class="feed__stage">
     <div class="feed__text">
       <p class="tag"><span class="tag__dot"></span>In their words</p>
-      <h2 class="h2" id="feed-title">Reviews</h2>
+      <h2 class="h2" id="feed-title">What clients are saying <em>about me.</em></h2>
       <p class="feed__count"><b data-feed-n>1</b> of 15</p>
       <div class="feed__quote" aria-live="polite">
         <p class="rv__tag" data-q-tag>From my FITTR profile</p>
@@ -345,12 +354,14 @@
 <!-- PROGRAMMES -->
 <section class="programmes section" id="programmes">
   <div class="wrap">
-    <div class="sec-head">
+    <div class="sec-head sec-head--center">
       <p class="tag reveal"><span class="tag__dot"></span>Programmes</p>
-      <h2 class="h2 reveal">Two ways to work with me.</h2>
+      <h2 class="h2 reveal">How can you work with me?</h2>
+      <p class="lead reveal">Two simple ways. Pick the one that fits your life.</p>
     </div>
 
     <div class="prog-grid">
+      <span class="prog-or" aria-hidden="true">or</span>
       <!-- Lifestyle Reset card -->
       <article class="pcard pcard--dark reveal">
         <div class="pcard__fig">
@@ -377,8 +388,9 @@
           <p class="pcard__kicker">One to one</p>
           <h3>Lifestyle Reset</h3>
           <p>One-to-one coaching that works on all four parts of you: mind, body, spirit and community.</p>
+          <p class="pcard__for"><b>Best if</b> you want one coach to fix food, training, sleep and stress with you, one to one.</p>
           <ul class="pcard__meta"><li>3 levels</li><li>Daily check-ins</li><li>Physio included</li></ul>
-          <button class="btn btn--light" type="button" data-open="lifestyle-reset">See the three levels <span class="btn__icon" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></button>
+          <button class="btn btn--light" type="button" data-open="lifestyle-reset">Know more <span class="btn__icon" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></button>
         </div>
       </article>
 
@@ -397,11 +409,13 @@
           <p class="pcard__kicker">Small group · live</p>
           <h3>Integrative Home Workouts</h3>
           <p>Live, personal workouts in small community batches. Coaching built around you, at a price that's easy on the pocket.</p>
+          <p class="pcard__for"><b>Best if</b> you want to train live from home with a small group that keeps you going.</p>
           <ul class="pcard__meta"><li>8 weeks</li><li>4 classes a week</li><li>Max 5 people</li></ul>
-          <button class="btn btn--dark" type="button" data-open="home-workouts">See the week <span class="btn__icon" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></button>
+          <button class="btn btn--dark" type="button" data-open="home-workouts">Know more <span class="btn__icon" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></button>
         </div>
       </article>
     </div>
+    <p class="prog-help reveal">Not sure which one? <a href="#" data-wa="Hi Agrim, which programme is right for me?">Ask me on WhatsApp</a> and I'll tell you honestly.</p>
   </div>
 </section>
 
@@ -409,7 +423,7 @@
 <section class="niche-sec section" id="tracks">
   <div class="wrap">
     <div class="sec-head">
-      <p class="tag tag--dark reveal"><span class="tag__dot"></span>Problems I solve</p>
+      <p class="tag reveal"><span class="tag__dot"></span>Problems I solve</p>
       <h2 class="h2 reveal">Does this sound like you?</h2>
       <p class="lead reveal">These are the three problems I fix best. Tap yours to see how.</p>
     </div>
@@ -418,13 +432,15 @@
         <summary>
           <span class="niche__num">01</span>
           <span class="niche__art"><svg class="nart nart--1" viewBox="0 0 320 180" aria-hidden="true">
-  <path class="nart__grid" d="M20 30h290M20 80h290M20 130h290"/>
-  <text class="nart__ax" x="20" y="168">9 am</text><text class="nart__ax" x="150" y="168">1 pm</text><text class="nart__ax" x="282" y="168">6 pm</text>
-  <path class="nart__usual" d="M20 60 C70 44 110 60 150 92 S240 140 300 150"/>
-  <text class="nart__lab nart__lab--dim" x="226" y="128">usual day</text>
-  <path class="nart__line" pathLength="1" d="M20 70 C70 44 110 50 150 46 S250 40 300 38"/>
-  <circle class="nart__dot" cx="300" cy="38" r="7"/>
-  <text class="nart__lab" x="300" y="20" text-anchor="end">6 pm: still sharp</text>
+  <text class="nart__h" x="16" y="24">Energy</text><text x="70" y="24">Tue · work day</text>
+  <text class="nart__st nart__st--a" x="304" y="24" text-anchor="end">Before</text>
+  <text class="nart__st nart__st--b" x="304" y="24" text-anchor="end">Week 8</text>
+  <path class="nart__grid" d="M16 148h292"/>
+  <path class="nart__zone" d="M16 90h292"/><text class="nart__tiny" x="304" y="84" text-anchor="end">focus zone</text>
+  <rect class="ebar" x="24" y="52" width="16" height="96" rx="4" style="--b:0.85;--a:0.78;--i:0"/><rect class="ebar" x="52" y="52" width="16" height="96" rx="4" style="--b:0.9;--a:0.84;--i:1"/><rect class="ebar" x="80" y="52" width="16" height="96" rx="4" style="--b:0.82;--a:0.86;--i:2"/><rect class="ebar" x="108" y="52" width="16" height="96" rx="4" style="--b:0.72;--a:0.82;--i:3"/><rect class="ebar" x="136" y="52" width="16" height="96" rx="4" style="--b:0.58;--a:0.78;--i:4"/><rect class="ebar" x="164" y="52" width="16" height="96" rx="4" style="--b:0.6;--a:0.8;--i:5"/><rect class="ebar ebar--late" x="192" y="52" width="16" height="96" rx="4" style="--b:0.42;--a:0.79;--i:6"/><rect class="ebar ebar--late" x="220" y="52" width="16" height="96" rx="4" style="--b:0.3;--a:0.76;--i:7"/><rect class="ebar ebar--late" x="248" y="52" width="16" height="96" rx="4" style="--b:0.22;--a:0.74;--i:8"/><rect class="ebar ebar--late" x="276" y="52" width="16" height="96" rx="4" style="--b:0.16;--a:0.72;--i:9"/>
+  <text class="nart__tiny" x="24" y="166">9 am</text><text class="nart__tiny" x="164" y="166" text-anchor="middle">1 pm</text><text class="nart__tiny" x="290" y="166" text-anchor="end">6 pm</text>
+  <text class="nart__foot nart__foot--a" x="16" y="40">Crash after 4 pm</text>
+  <text class="nart__foot nart__foot--b" x="16" y="40">Still sharp at 6 pm</text>
 </svg></span>
           <span class="niche__who">Founders and professionals</span>
           <span class="niche__hook">Stressed, tired by 4pm, and heavier than you'd like?</span>
@@ -438,12 +454,16 @@
         <summary>
           <span class="niche__num">02</span>
           <span class="niche__art"><svg class="nart nart--2" viewBox="0 0 320 180" aria-hidden="true">
-  <path class="nart__grid" d="M20 90h290"/>
-  <path class="nart__jag" d="M20 90 L40 46 L56 132 L74 38 L92 140 L110 56 L126 120 L146 30 L164 150 L182 60 L200 118 L220 44 L238 136 L258 70 L276 112 L300 90"/>
-  <path class="nart__line" pathLength="1" d="M20 90 C50 64 80 64 110 90 S170 116 200 90 S260 64 300 90"/>
-  <g class="nart__moon"><path d="M262 14a16 16 0 1 0 20 20 12 12 0 0 1-20-20z"/><text x="286" y="20">z</text><text x="296" y="10">z</text></g>
-  <text class="nart__lab nart__lab--dim nart__t1" x="20" y="170">hot flushes, bad nights</text>
-  <text class="nart__lab nart__t2" x="20" y="170">steadier days, deeper sleep</text>
+  <text class="nart__h" x="16" y="22">Sleep</text><text x="60" y="22">11 pm to 6 am</text>
+  <text class="nart__st nart__st--a" x="304" y="22" text-anchor="end">Score 54</text>
+  <text class="nart__st nart__st--b" x="304" y="22" text-anchor="end">Score 86</text>
+  <text class="nart__tiny" x="14" y="47">Awake</text><text class="nart__tiny" x="14" y="71">REM</text><text class="nart__tiny" x="14" y="95">Light</text><text class="nart__tiny" x="14" y="119">Deep</text>
+  <path class="nart__grid" d="M60 43h244M60 67h244M60 91h244M60 115h244"/>
+  <g class="sl-a"><rect class="sl sl--li" x="60" y="82" width="30" height="18" rx="3"/><rect class="sl sl--aw" x="90" y="34" width="10" height="18" rx="3"/><rect class="sl sl--li" x="100" y="82" width="25" height="18" rx="3"/><rect class="sl sl--de" x="125" y="106" width="15" height="18" rx="3"/><rect class="sl sl--aw" x="140" y="34" width="12" height="18" rx="3"/><rect class="sl sl--rem" x="152" y="58" width="18" height="18" rx="3"/><rect class="sl sl--li" x="170" y="82" width="20" height="18" rx="3"/><rect class="sl sl--aw" x="190" y="34" width="15" height="18" rx="3"/><rect class="sl sl--li" x="205" y="82" width="25" height="18" rx="3"/><rect class="sl sl--rem" x="230" y="58" width="15" height="18" rx="3"/><rect class="sl sl--aw" x="245" y="34" width="17" height="18" rx="3"/><rect class="sl sl--li" x="262" y="82" width="23" height="18" rx="3"/><rect class="sl sl--aw" x="285" y="34" width="19" height="18" rx="3"/></g>
+  <g class="sl-b"><rect class="sl sl--li" x="60" y="82" width="18" height="18" rx="3"/><rect class="sl sl--de" x="78" y="106" width="52" height="18" rx="3"/><rect class="sl sl--li" x="130" y="82" width="20" height="18" rx="3"/><rect class="sl sl--rem" x="150" y="58" width="22" height="18" rx="3"/><rect class="sl sl--de" x="172" y="106" width="28" height="18" rx="3"/><rect class="sl sl--li" x="200" y="82" width="25" height="18" rx="3"/><rect class="sl sl--rem" x="225" y="58" width="30" height="18" rx="3"/><rect class="sl sl--li" x="255" y="82" width="30" height="18" rx="3"/><rect class="sl sl--rem" x="285" y="58" width="15" height="18" rx="3"/><rect class="sl sl--aw" x="300" y="34" width="4" height="18" rx="3"/></g>
+  <text class="nart__tiny" x="60" y="144">11 pm</text><text class="nart__tiny" x="304" y="144" text-anchor="end">6 am</text>
+  <text class="nart__foot nart__foot--a" x="16" y="168">Woke up 6 times · hot flushes</text>
+  <text class="nart__foot nart__foot--b" x="16" y="168">Woke up once · deep sleep back</text>
 </svg></span>
           <span class="niche__who">Women in perimenopause or menopause</span>
           <span class="niche__hook">Bad sleep, hot flushes, and weight that won't move?</span>
@@ -457,15 +477,13 @@
         <summary>
           <span class="niche__num">03</span>
           <span class="niche__art"><svg class="nart nart--3" viewBox="0 0 320 180" aria-hidden="true">
-  <path class="nart__stairs" d="M14 160h34v-28h34v-28h34v-28h34v-28"/>
-  <g class="nart__climber"><circle cx="0" cy="-22" r="7"/><path d="M0 -15v14M0 -1l-6 10M0 -1l6 10M0 -11l-7 6M0 -11l7 6"/></g>
-  <g class="nart__team">
-    <path class="nart__tl" d="M230 40 L290 110 L190 110 Z"/>
-    <g style="--i:0"><circle cx="230" cy="40" r="22"/><text x="230" y="44">Coach</text></g>
-    <g style="--i:1"><circle cx="290" cy="110" r="22"/><text x="290" y="114">Physio</text></g>
-    <g style="--i:2"><circle cx="190" cy="110" r="22"/><text x="190" y="114">Doctor</text></g>
-    <text class="nart__lab" x="240" y="162" text-anchor="middle">one team, one plan</text>
-  </g>
+  <text class="nart__h" x="16" y="22">Chair stands in 30 s</text>
+  <text class="nart__st nart__st--b nart__reps" x="304" y="22" text-anchor="end">8 → 15</text>
+  <path class="nart__grid" d="M16 120h292"/>
+  <rect class="cbar" x="30" y="76" width="20" height="44" rx="4" style="--i:0"/><text class="nart__tiny" x="40" y="134" text-anchor="middle">W1</text><rect class="cbar" x="64" y="70" width="20" height="50" rx="4" style="--i:1"/><text class="nart__tiny" x="74" y="134" text-anchor="middle">W2</text><rect class="cbar" x="98" y="65" width="20" height="55" rx="4" style="--i:2"/><text class="nart__tiny" x="108" y="134" text-anchor="middle">W3</text><rect class="cbar" x="132" y="60" width="20" height="60" rx="4" style="--i:3"/><text class="nart__tiny" x="142" y="134" text-anchor="middle">W4</text><rect class="cbar" x="166" y="54" width="20" height="66" rx="4" style="--i:4"/><text class="nart__tiny" x="176" y="134" text-anchor="middle">W5</text><rect class="cbar" x="200" y="48" width="20" height="72" rx="4" style="--i:5"/><text class="nart__tiny" x="210" y="134" text-anchor="middle">W6</text><rect class="cbar" x="234" y="43" width="20" height="77" rx="4" style="--i:6"/><text class="nart__tiny" x="244" y="134" text-anchor="middle">W7</text><rect class="cbar" x="268" y="38" width="20" height="82" rx="4" style="--i:7"/><text class="nart__tiny" x="278" y="134" text-anchor="middle">W8</text>
+  <g class="chk" style="--i:0"><rect x="16" y="148" width="88" height="24" rx="12"/><text x="60" y="164">Coach ✓</text></g>
+  <g class="chk" style="--i:1"><rect x="116" y="148" width="88" height="24" rx="12"/><text x="160" y="164">Physio ✓</text></g>
+  <g class="chk" style="--i:2"><rect x="216" y="148" width="88" height="24" rx="12"/><text x="260" y="164">Doctor ✓</text></g>
 </svg></span>
           <span class="niche__who">55 and above</span>
           <span class="niche__hook">Stiff joints, weaker legs, and worried about a fall?</span>
@@ -501,10 +519,10 @@
       <span class="about__chip"><b>6 yrs</b> state-level cricket</span>
     </div>
     <div class="about__text">
-      <p class="tag reveal"><span class="tag__dot"></span>Who I am</p>
+      <p class="tag reveal"><span class="tag__dot"></span>My story</p>
       <h2 class="h2 reveal">Hi, I'm Agrim.</h2>
       <p class="about__big reveal">I help busy people lose weight, sleep better and feel calmer, with one plan for food, exercise, yoga and the mind.</p>
-      <p class="reveal">I played state-level cricket for six years. On a team, the coach, physio and trainer work together on every player. Most people never get that. With me, you do.</p>
+      <p class="reveal">Most people who message me aren't lazy. They've tried. They did the diet, joined the gym, downloaded the app. It worked for a while, then life got in the way, and they blamed themselves. I don't think it was ever their fault.</p>
       <ul class="creds reveal" aria-label="Training">
         <li>MA Psychology</li>
         <li>Clinical Nutrition</li>
@@ -513,6 +531,34 @@
       </ul>
     </div>
   </div>
+  <div class="wrap">
+    <div class="sa-nums">
+      <div class="reveal"><b><span data-count="1000">0</span>+</b><span>people coached</span></div>
+      <div class="reveal"><b><span data-count="5">0</span> years</b><span>of coaching</span></div>
+      <div class="reveal"><b><span data-count="70">0</span>+</b><span>transformations</span></div>
+      <div class="reveal"><b><span data-count="8">0</span></b><span>teams and companies</span></div>
+    </div>
+
+    <ol class="sa-steps">
+      <li class="reveal"><span class="sa-steps__n">01</span><h3>The cricket field</h3><p>For six years I played state-level cricket. Every player had a coach, a physio and a trainer, and they talked about us every day. If something hurt, the plan changed the same day. I thought that was normal.</p></li>
+      <li class="reveal"><span class="sa-steps__n">02</span><h3>1,000+ people later</h3><p>At FITTR I coached over a thousand people and became their Wellbeing Manager. I built the five-level wellbeing framework they use with companies, and ran sessions for teams at TATA AutoComp, McCann and others.</p></li>
+      <li class="reveal"><span class="sa-steps__n">03</span><h3>What I kept seeing</h3><p>Smart, hardworking people, stuck. A dietitian said eat less. A trainer said train harder. A therapist said rest. Nobody talked to each other, and the person in the middle paid for it.</p></li>
+    </ol>
+
+    <div class="sa-why reveal">
+      <div class="sa-why__l">
+        <p class="tag tag--dark"><span class="tag__dot"></span>Why I started Ekatvahum</p>
+        <h3>Ekatva means oneness.</h3>
+      </div>
+      <div class="sa-why__r">
+        <p>Your sleep, your stress, your food, your body and the people around you aren't separate problems. They're one life. So I trained in all of it, psychology, nutrition, strength and yoga therapy, so one person could look at the whole of you.</p>
+        <p>My vision is simple. Everyone with a job and a family should get what an athlete gets: a team in their corner, a plan that fits their real life, and someone who checks in every day.</p>
+        <blockquote>“You don't need more willpower. You need a plan that understands you.”</blockquote>
+        <a class="btn btn--light" href="#" data-wa="Hi Agrim, I read your story. I'd like to talk.">Talk to me on WhatsApp <span class="btn__icon" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></a>
+      </div>
+    </div>
+  </div>
+
   <div class="talk reveal">
     <img src="assets/img/agrim-tata-talk.jpg" alt="Agrim Singh running a health and fitness session for TATA AutoComp" width="1400" height="573" loading="lazy">
     <p>Session for TATA AutoComp</p>
