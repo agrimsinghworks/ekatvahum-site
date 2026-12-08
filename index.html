@@ -33,7 +33,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
 <link rel="preload" as="image" href="assets/img/agrim-desk.jpg" fetchpriority="high">
-<link rel="stylesheet" href="assets/css/style.css?v=20261208b">
+<link rel="stylesheet" href="assets/css/style.css?v=20261208c">
 
 <script type="application/ld+json">
 {
@@ -116,7 +116,7 @@
 </svg>
 
 <div class="announce">
-  <p>Home Workouts: small live batches of five. <a href="#" data-wa="Hi Agrim, when does the next Integrative Home Workouts batch start?">Ask for the next start date <span aria-hidden="true">»</span></a></p>
+  <p>New batches start 1 January · 5 spots each. <a href="#start">See what's open <span aria-hidden="true">»</span></a></p>
 </div>
 
 <div class="frame">
@@ -125,7 +125,7 @@
     <a href="#why">Why it works</a>
     <a href="#results">Results</a>
     <a href="#programmes">Programmes</a>
-    <a href="#tracks">Is this you?</a>
+    <a href="#start">Start here</a>
     <a href="#about">About</a>
   </nav>
   <a class="brand" href="#top" aria-label="Ekatvahum home">
@@ -133,7 +133,7 @@
     <span>ekatvahum</span>
   </a>
   <div class="nav__cta">
-    <a class="btn btn--light btn--sm" href="#" data-wa="Hi Agrim, I'd like to talk about which programme is right for me.">Talk to Agrim <span class="btn__icon" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></a>
+    <a class="btn btn--light btn--sm" href="#start" data-book>Book a free call <span class="btn__icon" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></a>
     <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
   </div>
 </header>
@@ -141,6 +141,7 @@
   <a href="#why">Why it works</a>
   <a href="#results">Results</a>
   <a href="#programmes">Programmes</a>
+  <a href="#start">Start here</a>
   <a href="#tracks">Is this you?</a>
   <a href="#about">About</a>
   <a href="#faq">Questions</a>
@@ -168,7 +169,7 @@
     </ul>
     <div class="hero__actions reveal">
       <a class="btn btn--light" href="#programmes">See programmes <span class="btn__icon" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></a>
-      <a class="btn btn--ghost" href="#why">How it works</a>
+      <button class="btn btn--ghost" type="button" data-book>Book a free call</button>
     </div>
     <a class="hero__me reveal" href="#about">
       <img src="assets/img/agrim-thumb.jpg" alt="" width="56" height="56">
@@ -416,13 +417,75 @@
             <div><dt>Who</dt><dd>A small group, 5 people max</dd></div>
             <div><dt>How</dt><dd>Live video classes, 4 a week</dd></div>
             <div><dt>Covers</dt><dd>Strength, yoga and breathwork</dd></div>
-            <div><dt>Length</dt><dd>8 weeks · 7–8 am or 8–9 pm IST</dd></div>
+            <div><dt>Length</dt><dd>8 weeks from 1 January · 8 am or 8 pm IST</dd></div>
           </dl>
           <button class="btn btn--dark" type="button" data-open="home-workouts">Know more <span class="btn__icon" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></button>
         </div>
       </article>
     </div>
-    <p class="prog-help reveal">Not sure which one? <a href="#" data-wa="Hi Agrim, which programme is right for me?">Ask me on WhatsApp</a> and I'll tell you honestly.</p>
+    <p class="prog-help reveal">Not sure which one? <a href="#start" data-book>Book a free 30-minute call</a> and I'll tell you honestly.</p>
+  </div>
+</section>
+
+<!-- START HERE: free call, Lifestyle Reset, Home Workouts -->
+<section class="start section" id="start" aria-labelledby="start-title">
+  <div class="wrap">
+    <div class="sec-head sec-head--center">
+      <p class="tag reveal"><span class="tag__dot"></span>Start here</p>
+      <h2 class="h2 reveal" id="start-title">Pick your first step.</h2>
+      <p class="lead reveal">Not sure which one fits? Book the free call. I'll tell you honestly what will work for your goals, even if it's neither.</p>
+    </div>
+
+    <div class="start-grid">
+      <!-- 1 · Free call -->
+      <article class="scard scard--call reveal">
+        <div class="scard__img"><img src="assets/img/agrim-meditate.jpg" alt="Agrim Singh sitting cross-legged by a mountain lake, hands folded, eyes closed" width="1200" height="1500" loading="lazy" decoding="async"><span class="scard__badge">Free</span></div>
+        <div class="scard__body">
+          <p class="scard__kicker">Step 1 · Not sure yet</p>
+          <h3>30-minute call with me</h3>
+          <p class="scard__what">Tell me your goals and your week. I'll tell you what would work best for you.</p>
+          <ul class="scard__facts">
+            <li><svg><use href="#i-cal"/></svg>Monday to Saturday</li>
+            <li><svg><use href="#i-live"/></svg>10 am – 6 pm IST · Google Meet</li>
+          </ul>
+          <button class="btn btn--light" type="button" data-book>Pick a time <span class="btn__icon" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></button>
+        </div>
+      </article>
+
+      <!-- 2 · Lifestyle Reset -->
+      <article class="scard reveal" data-reset>
+        <div class="scard__body">
+          <p class="scard__kicker">One to one · 60 days</p>
+          <h3>Lifestyle Reset</h3>
+          <p class="scard__what">I coach you one to one on food, training, sleep and stress, with a daily WhatsApp check-in.</p>
+          <div class="cohort">
+            <p class="cohort__label">Next start</p>
+            <p class="cohort__date" data-reset-date>1 January</p>
+            <div class="seats" data-reset-seats aria-hidden="true"></div>
+            <p class="cohort__left" data-reset-left>5 of 5 spots open</p>
+          </div>
+          <p class="scard__note">5 new spots open on the <b>1st</b> and the <b>15th</b> of every month. When they fill, you can join the waitlist for the next start.</p>
+          <button class="btn btn--dark" type="button" data-enrol="reset"><span data-reset-cta>Reserve my spot</span> <span class="btn__icon" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></button>
+        </div>
+      </article>
+
+      <!-- 3 · Home Workouts -->
+      <article class="scard reveal" data-hw>
+        <div class="scard__img scard__img--wide"><img src="assets/img/agrim-balance.jpg" alt="Agrim Singh holding a one-legged balance pose on a riverside beach" width="1125" height="844" loading="lazy" decoding="async"></div>
+        <div class="scard__body">
+          <p class="scard__kicker">Live small group · 8 weeks</p>
+          <h3>Integrative Home Workouts</h3>
+          <p class="scard__what">Strength, yoga and breathwork, live on video. 5 people per batch.</p>
+          <p class="cohort__label">Starts <span data-hw-date>1 January</span> · choose a batch</p>
+          <div class="batch-pick" role="radiogroup" aria-label="Choose a batch">
+            <button type="button" role="radio" aria-checked="true" data-batch="am"><b>8 am IST</b><span data-batch-left="am">5 seats left</span></button>
+            <button type="button" role="radio" aria-checked="false" data-batch="pm"><b>8 pm IST</b><span data-batch-left="pm">5 seats left</span></button>
+          </div>
+          <button class="btn btn--dark" type="button" data-enrol="hw"><span data-hw-cta>Reserve my seat</span> <span class="btn__icon" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></button>
+        </div>
+      </article>
+    </div>
+    <p class="start__pay reveal" data-pay-note><svg aria-hidden="true"><use href="#i-lock"/></svg>Reserve now and I'll confirm your spot on WhatsApp with a secure payment link.</p>
   </div>
 </section>
 
@@ -504,6 +567,23 @@
         <li>Yoga Therapy</li>
         <li>Ex-Wellbeing Manager, FITTR</li>
       </ul>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="mine reveal">
+      <div class="mine__pics">
+        <figure><img src="assets/img/transform-before.jpg" alt="Agrim before: 108 kg, standing at home" width="486" height="880" loading="lazy" decoding="async"><figcaption><b>Before</b>108 kg · 48-inch waist</figcaption></figure>
+        <figure><img src="assets/img/transform-after.jpg" alt="Agrim after: 80 kg, standing on a beach" width="486" height="880" loading="lazy" decoding="async"><figcaption><b>After</b>80 kg · 31-inch waist</figcaption></figure>
+      </div>
+      <div class="mine__text">
+        <p class="tag"><span class="tag__dot"></span>My own transformation</p>
+        <h3>I was the boy hiding under seven shirts.</h3>
+        <p>Ten years ago I weighed 54 kg. Six feet tall and so thin that kids said I looked like clothes on a hanger. I wore seven layers in 45-degree heat just to look less lanky.</p>
+        <p>To gain weight I tried everything people told me. Twenty boiled eggs blended with water. I numbed the shame with alcohol and the wrong company, and depression came quietly. Ten years of that, and I was 108 kg with a 48-inch waist.</p>
+        <p>Things changed the day I understood the body was never the real problem. The mind was. You can't out-train a fight going on in your own head. So I fixed that first, and the body followed.</p>
+        <blockquote>“You're not lazy and you're not broken. You've been fighting alone something that was never meant to be fought alone.”</blockquote>
+        <button class="btn btn--dark" type="button" data-book>Book a free call <span class="btn__icon" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></button>
+      </div>
     </div>
   </div>
   <div class="wrap">
@@ -631,8 +711,8 @@
         <li><svg><use href="#i-physio"/></svg>1 physio session</li>
       </ul>
       <div class="lvl__buy">
-        <p class="price__meta">Ask me for fees and start dates.</p>
-        <a class="btn btn--light" href="#" data-wa="Hi Agrim, I'd like to start Level 1 (Root) of the Lifestyle Reset.">Start Level 1 <span class="btn__icon" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></a>
+        <p class="price__meta">Next start 1 January · 5 spots.<br>New spots open on the 1st and 15th.</p>
+        <a class="btn btn--light" href="#start" data-enrol="reset">Reserve Level 1 <span class="btn__icon" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></a>
       </div>
     </div>
     <div class="lvl lvl--locked" role="tabpanel" id="lv2" aria-labelledby="lv2-tab" hidden>
@@ -697,23 +777,61 @@
       <div class="day"><b>Sun</b><span>Rest</span></div>
     </div>
     <div class="batches">
-      <span><svg><use href="#i-cal"/></svg>7–8 am IST</span>
-      <span><svg><use href="#i-cal"/></svg>8–9 pm IST</span>
+      <span><svg><use href="#i-cal"/></svg>8 am IST</span>
+      <span><svg><use href="#i-cal"/></svg>8 pm IST</span>
     </div>
     <p class="sheet__small">Plus 2 stress-management sessions. Yoga days include breathwork and meditation.</p>
 
     <div class="lvl__buy lvl__buy--light">
-      <div><p class="price__meta">8 weeks · 32 live classes.<br>Ask me for fees and the next batch.</p></div>
-      <a class="btn btn--dark" href="#" data-wa="Hi Agrim, I'd like to reserve a seat in the next Integrative Home Workouts batch.">Reserve a seat <span class="btn__icon" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></a>
+      <div><p class="price__meta">8 weeks · 32 live classes.<br>Starts 1 January · 8 am or 8 pm IST.</p></div>
+      <a class="btn btn--dark" href="#start" data-enrol="hw">Reserve a seat <span class="btn__icon" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></a>
     </div>
   </div>
 </dialog>
 
-<a class="sticky-cta" href="#" data-wa="Hi Agrim, I'd like to start. Which programme is right for me?">
-  <svg aria-hidden="true"><use href="#i-chat"/></svg>
-  Talk to Agrim on WhatsApp
-</a>
+<!-- Book a free call -->
+<dialog class="sheet" id="book" aria-labelledby="book-title">
+  <div class="sheet__inner">
+    <button class="sheet__close" type="button" data-close aria-label="Close"><svg><use href="#i-x"/></svg></button>
+    <p class="pcard__kicker">Free · 30 minutes · Google Meet</p>
+    <h2 class="sheet__title" id="book-title">Book a call with me</h2>
+    <p class="sheet__lead">We'll talk about your goals and your week, and I'll tell you what would work best. No pressure to join anything.</p>
+    <div class="gcal" data-gcal hidden></div>
+    <div class="picker" data-picker>
+      <p class="four__h">1. Choose a day</p>
+      <div class="picker__days" data-days role="radiogroup" aria-label="Day"></div>
+      <p class="four__h">2. Choose a time (IST)</p>
+      <div class="picker__times" data-times role="radiogroup" aria-label="Time"></div>
+      <p class="picker__sum" data-sum>Pick a day and a time.</p>
+      <a class="btn btn--dark is-off" href="#" target="_blank" rel="noopener" data-book-send aria-disabled="true">Confirm on WhatsApp <span class="btn__icon" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></a>
+      <p class="sheet__small">I'll confirm your slot and send the Google Meet link on WhatsApp.</p>
+    </div>
+  </div>
+</dialog>
 
-<script src="assets/js/main.js?v=20261208b" defer></script>
+<!-- Reserve a spot / join the waitlist -->
+<dialog class="sheet" id="enrol" aria-labelledby="enrol-title">
+  <div class="sheet__inner">
+    <button class="sheet__close" type="button" data-close aria-label="Close"><svg><use href="#i-x"/></svg></button>
+    <p class="pcard__kicker" data-enrol-kicker>Lifestyle Reset</p>
+    <h2 class="sheet__title" id="enrol-title" data-enrol-title>Reserve your spot</h2>
+    <p class="sheet__lead" data-enrol-lead></p>
+    <form class="enrol" data-enrol-form>
+      <label>Your name<input name="name" autocomplete="name" required></label>
+      <label>WhatsApp number<input name="phone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="+91"></label>
+      <label>What do you want to change most?<select name="goal"><option>Lose fat</option><option>Sleep better</option><option>Less stress</option><option>More energy</option><option>Get stronger</option><option>Something else</option></select></label>
+      <button class="btn btn--dark" type="submit"><span data-enrol-submit>Reserve on WhatsApp</span> <span class="btn__icon" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></button>
+      <p class="sheet__small" data-enrol-small>This opens WhatsApp with your details filled in. I'll reply with the fee and a secure payment link.</p>
+    </form>
+  </div>
+</dialog>
+
+<button class="sticky-cta" type="button" data-book>
+  <svg aria-hidden="true"><use href="#i-cal"/></svg>
+  Book a free 30-min call
+</button>
+
+<script src="assets/js/enrol-config.js?v=20261208c" defer></script>
+<script src="assets/js/main.js?v=20261208c" defer></script>
 </body>
 </html>
