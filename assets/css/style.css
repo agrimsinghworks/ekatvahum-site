@@ -645,8 +645,8 @@ svg use{pointer-events:none}
 .niche__cta:hover{gap:12px}
 /* problem photos */
 .niche__art{position:relative; padding:0 !important; overflow:hidden; aspect-ratio:16/10; background:#2a140a}
-.niche__art img{width:100%; height:100%; object-fit:cover; display:block; transform:scale(1.02); transition:transform 1.2s var(--ease)}
-.niche.is-in .niche__art img{animation:kb 14s ease-in-out infinite alternate}
+.niche__art img{width:100%; height:100%; object-fit:cover; display:block; transform:none; transition:transform 1.2s var(--ease)}
+.niche.is-in .niche__art img{animation:none}
 .niche:hover .niche__art img{animation-play-state:paused}
 @keyframes kb{to{transform:scale(1.1) translate(-1.5%,-1%)}}
 .niche__art::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg,transparent 55%,rgba(22,9,3,.55))}
