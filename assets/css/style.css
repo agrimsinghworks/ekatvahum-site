@@ -613,7 +613,7 @@ svg use{pointer-events:none}
 .is-off, .is-off *{animation-play-state:paused !important}
 
 /* Reveal on scroll */
-.reveal{opacity:0; transform:translateY(28px); transition:opacity .9s var(--ease), transform .9s var(--ease); transition-delay:var(--d,0s)}
+.reveal{opacity:0; transform:translateY(20px); transition:opacity .6s var(--ease), transform .6s var(--ease); transition-delay:var(--d,0s)}
 .reveal.is-in{opacity:1; transform:none}
 .pcard.reveal.is-in:hover{transform:translateY(-6px)}
 
@@ -856,8 +856,6 @@ svg use{pointer-events:none}
 /* smooth hand-off from hero to the first light section */
 .hero::after{content:""; position:absolute; left:0; right:0; bottom:0; height:160px; z-index:-1; pointer-events:none; background:linear-gradient(180deg, rgba(34,16,10,0), rgba(34,16,10,.55))}
 /* soft arrival after long in-page jumps */
-.jump-in{animation:jumpIn .45s var(--ease)}
-@keyframes jumpIn{from{opacity:.25}}
 
 /* Programme cards: plain facts at a glance */
 .pcard__what{font-family:var(--display); font-size:clamp(19px,1.7vw,22px); line-height:1.3; letter-spacing:-.015em; color:var(--brown-800) !important; max-width:none !important; margin:0 0 18px; max-width:none}
@@ -876,16 +874,14 @@ svg use{pointer-events:none}
 /* Nav over the dark hero: dark glass, never a white bar */
 .nav.is-glass{background:rgba(40,18,8,.55); backdrop-filter:blur(14px) saturate(1.2); -webkit-backdrop-filter:blur(14px) saturate(1.2)}
 
-/* Hero → next section: one smooth fade, no overlapping sheet */
-.merge{margin-top:-2px; border-radius:0; box-shadow:none}
-.hero::after{bottom:-1px}
-.hero::after{height:200px; background:linear-gradient(180deg, rgba(253,250,242,0) 0%, rgba(253,250,242,.45) 50%, var(--cream-50) 82%, var(--cream-50) 100%)}
-.hero{padding-bottom:120px}
+/* Hero → next section: hero stays dark, the next section melts out of it */
+.merge{margin-top:-1px; border-radius:0; box-shadow:none; background:linear-gradient(180deg,#22100a 0,#5a3420 40px,#d9c4a8 100px,var(--cream-50) 150px,var(--cream-50) 100%)}
+.hero::after{bottom:0; height:180px; background:linear-gradient(180deg, rgba(34,16,10,0), #22100a)}
 @supports (height:100svh){ .merge{height:260svh} }
 @media (max-width:860px){
-  .hero{padding-bottom:110px}
   .hero__img{height:100%; top:0; opacity:.45}
   .hero__img img{--hs:1; transform:none !important; object-position:50% 20%}
   @supports (height:100svh){ .merge{height:240svh} }
 }
+
 .niche__art img{object-position:50% 22%}

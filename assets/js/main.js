@@ -65,7 +65,7 @@
       e.target.classList.add("is-in");
       io.unobserve(e.target);
     });
-  }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+  }, { threshold: 0, rootMargin: "0px 0px 12% 0px" });
   document.querySelectorAll(".reveal").forEach((n) => io.observe(n));
 
   // Count-up numbers
@@ -527,7 +527,8 @@
     t.scrollIntoView();
     html.style.scrollBehavior = "";
     history.pushState(null, "", "#" + id);
-    if (!reduce) { t.classList.remove("jump-in"); void t.offsetWidth; t.classList.add("jump-in"); }
+    // show the section's content straight away so nothing looks blank on arrival
+    t.querySelectorAll(".reveal").forEach((n) => { n.style.transition = "none"; n.classList.add("is-in"); requestAnimationFrame(() => requestAnimationFrame(() => { n.style.transition = ""; })); });
   });
   document.querySelectorAll("[data-year]").forEach((n) => (n.textContent = new Date().getFullYear()));
   requestAnimationFrame(() => document.documentElement.classList.add("is-loaded"));
