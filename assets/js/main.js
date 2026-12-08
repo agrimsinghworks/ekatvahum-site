@@ -360,13 +360,16 @@
   const nav = document.querySelector(".nav");
   const bar = document.querySelector(".progress span");
   const heroImg = document.querySelector(".hero__img img");
+  const heroSec = document.querySelector(".hero");
   const sticky = document.querySelector(".sticky-cta");
   const finalSec = document.querySelector(".final");
   const feedSec = document.querySelector(".feed");
   let ticking = false;
   const onScroll = () => {
     const y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
-    nav.classList.toggle("is-solid", y > 40);
+    const heroEnd = heroSec ? heroSec.offsetTop + heroSec.offsetHeight - 160 - nav.offsetHeight : 40;
+    nav.classList.toggle("is-solid", y > heroEnd);
+    nav.classList.toggle("is-glass", y > 40 && y <= heroEnd);
     bar.style.transform = `scaleX(${h > 0 ? y / h : 0})`;
     if (!reduce && heroImg && y < innerHeight * 1.2) heroImg.style.setProperty("--py", `${y * 0.12}px`);
     if (!mergeOn || reduce) drawMerge();
