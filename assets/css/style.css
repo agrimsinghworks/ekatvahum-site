@@ -990,3 +990,120 @@ button.sticky-cta{border:0; font-family:var(--sans); cursor:pointer}
 .scard__alt b{font-weight:600; text-decoration:underline; text-underline-offset:3px; text-decoration-thickness:1px}
 .scard__alt:hover{opacity:1}
 .scard__alt[hidden]{display:none}
+
+/* =====================================================================
+   v2 · Dec 2026: brighter, more alive. Yellow pay buttons with a light
+   sweep and a small nudge, one "work with me" section, sticky price bar.
+   ===================================================================== */
+:root{--sun-300:#ffe08a; --sun-400:#ffcb4d; --sun-500:#ffb433; --sun-600:#f29a10}
+
+/* Announcement bar: warm yellow */
+.announce{background:linear-gradient(90deg,var(--sun-400),var(--sun-500) 50%,var(--sun-400)); color:var(--brown-950); border-bottom:0; font-size:13.5px}
+.announce a{color:var(--brown-950)}
+
+/* The pay button */
+.btn--pay{--bg:linear-gradient(180deg,var(--sun-300) 0%,var(--sun-500) 55%,var(--sun-600) 100%); --fg:var(--brown-950); --ic:var(--brown-900); --icfg:var(--sun-400);
+  background:var(--bg); font-weight:700; position:relative; overflow:hidden; isolation:isolate;
+  box-shadow:0 14px 34px -12px rgba(242,154,16,.75), inset 0 -2px 0 rgba(120,60,0,.18), inset 0 1px 0 rgba(255,255,255,.6);
+  animation:payNudge 5s ease-in-out 2s infinite}
+.btn--pay:not(:has(.btn__icon)){padding:14px 24px}
+.btn--pay.btn--sm:not(:has(.btn__icon)){padding:10px 18px}
+.btn--pay::before{content:""; position:absolute; z-index:-1; top:0; left:-120px; width:90px; height:100%;
+  background:linear-gradient(115deg,rgba(255,255,255,0) 20%,rgba(255,255,255,.85) 50%,rgba(255,255,255,0) 80%);
+  animation:paySweep 3.2s linear infinite}
+.btn--pay:hover{box-shadow:0 18px 40px -12px rgba(242,154,16,.9), inset 0 -2px 0 rgba(120,60,0,.18), inset 0 1px 0 rgba(255,255,255,.6); animation-play-state:paused}
+@keyframes paySweep{0%{left:-120px} 55%,100%{left:calc(100% + 40px)}}
+@keyframes payNudge{0%,88%,100%{transform:none} 90%,94%,98%{transform:translateX(-3px) rotate(-1deg)} 92%,96%{transform:translateX(3px) rotate(1deg)}}
+
+/* Hero: one bright action */
+.hero__actions .btn--pay{font-size:16px}
+
+/* Results: same-size frames, images centred */
+.tf-head{justify-content:flex-end; margin:28px 0 22px}
+.tf-strip{align-items:stretch}
+.tf__open{aspect-ratio:4/5; background:#fff; display:flex; flex-direction:column}
+.tf__open img{flex:1; min-height:0; width:100%; height:100%; object-fit:contain; object-position:50% 50%}
+.tf__read{flex:none}
+
+/* WORK WITH ME */
+.work{position:relative; color:var(--cream-50); margin:0 14px; border-radius:var(--r-lg); overflow:hidden;
+  background:radial-gradient(70% 60% at 50% 0%, rgba(255,180,51,.28) 0%, rgba(255,180,51,0) 60%), radial-gradient(60% 50% at 50% 100%, rgba(199,120,47,.35), rgba(199,120,47,0) 70%), var(--brown-900)}
+.work .h2{color:var(--cream-50); max-width:18ch}
+.work .h2 em{color:var(--sun-400)}
+.work .lead{color:rgba(248,236,218,.78)}
+.work-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px; margin-top:46px; align-items:stretch}
+.wcard{position:relative; display:flex; flex-direction:column; background:var(--cream-50); color:var(--ink); border-radius:var(--r-lg); overflow:hidden; box-shadow:0 40px 70px -45px rgba(0,0,0,.8); transition:transform .45s var(--ease), box-shadow .45s var(--ease)}
+.wcard.reveal.is-in:hover{transform:translateY(-6px); box-shadow:0 50px 80px -40px rgba(0,0,0,.85)}
+.wcard--hl{outline:3px solid var(--sun-500); outline-offset:-3px}
+.wcard__img{position:relative; aspect-ratio:4/3; overflow:hidden; background:var(--cream-200)}
+.wcard__img img{width:100%; height:100%; object-fit:cover; object-position:50% 25%; transition:transform 1.2s var(--ease)}
+[data-card="reset"] .wcard__img img{object-position:50% 40%}
+.wcard:hover .wcard__img img{transform:scale(1.04)}
+.wcard__badge{position:absolute; top:14px; left:14px; background:var(--sun-500); color:var(--brown-950); font-weight:700; font-size:12px; letter-spacing:.08em; text-transform:uppercase; padding:6px 12px; border-radius:999px; box-shadow:0 6px 16px -6px rgba(0,0,0,.4)}
+.wcard__body{display:flex; flex-direction:column; flex:1; padding:24px 24px 26px}
+.wcard__kicker{font-size:11.5px; letter-spacing:.14em; text-transform:uppercase; font-weight:600; color:var(--amber-600); margin:0 0 6px}
+.wcard h3{font-size:clamp(24px,2.1vw,30px); line-height:1.08; margin:0 0 10px; color:var(--brown-800)}
+.wcard__what{color:var(--muted); font-size:15px; margin:0 0 16px}
+.wcard__facts{list-style:none; padding:0; margin:0 0 16px; display:grid; gap:9px; font-size:14.5px}
+.wcard__facts li{display:flex; align-items:flex-start; gap:10px; line-height:1.4}
+.wcard__facts svg{width:18px; height:18px; flex:none; margin-top:1px; stroke:var(--amber-500); stroke-width:1.8}
+.wcard__seats{display:flex; align-items:center; flex-wrap:wrap; gap:6px; font-size:13.5px; font-weight:600; color:var(--brown-700); background:#fff4d6; border:1px solid #f6dc9c; border-radius:12px; padding:9px 12px; margin:0 0 16px}
+.wcard__dot{width:8px; height:8px; border-radius:50%; background:#e0531f; box-shadow:0 0 0 0 rgba(224,83,31,.5); animation:seatPing 1.8s ease-out infinite}
+@keyframes seatPing{70%{box-shadow:0 0 0 8px rgba(224,83,31,0)} 100%{box-shadow:0 0 0 0 rgba(224,83,31,0)}}
+.wcard.is-full .wcard__dot{background:var(--muted); animation:none}
+.wcard__buy{margin-top:auto; display:flex; flex-direction:column; gap:14px; padding-top:16px; border-top:1px dashed var(--line)}
+.wcard__price{margin:0; display:flex; align-items:baseline; gap:8px}
+.wcard__price b{font-family:var(--display); font-size:34px; font-weight:700; letter-spacing:-.03em; color:var(--brown-900); line-height:1}
+.wcard__price span{font-size:14px; color:var(--muted)}
+.wcard__buy .btn--pay{justify-content:space-between; width:100%; font-size:16px}
+.wcard__more{margin-top:12px; font-size:14px; font-weight:600; color:var(--amber-600); text-decoration:none; align-self:center}
+.wcard__more:hover{text-decoration:underline; text-underline-offset:3px}
+.work__safe{display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:8px; text-align:center; margin:34px auto 6px; font-size:14px; color:rgba(248,236,218,.85)}
+.work__safe svg{width:16px; height:16px; color:var(--sun-400)}
+.work__help{text-align:center; margin:0; font-size:14px; color:rgba(248,236,218,.7)}
+.work__help a{color:var(--sun-400); font-weight:600}
+.lvl__buy .btn--pay{font-size:15px}
+
+/* About teaser button */
+.about__text .btn{margin-top:22px}
+.about .marquee{margin-top:70px}
+
+/* About page */
+.page-hero{background:radial-gradient(80% 90% at 80% 0%, rgba(255,180,51,.25), rgba(255,180,51,0) 60%), var(--brown-900); color:var(--cream-50); padding:150px 0 80px; margin-top:-80px}
+.page-hero__title{font-size:clamp(36px,5vw,66px); line-height:1.02; max-width:17ch; margin:0 0 18px}
+.page-hero__lead{font-size:18px; color:rgba(248,236,218,.78); max-width:46ch; margin:0}
+.about--page{padding-top:90px}
+
+/* Sticky price bar (all screen sizes) */
+.sticky-cta{display:flex; position:fixed; z-index:40; left:50%; bottom:calc(14px + env(safe-area-inset-bottom)); width:min(560px, calc(100% - 24px));
+  align-items:center; justify-content:space-between; gap:14px; padding:8px 8px 8px 22px; border-radius:999px; background:rgba(34,16,10,.94); backdrop-filter:blur(10px); color:var(--cream-50);
+  box-shadow:0 20px 44px -14px rgba(0,0,0,.6); transform:translate(-50%,160%); transition:transform .5s var(--ease)}
+.sticky-cta.is-shown{transform:translate(-50%,0)}
+.sticky-cta__t{margin:0; display:flex; align-items:baseline; gap:10px; line-height:1.2; min-width:0}
+.sticky-cta__t b{font-family:var(--display); font-size:22px; color:var(--sun-400); letter-spacing:-.02em}
+.sticky-cta__t span{font-size:13.5px; color:rgba(248,236,218,.8); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.sticky-cta .btn--pay{flex:none}
+
+@media (max-width:1020px){
+  .work-grid{grid-template-columns:1fr; max-width:520px; margin-inline:auto}
+}
+@media (max-width:860px){
+  .work{margin:0 8px}
+  .nav__pay{display:none}
+  .footer{padding-bottom:110px}
+  .page-hero{padding:130px 0 60px}
+}
+@media (max-width:520px){
+  .talk img{aspect-ratio:auto; height:auto; object-fit:contain}
+  .talk p{position:static; display:inline-block; margin-top:10px; background:var(--brown-800)}
+  .sticky-cta{padding-left:18px}
+  .sticky-cta__t{flex-direction:column; gap:0}
+  .sticky-cta__t b{font-size:19px}
+  .sticky-cta__t span{font-size:12px}
+  .wcard__body{padding:20px 18px 22px}
+}
+@media (prefers-reduced-motion:reduce){
+  .btn--pay,.btn--pay::before,.wcard__dot{animation:none !important}
+}
+[data-card="consult"] .wcard__img img{object-position:50% 92%}
+.nw{white-space:nowrap}

@@ -4,7 +4,7 @@
    ============================================================ */
 window.EKAT = {
 
-  /* 1. FREE 30-MINUTE CALL
+  /* 1. FREE 30-MINUTE CALL (no longer shown on the site)
      Paste your Google Calendar booking page link here, for example
      "https://calendar.app.google/AbC123xyz".
      Leave it empty ("") and the site shows its own day/time picker
@@ -45,7 +45,7 @@ window.EKAT = {
   },
 
   /* 4. PAID 45-MINUTE WELLBEING CONSULTATION
-     Shown as a link under the free call. Empty payUrl = hidden. */
+     Used by every "Book" button and the sticky bar at the bottom. */
   consult: {
     payUrl: "https://rzp.io/rzp/ekatvahum-consultation",
     price: "₹1,000",

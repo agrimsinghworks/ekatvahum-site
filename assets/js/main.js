@@ -20,30 +20,6 @@
     a.rel = "noopener";
   });
 
-  // "What do you want to change first?" chips build a WhatsApp message
-  const chips = [...document.querySelectorAll(".chip")];
-  const send = document.querySelector("[data-feel-send]");
-  const updateSend = () => {
-    const picked = chips.filter((c) => c.getAttribute("aria-pressed") === "true").map((c) => c.textContent.trim().toLowerCase());
-    if (!picked.length) {
-      send.classList.remove("is-ready");
-      send.innerHTML = 'Pick one or more, then send it to me <span aria-hidden="true">→</span>';
-      send.removeAttribute("target");
-      send.href = "#programmes";
-      return;
-    }
-    send.classList.add("is-ready");
-    send.innerHTML = `Send "${picked.join(", ")}" to Agrim <span aria-hidden="true">→</span>`;
-    send.href = wa(`Hi Agrim, I want to work on: ${picked.join(", ")}. Which programme fits me?`);
-    send.target = "_blank";
-    send.rel = "noopener";
-  };
-  chips.forEach((c) => c.addEventListener("click", () => {
-    c.setAttribute("aria-pressed", c.getAttribute("aria-pressed") === "true" ? "false" : "true");
-    updateSend();
-  }));
-  if (send) updateSend();
-
   // Mobile menu
   const menuBtn = document.querySelector(".menu-btn");
   const menu = document.getElementById("mobile-menu");
@@ -364,6 +340,7 @@
   const sticky = document.querySelector(".sticky-cta");
   const finalSec = document.querySelector(".final");
   const feedSec = document.querySelector(".feed");
+  const workSec = document.querySelector(".work");
   let ticking = false;
   const onScroll = () => {
     const y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
@@ -378,7 +355,9 @@
       const nearEnd = finalSec && finalSec.getBoundingClientRect().top < innerHeight;
       const fr = feedSec && feedSec.getBoundingClientRect();
       const inFeed = fr && fr.top < innerHeight * 0.5 && fr.bottom > innerHeight * 0.5;
-      sticky.classList.toggle("is-shown", y > innerHeight * 0.8 && !nearEnd && !inFeed);
+      const wr = workSec && workSec.getBoundingClientRect();
+      const inWork = wr && wr.top < innerHeight * 0.85 && wr.bottom > innerHeight * 0.15;
+      sticky.classList.toggle("is-shown", y > innerHeight * 0.8 && !nearEnd && !inFeed && !inWork);
     }
     ticking = false;
   };
@@ -531,18 +510,17 @@
     t.querySelectorAll(".reveal").forEach((n) => { n.style.transition = "none"; n.classList.add("is-in"); requestAnimationFrame(() => requestAnimationFrame(() => { n.style.transition = ""; })); });
   });
 
-  /* ---------- START HERE: free call, Lifestyle Reset, Home Workouts ---------- */
+  /* ---------- WORK WITH ME: prices, seats, and one-click payment ---------- */
   (() => {
     const C = window.EKAT || {};
     const $ = (q, r = document) => r.querySelector(q);
-    const DAY = 864e5;
+    const $$ = (q, r = document) => [...r.querySelectorAll(q)];
     const D = (s) => new Date(s + "T00:00:00Z");
     const key = (d) => d.toISOString().slice(0, 10);
     const istNow = () => new Date(Date.now() + 330 * 6e4);           // IST wall clock, read with getUTC*
     const today = () => { const n = istNow(); return new Date(Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate())); };
-    const fmtDate = (d, o = { day: "numeric", month: "long" }) => d.toLocaleDateString("en-IN", { ...o, timeZone: "UTC" });
-    const fmtTime = (m) => { const h = Math.floor(m / 60), mm = m % 60, h12 = ((h + 11) % 12) + 1; return `${h12}${mm ? ":" + String(mm).padStart(2, "0") : ""} ${h < 12 ? "am" : "pm"}`; };
-    const toMin = (s) => { const [h, m] = s.split(":").map(Number); return h * 60 + m; };
+    const fmtDate = (d) => d.toLocaleDateString("en-IN", { day: "numeric", month: "long", timeZone: "UTC" });
+    const setAll = (q, text) => $$(q).forEach((n) => (n.textContent = text));
 
     // Lifestyle Reset: starts on the 1st and 15th, from firstStart
     const R = C.reset || {};
@@ -559,167 +537,83 @@
       }
       return out;
     };
-    const reset = (() => {
-      const spots = R.spots || 5;
-      const [c0, c1] = resetStarts(2);
-      const taken = Math.min(spots, (R.taken || {})[key(c0)] || 0);
-      const full = taken >= spots;
-      return { spots, taken, full, date: full ? c1 : c0, fullDate: c0 };
-    })();
-    const rCard = $("[data-reset]");
-    if (rCard) {
-      $("[data-reset-date]", rCard).textContent = reset.full ? `Waitlist for ${fmtDate(reset.date)}` : fmtDate(reset.date);
-      $("[data-reset-left]", rCard).textContent = reset.full ? `${fmtDate(reset.fullDate)} is full` : `${reset.spots - reset.taken} of ${reset.spots} spots open`;
-      $("[data-reset-cta]", rCard).textContent = reset.full ? "Join the waitlist" : "Reserve my spot";
-      const seats = $("[data-reset-seats]", rCard);
-      for (let i = 0; i < reset.spots; i++) { const s = document.createElement("span"); if (i < reset.taken) s.className = "is-taken"; seats.appendChild(s); }
-      if (R.price) $(".scard__what", rCard).insertAdjacentHTML("afterend", `<p class="scard__price">${R.price}</p>`);
-    }
+    const spots = R.spots || 5;
+    const [c0, c1] = resetStarts(2);
+    const rTaken = Math.min(spots, (R.taken || {})[key(c0)] || 0);
+    const rFull = rTaken >= spots;
+    const rDate = rFull ? c1 : c0;
+    setAll("[data-reset-date]", fmtDate(rDate));
+    setAll("[data-reset-left]", rFull ? `${fmtDate(c0)} is full · waitlist open` : `Only ${spots - rTaken} of ${spots} spots left`);
 
-    // Home Workouts: one start date, two batches
+    // Home Workouts: one start date, two batches, one payment page (batch is chosen there)
     const H = C.hw || {};
     const hwStart = D(H.start || key(today()));
     const hwStarted = today() >= hwStart;
-    const hwPer = H.seatsPerBatch || 5;
-    const hwLeft = (b) => Math.max(0, hwPer - ((H.batches || {})[b]?.taken || 0));
-    let batch = "am";
-    const hCard = $("[data-hw]");
-    const paintHw = () => {
-      if (!hCard) return;
-      hCard.querySelectorAll("[data-batch]").forEach((b) => {
-        const k = b.dataset.batch, left = hwLeft(k);
-        b.setAttribute("aria-checked", String(k === batch));
-        $(`[data-batch-left="${k}"]`, hCard).textContent = hwStarted ? "Next batch soon" : left ? `${left} seat${left > 1 ? "s" : ""} left` : "Full · waitlist";
-      });
-      $("[data-hw-cta]", hCard).textContent = hwStarted || !hwLeft(batch) ? "Join the waitlist" : "Reserve my seat";
-    };
-    if (hCard) {
-      $("[data-hw-date]", hCard).textContent = fmtDate(hwStart);
-      hCard.querySelectorAll("[data-batch]").forEach((b) => b.addEventListener("click", () => { batch = b.dataset.batch; paintHw(); }));
-      if (H.price) $(".scard__what", hCard).insertAdjacentHTML("afterend", `<p class="scard__price">${H.price}</p>`);
-      paintHw();
-    }
-    // Paid consultation link under the free call
+    const per = H.seatsPerBatch || 5;
+    const batches = H.batches || {};
+    const left = Object.values(batches).map((b) => Math.max(0, per - (b.taken || 0)));
+    const hwFull = hwStarted || (left.length && left.every((n) => n === 0));
+    setAll("[data-hw-date]", fmtDate(hwStart));
+    setAll("[data-hw-left]", hwStarted ? "Next batch opening soon" : hwFull ? "Both batches full · waitlist open"
+      : left.every((n) => n === left[0]) ? `Only ${left[0]} seats left in each batch`
+      : Object.values(batches).map((b, i) => `${b.label.replace(" IST", "")}: ${left[i]} left`).join(" · "));
+    const hwPay = Object.values(batches).map((b) => b.payUrl).find(Boolean);
+
+    // Prices from the config
     const K = C.consult || {};
-    const kLink = $("[data-consult]");
-    if (kLink && K.payUrl) {
-      kLink.href = K.payUrl;
-      if (K.price) $("[data-consult-price]", kLink).textContent = K.price;
-      kLink.hidden = false;
-    }
-    const anyPay = R.payUrl || Object.values(H.batches || {}).some((b) => b.payUrl);
-    const payNote = $("[data-pay-note]");
-    if (payNote && anyPay) payNote.lastChild.textContent = "Payments are handled securely by Razorpay. Your spot is confirmed as soon as you pay.";
+    const price = { consult: K.price, reset: R.price, hw: H.price };
+    Object.entries(price).forEach(([k, v]) => v && setAll(`[data-price="${k}"]`, v));
 
-    // Shared dialog opener
-    const open = (id) => {
-      const d = document.getElementById(id);
-      if (!d || typeof d.showModal !== "function") return false;
-      document.querySelectorAll("dialog[open]").forEach((o) => o !== d && o.close());
-      d.showModal(); document.documentElement.style.overflow = "hidden";
-      return true;
+    // What each pay button does
+    const plan = {
+      consult: { name: "Wellbeing Consultation", pay: K.payUrl, wait: false },
+      reset: { name: "Lifestyle Reset", pay: R.payUrl, wait: rFull, date: fmtDate(rDate) },
+      hw: { name: "Integrative Home Workouts", pay: hwPay, wait: hwFull, date: fmtDate(hwStart) },
     };
-    ["book", "enrol"].forEach((id) => {
-      const d = document.getElementById(id); if (!d) return;
-      d.addEventListener("close", () => { if (!document.querySelector("dialog[open]")) document.documentElement.style.overflow = ""; });
-      d.addEventListener("click", (e) => { if (e.target === d) d.close(); });
-      d.querySelectorAll("[data-close]").forEach((c) => c.addEventListener("click", () => d.close()));
-    });
-
-    /* Book a free call */
-    const book = document.getElementById("book");
-    let pickDay = null, pickMin = null;
-    const daysEl = $("[data-days]", book), timesEl = $("[data-times]", book), sumEl = $("[data-sum]", book), sendEl = $("[data-book-send]", book);
-    const slotDays = () => {
-      const out = []; const days = C.callDays || [1, 2, 3, 4, 5, 6];
-      for (let d = today(); out.length < (C.daysAhead || 6); d = new Date(+d + DAY)) {
-        if (!days.includes(d.getUTCDay())) continue;
-        if (slotTimes(d).length) out.push(d);
-      }
-      return out;
-    };
-    const slotTimes = (d) => {
-      const len = C.callLength || 30, a = toMin(C.callStart || "10:00"), b = toMin(C.callEnd || "18:00");
-      const n = istNow(); const isToday = key(d) === key(today()); const nowMin = n.getUTCHours() * 60 + n.getUTCMinutes() + 90; // at least 90 min notice
-      const out = []; for (let m = a; m + len <= b; m += len) if (!isToday || m >= nowMin) out.push(m);
-      return out;
-    };
-    const paintBook = () => {
-      sendEl.classList.toggle("is-off", pickMin === null);
-      sendEl.setAttribute("aria-disabled", String(pickMin === null));
-      if (pickDay && pickMin !== null) {
-        const when = `${fmtDate(pickDay, { weekday: "long", day: "numeric", month: "long" })} at ${fmtTime(pickMin)} IST`;
-        sumEl.innerHTML = `<b>${when}</b> · 30 minutes`;
-        sendEl.href = wa(`Hi Agrim, I'd like to book the free 30-minute call on ${when}.`);
-      } else sumEl.textContent = pickDay ? "Now choose a time." : "Pick a day and a time.";
-    };
-    const renderTimes = () => {
-      timesEl.innerHTML = "";
-      slotTimes(pickDay).forEach((m) => {
-        const b = document.createElement("button"); b.type = "button"; b.setAttribute("role", "radio");
-        b.setAttribute("aria-checked", String(m === pickMin)); b.textContent = fmtTime(m);
-        b.addEventListener("click", () => { pickMin = m; renderTimes(); paintBook(); });
-        timesEl.appendChild(b);
-      });
-    };
-    const renderDays = () => {
-      daysEl.innerHTML = "";
-      slotDays().forEach((d) => {
-        const b = document.createElement("button"); b.type = "button"; b.setAttribute("role", "radio");
-        b.setAttribute("aria-checked", String(pickDay && key(d) === key(pickDay)));
-        b.innerHTML = `<small>${key(d) === key(today()) ? "Today" : fmtDate(d, { weekday: "short" })}</small><b>${d.getUTCDate()}</b><small>${fmtDate(d, { month: "short" })}</small>`;
-        b.addEventListener("click", () => { pickDay = d; pickMin = null; renderDays(); renderTimes(); paintBook(); });
-        daysEl.appendChild(b);
-      });
-    };
-    sendEl?.addEventListener("click", (e) => { if (pickMin === null) e.preventDefault(); });
-    const openBook = () => {
-      if (C.calendarUrl) {
-        const g = $("[data-gcal]", book);
-        if (!g.firstChild) g.innerHTML = `<iframe src="${C.calendarUrl}${C.calendarUrl.includes("?") ? "&" : "?"}gv=true" title="Book a time with Agrim" loading="lazy"></iframe><a class="gcal__alt" href="${C.calendarUrl}" target="_blank" rel="noopener">Open the booking page in a new tab →</a>`;
-        g.hidden = false; $("[data-picker]", book).hidden = true; book.classList.add("has-gcal");
-      } else { if (!pickDay) pickDay = slotDays()[0]; renderDays(); renderTimes(); paintBook(); }
-      return open("book");
-    };
-    document.querySelectorAll("[data-book]").forEach((b) => b.addEventListener("click", (e) => { if (openBook()) e.preventDefault(); }));
-
-    /* Reserve / waitlist */
     const enrol = document.getElementById("enrol");
-    const form = $("[data-enrol-form]", enrol);
     let ctx = null;
-    const openEnrol = (prog) => {
-      if (prog === "reset") {
-        ctx = { prog, name: "Lifestyle Reset", wait: reset.full, date: fmtDate(reset.date), pay: R.payUrl };
-        $("[data-enrol-lead]", enrol).textContent = reset.full
-          ? `${fmtDate(reset.fullDate)} is full. Join the waitlist for ${ctx.date} and you'll be first in line.`
-          : `60 days, one to one. Starts ${ctx.date}. ${reset.spots - reset.taken} of ${reset.spots} spots open.`;
-      } else {
-        const b = (H.batches || {})[batch] || { label: batch };
-        ctx = { prog, name: "Integrative Home Workouts", wait: hwStarted || !hwLeft(batch), date: fmtDate(hwStart), batch: b.label, pay: b.payUrl };
-        $("[data-enrol-lead]", enrol).textContent = ctx.wait
-          ? `The ${b.label} batch is full. Join the waitlist and I'll message you when the next batch opens.`
-          : `8 weeks, live, from ${ctx.date}. Batch: ${b.label}. ${hwLeft(batch)} seat${hwLeft(batch) > 1 ? "s" : ""} left.`;
-      }
-      $("[data-enrol-kicker]", enrol).textContent = ctx.name + (ctx.batch ? ` · ${ctx.batch}` : "");
+    const openEnrol = (k) => {
+      if (!enrol || typeof enrol.showModal !== "function") return false;
+      ctx = { k, ...plan[k] };
+      $("[data-enrol-kicker]", enrol).textContent = ctx.name;
       $("[data-enrol-title]", enrol).textContent = ctx.wait ? "Join the waitlist" : "Reserve your spot";
-      const payNow = ctx.pay && !ctx.wait;
-      $("[data-enrol-submit]", enrol).textContent = ctx.wait ? "Join on WhatsApp" : payNow ? "Continue to payment" : "Reserve on WhatsApp";
+      $("[data-enrol-lead]", enrol).textContent = ctx.wait
+        ? "This one is full right now. Leave your details and you'll be first in line for the next start."
+        : `Starts ${ctx.date || "soon"}. Leave your details and I'll send you a secure payment link.`;
+      $("[data-enrol-submit]", enrol).textContent = ctx.wait ? "Join on WhatsApp" : "Reserve on WhatsApp";
       $("[data-enrol-small]", enrol).textContent = ctx.wait
         ? "This opens WhatsApp with your details filled in. No payment needed for the waitlist."
-        : payNow ? "You'll go to a secure Razorpay page to pay. I'll message you on WhatsApp to set up your start."
-        : "This opens WhatsApp with your details filled in. I'll reply with the fee and a secure payment link.";
-      return open("enrol");
+        : "This opens WhatsApp with your details filled in.";
+      document.querySelectorAll("dialog[open]").forEach((o) => o.close());
+      enrol.showModal(); document.documentElement.style.overflow = "hidden";
+      return true;
     };
-    document.querySelectorAll("[data-enrol]").forEach((b) => b.addEventListener("click", (e) => { if (openEnrol(b.dataset.enrol)) e.preventDefault(); }));
-    form?.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const f = new FormData(form);
-      const msg = `Hi Agrim, I'd like to ${ctx.wait ? "join the waitlist for" : "reserve a spot in"} ${ctx.name}` +
-        `${ctx.batch ? ` (${ctx.batch} batch)` : ""}, starting ${ctx.date}.\n\nName: ${f.get("name")}\nWhatsApp: ${f.get("phone")}\nMain goal: ${f.get("goal")}`;
-      if (ctx.pay && !ctx.wait) window.open(ctx.pay, "_blank", "noopener");
-      else window.open(wa(msg), "_blank", "noopener");
-      enrol.close();
+    $$("[data-pay]").forEach((a) => {
+      const p = plan[a.dataset.pay]; if (!p) return;
+      const lbl = $("[data-pay-label]", a);
+      if (p.wait) {
+        if (lbl) lbl.textContent = "Join the waitlist";
+        a.closest(".wcard")?.classList.add("is-full");
+        a.addEventListener("click", (e) => { if (openEnrol(a.dataset.pay)) e.preventDefault(); });
+      } else if (p.pay) {
+        a.href = p.pay; a.target = "_blank"; a.rel = "noopener";
+      } else {
+        a.addEventListener("click", (e) => { if (openEnrol(a.dataset.pay)) e.preventDefault(); });
+      }
     });
+
+    if (enrol) {
+      enrol.addEventListener("close", () => { if (!document.querySelector("dialog[open]")) document.documentElement.style.overflow = ""; });
+      enrol.addEventListener("click", (e) => { if (e.target === enrol) enrol.close(); });
+      enrol.querySelectorAll("[data-close]").forEach((c) => c.addEventListener("click", () => enrol.close()));
+      $("[data-enrol-form]", enrol)?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const f = new FormData(e.target);
+        const msg = `Hi Agrim, I'd like to ${ctx.wait ? "join the waitlist for" : "reserve a spot in"} ${ctx.name}.\n\nName: ${f.get("name")}\nWhatsApp: ${f.get("phone")}\nMain goal: ${f.get("goal")}`;
+        window.open(wa(msg), "_blank", "noopener");
+        enrol.close();
+      });
+    }
   })();
 
   document.querySelectorAll("[data-year]").forEach((n) => (n.textContent = new Date().getFullYear()));

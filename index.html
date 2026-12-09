@@ -33,7 +33,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
 <link rel="preload" as="image" href="assets/img/agrim-desk.jpg" fetchpriority="high">
-<link rel="stylesheet" href="assets/css/style.css?v=20261210a">
+<link rel="stylesheet" href="assets/css/style.css?v=20261211a">
 
 <script type="application/ld+json">
 {
@@ -116,7 +116,7 @@
 </svg>
 
 <div class="announce">
-  <p>New batches start 1 January · 5 spots each. <a href="#start">See what's open <span aria-hidden="true">»</span></a></p>
+  <p><b>New batches start 1 January</b> · only 5 spots each <a href="#programmes">Grab yours <span aria-hidden="true">»</span></a></p>
 </div>
 
 <div class="frame">
@@ -125,15 +125,15 @@
     <a href="#why">Why it works</a>
     <a href="#results">Results</a>
     <a href="#programmes">Programmes</a>
-    <a href="#start">Start here</a>
-    <a href="#about">About</a>
+    <a href="about.html">About</a>
+    <a href="#faq">Questions</a>
   </nav>
   <a class="brand" href="#top" aria-label="Ekatvahum home">
     <img src="assets/img/logo-mark-sm.png" alt="" width="42" height="32">
     <span>ekatvahum</span>
   </a>
   <div class="nav__cta">
-    <a class="btn btn--light btn--sm" href="#start" data-book>Book a free call <span class="btn__icon" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></a>
+    <a class="btn btn--pay btn--sm nav__pay" href="#programmes" data-pay="consult">Book a session</a>
     <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
   </div>
 </header>
@@ -141,9 +141,7 @@
   <a href="#why">Why it works</a>
   <a href="#results">Results</a>
   <a href="#programmes">Programmes</a>
-  <a href="#start">Start here</a>
-  <a href="#tracks">Is this you?</a>
-  <a href="#about">About</a>
+  <a href="about.html">About me</a>
   <a href="#faq">Questions</a>
 </div>
 
@@ -168,28 +166,15 @@
       <li><svg><use href="#i-mind"/></svg>Psychology</li>
     </ul>
     <div class="hero__actions reveal">
-      <a class="btn btn--light" href="#programmes">See programmes <span class="btn__icon" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></a>
-      <button class="btn btn--ghost" type="button" data-book>Book a free call</button>
+      <a class="btn btn--pay" href="#programmes">See how to work with me <span class="btn__icon" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></a>
     </div>
-    <a class="hero__me reveal" href="#about">
+    <a class="hero__me reveal" href="about.html">
       <img src="assets/img/agrim-thumb.jpg" alt="" width="56" height="56">
       <span class="hero__me-t"><b>Agrim Singh</b><span>Wellness coach</span></span>
       <span class="hero__me-k">Know more <span aria-hidden="true">→</span></span>
     </a>
   </div>
 
-  <form class="feel reveal" aria-labelledby="feel-title">
-    <p class="feel__title" id="feel-title">What do you want to change first?</p>
-    <div class="feel__chips" role="group" aria-label="Pick what you want to work on">
-      <button type="button" class="chip" aria-pressed="false">Lose fat</button>
-      <button type="button" class="chip" aria-pressed="false">Sleep better</button>
-      <button type="button" class="chip" aria-pressed="false">Less stress</button>
-      <button type="button" class="chip" aria-pressed="false">More energy</button>
-      <button type="button" class="chip" aria-pressed="false">Get stronger</button>
-      <button type="button" class="chip" aria-pressed="false">Stop late-night eating</button>
-    </div>
-    <a class="feel__send" href="#" data-feel-send>Pick one or more, then send it to me <span aria-hidden="true">→</span></a>
-  </form>
 </section>
 
 <!-- MERGE: four specialists become one plan (scroll-driven) -->
@@ -242,13 +227,13 @@
     <div class="stats">
       <button class="flip reveal" type="button" aria-pressed="false">
         <span class="flip__in">
-          <span class="flip__f"><span class="flip__ic"><svg><use href="#i-people"/></svg></span><span class="flip__n"><span data-count="1000">0</span>+</span><span class="flip__l">people coached</span></span>
-          <span class="flip__b"><b>1,000+ people</b><span>Busy parents, desk workers, and one 60-year-old on his first ever diet plan.</span></span>
+          <span class="flip__f"><span class="flip__ic"><svg><use href="#i-people"/></svg></span><span class="flip__n"><span data-count="1048">0</span></span><span class="flip__l">people coached</span></span>
+          <span class="flip__b"><b>1,048 people</b><span>Busy parents, desk workers, and one 60-year-old on his first ever diet plan.</span></span>
         </span>
       </button>
       <button class="flip reveal" type="button" aria-pressed="false">
         <span class="flip__in">
-          <span class="flip__f"><span class="flip__ic"><svg><use href="#i-check"/></svg></span><span class="flip__n"><span data-count="70">0</span>+</span><span class="flip__l">before-and-after photos</span></span>
+          <span class="flip__f"><span class="flip__ic"><svg><use href="#i-check"/></svg></span><span class="flip__n"><span data-count="74">0</span>+</span><span class="flip__l">transformations</span></span>
           <span class="flip__b"><b>12 of them are just below</b><span>Each with the client's own words about how it went.</span></span>
         </span>
       </button>
@@ -275,17 +260,10 @@
       <div>
         <p class="tag reveal"><span class="tag__dot"></span>Real clients, real numbers</p>
         <h2 class="h2 reveal">Real people. Real results.</h2>
-        <p class="lead reveal">Every photo and review here is from a client I coached on the FITTR app, posted by them.</p>
       </div>
     </div>
 
     <div class="tf-head">
-      <p class="tf-total"><span data-count="132">0</span> kg lost by the 12 people below</p>
-      <div class="tf-filter" role="group" aria-label="Filter transformations">
-        <button type="button" aria-pressed="true" data-f="all">All</button>
-        <button type="button" aria-pressed="false" data-f="w">Women</button>
-        <button type="button" aria-pressed="false" data-f="m">Men</button>
-      </div>
       <div class="tf-arrows">
         <button type="button" data-tf="-1" aria-label="Previous"><svg><use href="#i-arrow"/></svg></button>
         <button type="button" data-tf="1" aria-label="Next"><svg><use href="#i-arrow"/></svg></button>
@@ -351,214 +329,93 @@
   <div class="proof__img protect"><img alt="" draggable="false"><span class="shield" aria-hidden="true"></span></div>
 </dialog>
 
-<!-- PROGRAMMES -->
-<section class="programmes section" id="programmes">
+<!-- WORK WITH ME: three ways, each one click from payment -->
+<section class="work section" id="programmes" aria-labelledby="work-title">
   <div class="wrap">
     <div class="sec-head sec-head--center">
-      <p class="tag reveal"><span class="tag__dot"></span>Programmes</p>
-      <h2 class="h2 reveal">How can you work with me?</h2>
-      <p class="lead reveal">Two ways. Coached by me alone, or live classes in a small group.</p>
+      <p class="tag tag--dark reveal"><span class="tag__dot"></span>Programmes</p>
+      <h2 class="h2 reveal" id="work-title">How can you <em>work with me?</em></h2>
+      <p class="lead reveal">Three ways to start. Pick one, pay securely, and I'll message you on WhatsApp within 24 hours.</p>
     </div>
 
-    <div class="prog-grid">
-      <span class="prog-or" aria-hidden="true">or</span>
-      <!-- Lifestyle Reset card -->
-      <article class="pcard pcard--dark reveal">
-        <div class="pcard__fig">
-          <svg class="wheel" viewBox="0 0 400 400" aria-hidden="true">
-            <circle class="wheel__track" cx="200" cy="200" r="138"/>
-            <g class="wheel__segs">
-              <circle class="wheel__seg" cx="200" cy="200" r="138" style="--i:0"/>
-              <circle class="wheel__seg" cx="200" cy="200" r="138" style="--i:1"/>
-              <circle class="wheel__seg" cx="200" cy="200" r="138" style="--i:2"/>
-              <circle class="wheel__seg" cx="200" cy="200" r="138" style="--i:3"/>
-            </g>
-            <circle class="wheel__orbit" cx="200" cy="200" r="178"/>
-            <circle class="wheel__dot" cx="200" cy="22" r="6"/>
-            <circle class="wheel__hub" cx="200" cy="200" r="70"/>
-            <text class="wheel__you" x="200" y="196">You</text>
-            <text class="wheel__sub" x="200" y="220">one to one</text>
-          </svg>
-          <span class="wheel__lbl" style="--x:50%;--y:2%;--i:0"><svg><use href="#i-mind"/></svg>Mind</span>
-          <span class="wheel__lbl" style="--x:98%;--y:50%;--i:1"><svg><use href="#i-train"/></svg>Body</span>
-          <span class="wheel__lbl" style="--x:50%;--y:98%;--i:2"><svg><use href="#i-spirit"/></svg>Spirit</span>
-          <span class="wheel__lbl" style="--x:2%;--y:50%;--i:3"><svg><use href="#i-people"/></svg>Community</span>
-        </div>
-        <div class="pcard__body">
-          <p class="pcard__kicker">Option 1 · Personal coaching</p>
-          <h3>Lifestyle Reset</h3>
-          <p class="pcard__what">I coach you one to one to lose fat, sleep better and handle stress.</p>
-          <dl class="pfacts">
-            <div><dt>Who</dt><dd>Just you and me</dd></div>
-            <div><dt>How</dt><dd>Video calls + daily WhatsApp check-ins</dd></div>
-            <div><dt>Covers</dt><dd>Food, workouts, sleep, stress, plus a physio session</dd></div>
-            <div><dt>Length</dt><dd>60 days to start</dd></div>
-          </dl>
-          <button class="btn btn--light" type="button" data-open="lifestyle-reset">Know more <span class="btn__icon" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></button>
-        </div>
-      </article>
-
-      <!-- Home Workouts card -->
-      <article class="pcard reveal">
-        <div class="pcard__fig call" aria-label="A live class: Agrim coaching five people on a video call, with the sixth seat closed" role="img">
-          <div class="call__top"><span class="live-dot"></span>Live · Squat set <b data-set>2</b> of 3<span class="call__time" data-time>00:42</span></div>
-          <div class="call__grid">
-            <div class="call__coach"><img src="assets/img/agrim-strength.jpg" alt="" width="760" height="992" loading="lazy"><span class="call__name">Agrim · coach</span><span class="call__mic"><svg><use href="#i-chat"/></svg></span></div>
-            <div class="call__tile" style="--i:0"><svg class="fig fig--squat" viewBox="0 0 60 70" aria-hidden="true"><g class="fig__up"><circle cx="30" cy="14" r="7"/><path d="M30 21v20"/><path class="fig__al" d="M30 26l-12 8"/><path class="fig__ar" d="M30 26l12 8"/></g><g class="fig__legs"><path d="M30 41l-9 22M30 41l9 22"/></g><path class="fig__mat" d="M10 66h40"/></svg><span class="call__name">You</span><span class="call__cue">Knees out ✓</span></div><div class="call__tile" style="--i:1"><svg class="fig fig--jack" viewBox="0 0 60 70" aria-hidden="true"><g class="fig__up"><circle cx="30" cy="14" r="7"/><path d="M30 21v20"/><path class="fig__al" d="M30 26l-12 8"/><path class="fig__ar" d="M30 26l12 8"/></g><g class="fig__legs"><path d="M30 41l-9 22M30 41l9 22"/></g><path class="fig__mat" d="M10 66h40"/></svg><span class="call__name">Member</span><span class="call__cue">Nice pace ✓</span></div><div class="call__tile" style="--i:2"><svg class="fig fig--press" viewBox="0 0 60 70" aria-hidden="true"><g class="fig__up"><circle cx="30" cy="14" r="7"/><path d="M30 21v20"/><path class="fig__al" d="M30 26l-12 8"/><path class="fig__ar" d="M30 26l12 8"/></g><g class="fig__legs"><path d="M30 41l-9 22M30 41l9 22"/></g><path class="fig__mat" d="M10 66h40"/></svg><span class="call__name">Member</span><span class="call__cue">Elbows in ✓</span></div><div class="call__tile" style="--i:3"><svg class="fig fig--squat" viewBox="0 0 60 70" aria-hidden="true"><g class="fig__up"><circle cx="30" cy="14" r="7"/><path d="M30 21v20"/><path class="fig__al" d="M30 26l-12 8"/><path class="fig__ar" d="M30 26l12 8"/></g><g class="fig__legs"><path d="M30 41l-9 22M30 41l9 22"/></g><path class="fig__mat" d="M10 66h40"/></svg><span class="call__name">Member</span><span class="call__cue">Good depth ✓</span></div><div class="call__tile" style="--i:4"><svg class="fig fig--jack" viewBox="0 0 60 70" aria-hidden="true"><g class="fig__up"><circle cx="30" cy="14" r="7"/><path d="M30 21v20"/><path class="fig__al" d="M30 26l-12 8"/><path class="fig__ar" d="M30 26l12 8"/></g><g class="fig__legs"><path d="M30 41l-9 22M30 41l9 22"/></g><path class="fig__mat" d="M10 66h40"/></svg><span class="call__name">Member</span><span class="call__cue">Breathe out ✓</span></div>
-            <div class="call__full"><svg><use href="#i-lock"/></svg><b>Seat 6</b><span>Batch full at 5</span></div>
-            <div class="call__chat"><b>Agrim</b><span data-chat>Watching each of you. Squats, slow on the way down.</span></div>
-          </div>
-        </div>
-        <div class="pcard__body">
-          <p class="pcard__kicker">Option 2 · Group classes</p>
-          <h3>Integrative Home Workouts</h3>
-          <p class="pcard__what">Live workout classes from home, with me and up to 4 others.</p>
-          <dl class="pfacts">
-            <div><dt>Who</dt><dd>A small group, 5 people max</dd></div>
-            <div><dt>How</dt><dd>Live video classes, 4 a week</dd></div>
-            <div><dt>Covers</dt><dd>Strength, yoga and breathwork</dd></div>
-            <div><dt>Length</dt><dd>8 weeks from 1 January · 8 am or 8 pm IST</dd></div>
-          </dl>
-          <button class="btn btn--dark" type="button" data-open="home-workouts">Know more <span class="btn__icon" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></button>
-        </div>
-      </article>
-    </div>
-    <p class="prog-help reveal">Not sure which one? <a href="#start" data-book>Book a free 30-minute call</a> and I'll tell you honestly.</p>
-  </div>
-</section>
-
-<!-- START HERE: free call, Lifestyle Reset, Home Workouts -->
-<section class="start section" id="start" aria-labelledby="start-title">
-  <div class="wrap">
-    <div class="sec-head sec-head--center">
-      <p class="tag reveal"><span class="tag__dot"></span>Start here</p>
-      <h2 class="h2 reveal" id="start-title">Pick your first step.</h2>
-      <p class="lead reveal">Not sure which one fits? Book the free call. I'll tell you honestly what will work for your goals, even if it's neither.</p>
-    </div>
-
-    <div class="start-grid">
-      <!-- 1 · Free call -->
-      <article class="scard scard--call reveal">
-        <div class="scard__img"><img src="assets/img/agrim-meditate.jpg" alt="Agrim Singh sitting cross-legged by a mountain lake, hands folded, eyes closed" width="1200" height="1500" loading="lazy" decoding="async"><span class="scard__badge">Free</span></div>
-        <div class="scard__body">
-          <p class="scard__kicker">Step 1 · Not sure yet</p>
-          <h3>30-minute call with me</h3>
-          <p class="scard__what">Tell me your goals and your week. I'll tell you what would work best for you.</p>
-          <ul class="scard__facts">
-            <li><svg><use href="#i-cal"/></svg>Monday to Saturday</li>
-            <li><svg><use href="#i-live"/></svg>10 am – 6 pm IST · Google Meet</li>
+    <div class="work-grid">
+      <!-- 1 · Consultation -->
+      <article class="wcard reveal" data-card="consult">
+        <div class="wcard__img"><img src="assets/img/agrim-desk.jpg" alt="Agrim Singh at his consultation desk" width="960" height="999" loading="lazy" decoding="async"><span class="wcard__badge">Start here</span></div>
+        <div class="wcard__body">
+          <p class="wcard__kicker">One session · 45 minutes</p>
+          <h3>Wellbeing Consultation</h3>
+          <p class="wcard__what">An in-depth video session with me. We go through your sleep, food, movement and stress, and you leave knowing what to change first.</p>
+          <ul class="wcard__facts">
+            <li><svg><use href="#i-live"/></svg>One to one on video</li>
+            <li><svg><use href="#i-cal"/></svg>Monday to Saturday, at a time that suits you</li>
+            <li><svg><use href="#i-check"/></svg>A clear first step, and which programme fits you</li>
           </ul>
-          <button class="btn btn--light" type="button" data-book>Pick a time <span class="btn__icon" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></button>
-          <a class="scard__alt" href="#" target="_blank" rel="noopener" data-consult hidden>Want a deeper session? <b>45-min consultation · <span data-consult-price>₹1,000</span></b> <span aria-hidden="true">→</span></a>
+          <div class="wcard__buy">
+            <p class="wcard__price"><b data-price="consult">₹1,000</b><span>for 45 minutes</span></p>
+            <a class="btn btn--pay" href="#programmes" data-pay="consult"><span data-pay-label>Book my session</span> <span class="btn__icon" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></a>
+          </div>
+          <a class="wcard__more" href="#faq">What happens in the session <span aria-hidden="true">→</span></a>
         </div>
       </article>
 
       <!-- 2 · Lifestyle Reset -->
-      <article class="scard reveal" data-reset>
-        <div class="scard__body">
-          <p class="scard__kicker">One to one · 60 days</p>
+      <article class="wcard wcard--hl reveal" data-card="reset">
+        <div class="wcard__img"><img src="assets/img/agrim-meditate.jpg" alt="Agrim Singh sitting cross-legged by a mountain lake, hands folded" width="1200" height="1500" loading="lazy" decoding="async"><span class="wcard__badge">One to one</span></div>
+        <div class="wcard__body">
+          <p class="wcard__kicker">Personal coaching · 60 days</p>
           <h3>Lifestyle Reset</h3>
-          <p class="scard__what">I coach you one to one on food, training, sleep and stress, with a daily WhatsApp check-in.</p>
-          <div class="cohort">
-            <p class="cohort__label">Next start</p>
-            <p class="cohort__date" data-reset-date>1 January</p>
-            <div class="seats" data-reset-seats aria-hidden="true"></div>
-            <p class="cohort__left" data-reset-left>5 of 5 spots open</p>
+          <p class="wcard__what">I coach you one to one to lose fat, sleep better and handle stress, with a WhatsApp check-in every day.</p>
+          <ul class="wcard__facts">
+            <li><svg><use href="#i-live"/></svg>10 video sessions with me</li>
+            <li><svg><use href="#i-food"/></svg>Food, workouts, sleep and stress in one plan</li>
+            <li><svg><use href="#i-physio"/></svg>Plus a session with a physiotherapist</li>
+          </ul>
+          <p class="wcard__seats"><span class="wcard__dot"></span><span data-reset-left>5 of 5 spots open</span> <span class="nw">· starts <span data-reset-date>1 January</span></span></p>
+          <div class="wcard__buy">
+            <p class="wcard__price"><b data-price="reset">₹15,000</b><span>for 60 days</span></p>
+            <a class="btn btn--pay" href="#programmes" data-pay="reset"><span data-pay-label>Reserve my spot</span> <span class="btn__icon" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></a>
           </div>
-          <p class="scard__note">5 new spots open on the <b>1st</b> and the <b>15th</b> of every month. When they fill, you can join the waitlist for the next start.</p>
-          <button class="btn btn--dark" type="button" data-enrol="reset"><span data-reset-cta>Reserve my spot</span> <span class="btn__icon" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></button>
+          <a class="wcard__more" href="#lifestyle-reset" data-open="lifestyle-reset">See all three levels <span aria-hidden="true">→</span></a>
         </div>
       </article>
 
       <!-- 3 · Home Workouts -->
-      <article class="scard reveal" data-hw>
-        <div class="scard__img scard__img--wide"><img src="assets/img/agrim-balance.jpg" alt="Agrim Singh holding a one-legged balance pose on a riverside beach" width="1125" height="844" loading="lazy" decoding="async"></div>
-        <div class="scard__body">
-          <p class="scard__kicker">Live small group · 8 weeks</p>
+      <article class="wcard reveal" data-card="hw">
+        <div class="wcard__img"><img src="assets/img/agrim-strength.jpg" alt="Agrim Singh during a strength workout" width="760" height="992" loading="lazy" decoding="async"><span class="wcard__badge">Live group</span></div>
+        <div class="wcard__body">
+          <p class="wcard__kicker">Small group · 8 weeks</p>
           <h3>Integrative Home Workouts</h3>
-          <p class="scard__what">Strength, yoga and breathwork, live on video. 5 people per batch.</p>
-          <p class="cohort__label">Starts <span data-hw-date>1 January</span> · choose a batch</p>
-          <div class="batch-pick" role="radiogroup" aria-label="Choose a batch">
-            <button type="button" role="radio" aria-checked="true" data-batch="am"><b>8 am IST</b><span data-batch-left="am">5 seats left</span></button>
-            <button type="button" role="radio" aria-checked="false" data-batch="pm"><b>8 pm IST</b><span data-batch-left="pm">5 seats left</span></button>
+          <p class="wcard__what">Strength, yoga and breathwork, live on video from your home. I watch your form and call your name.</p>
+          <ul class="wcard__facts">
+            <li><svg><use href="#i-people"/></svg>5 people per batch, never more</li>
+            <li><svg><use href="#i-cal"/></svg>4 live classes a week, 8 am or 8 pm IST</li>
+            <li><svg><use href="#i-physio"/></svg>2 one-to-one movement checks</li>
+          </ul>
+          <p class="wcard__seats"><span class="wcard__dot"></span><span data-hw-left>5 seats in each batch</span> <span class="nw">· starts <span data-hw-date>1 January</span></span></p>
+          <div class="wcard__buy">
+            <p class="wcard__price"><b data-price="hw">₹16,000</b><span>for 8 weeks</span></p>
+            <a class="btn btn--pay" href="#programmes" data-pay="hw"><span data-pay-label>Reserve my seat</span> <span class="btn__icon" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></a>
           </div>
-          <button class="btn btn--dark" type="button" data-enrol="hw"><span data-hw-cta>Reserve my seat</span> <span class="btn__icon" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></button>
+          <a class="wcard__more" href="#home-workouts" data-open="home-workouts">See the weekly plan <span aria-hidden="true">→</span></a>
         </div>
       </article>
     </div>
-    <p class="start__pay reveal" data-pay-note><svg aria-hidden="true"><use href="#i-lock"/></svg>Reserve now and I'll confirm your spot on WhatsApp with a secure payment link.</p>
+
+    <p class="work__safe reveal"><svg aria-hidden="true"><use href="#i-lock"/></svg>Secure payment by Razorpay · UPI, cards, net banking · Full refund if you cancel 48 hours before you start</p>
+    <p class="work__help reveal">Have a question first? <a href="#" data-wa="Hi Agrim, I have a question about your programmes.">Ask me on WhatsApp</a></p>
   </div>
 </section>
 
-<!-- NICHE: who I work with -->
-<section class="niche-sec section" id="tracks">
-  <div class="wrap">
-    <div class="sec-head">
-      <p class="tag reveal"><span class="tag__dot"></span>Problems I solve</p>
-      <h2 class="h2 reveal">Does this sound like you?</h2>
-      <p class="lead reveal">These are the three problems I fix best. Tap yours to see how.</p>
-    </div>
-    <div class="niche-grid">
-      <details class="niche reveal">
-        <summary>
-          <span class="niche__art"><img src="assets/img/prob-founder.webp" alt="A tired professional leaning back at his desk, pressing his temples, chai and laptop in front of him" width="1536" height="1024" loading="lazy" decoding="async"><span class="niche__num">01</span></span>
-          <span class="niche__who">Founders and professionals</span>
-          <span class="niche__hook">Stressed, tired by 4pm, and heavier than you'd like?</span>
-          <span class="niche__pain">You've tried diets and gym plans before. They worked for a few weeks, then work took over again.</span>
-          <span class="niche__more"><span>How I fix it</span><svg><use href="#i-plus"/></svg></span>
-        </summary>
-        <ul><li>Fat loss and strength that fit your calendar</li><li>Sleep and recovery for sharp mornings</li><li>Eating well on travel and deadline days</li><li>Using stress as fuel</li></ul>
-        <a class="niche__cta" href="#" data-wa="Hi Agrim, I'm a founder / busy professional. Stress, energy and weight are my problem.">This is me <span aria-hidden="true">→</span></a>
-      </details>
-      <details class="niche niche--hl reveal">
-        <summary>
-          <span class="niche__art"><img src="assets/img/prob-menopause.webp" alt="A woman in her fifties awake at night on the edge of her bed, fanning herself during a hot flush" width="1536" height="1024" loading="lazy" decoding="async"><span class="niche__num">02</span></span>
-          <span class="niche__who">Women in perimenopause or menopause</span>
-          <span class="niche__hook">Bad sleep, hot flushes, and weight that won't move?</span>
-          <span class="niche__pain">Your mood, energy and belly have changed, and what worked in your 30s doesn't work now.</span>
-          <span class="niche__more"><span>How I fix it</span><svg><use href="#i-plus"/></svg></span>
-        </summary>
-        <ul><li>Strength training for muscle and bone</li><li>Eating for changing hormones</li><li>Sleep, hot flushes, anxiety, brain fog</li><li>Planned with your gynaecologist</li></ul>
-        <a class="niche__cta" href="#" data-wa="Hi Agrim, I'm going through perimenopause / menopause and would like your help.">This is me <span aria-hidden="true">→</span></a>
-      </details>
-      <details class="niche reveal">
-        <summary>
-          <span class="niche__art"><img src="assets/img/prob-55.webp" alt="A man in his sixties getting up slowly from a chair, one hand pressing on his knee" width="1536" height="1024" loading="lazy" decoding="async"><span class="niche__num">03</span></span>
-          <span class="niche__who">55 and above</span>
-          <span class="niche__hook">Stiff joints, weaker legs, and worried about a fall?</span>
-          <span class="niche__pain">You want to exercise, but you're not sure what's safe for your knees, back or heart.</span>
-          <span class="niche__more"><span>How I fix it</span><svg><use href="#i-plus"/></svg></span>
-        </summary>
-        <ul><li>Strength and balance to prevent falls</li><li>Protein, bone health and appetite</li><li>Gentle yoga and breath for sleep</li><li>Progress checked with your physio and doctor</li></ul>
-        <a class="niche__cta" href="#" data-wa="Hi Agrim, I'm 55+ and want to get stronger safely.">This is me <span aria-hidden="true">→</span></a>
-      </details>
-    </div>
-  </div>
-</section>
-
-<!-- BREATHE -->
-<section class="breathe section" id="breathe" aria-label="A minute of calm">
-  <div class="wrap breathe__inner">
-    <p class="tag reveal"><span class="tag__dot"></span>Try this now</p>
-    <div class="breathe__circle" aria-live="polite">
-      <span class="breathe__ring"></span>
-      <span class="breathe__ring breathe__ring--2"></span>
-      <span class="breathe__core"><span class="breathe__word">Ready</span></span>
-    </div>
-    <p class="reveal">Four counts in. Six counts out. Three rounds.</p>
-    <button class="btn btn--dark btn--sm breathe__btn" type="button">Breathe with me <span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="fill" d="M8 5l11 7-11 7z"/></svg></span></button>
-  </div>
-</section>
-
-<!-- ABOUT -->
+<!-- ABOUT (short; the full story lives on about.html) -->
 <section class="about section" id="about">
   <div class="wrap about__grid">
     <div class="about__photo reveal">
       <img src="assets/img/agrim-portrait.jpg" alt="Portrait of Agrim Singh" width="822" height="615" loading="lazy">
-      <span class="about__chip"><b>6 yrs</b> state-level cricket</span>
+      <span class="about__chip"><b>108 → 80 kg</b> my own journey</span>
     </div>
     <div class="about__text">
-      <p class="tag reveal"><span class="tag__dot"></span>My story</p>
+      <p class="tag reveal"><span class="tag__dot"></span>About me</p>
       <h2 class="h2 reveal">Hi, I'm Agrim.</h2>
       <p class="about__big reveal">I help busy people lose weight, sleep better and feel calmer, with one plan for food, exercise, yoga and the mind.</p>
       <p class="reveal">Most people who message me aren't lazy. They've tried. They did the diet, joined the gym, downloaded the app. It worked for a while, then life got in the way, and they blamed themselves. I don't think it was ever their fault.</p>
@@ -568,56 +425,8 @@
         <li>Yoga Therapy</li>
         <li>Ex-Wellbeing Manager, FITTR</li>
       </ul>
+      <a class="btn btn--dark reveal" href="about.html">Read my story <span class="btn__icon" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></a>
     </div>
-  </div>
-  <div class="wrap">
-    <div class="mine reveal">
-      <div class="mine__pics">
-        <figure><img src="assets/img/transform-before.jpg" alt="Agrim before: 108 kg, standing at home" width="486" height="880" loading="lazy" decoding="async"><figcaption><b>Before</b>108 kg · 48-inch waist</figcaption></figure>
-        <figure><img src="assets/img/transform-after.jpg" alt="Agrim after: 80 kg, standing on a beach" width="486" height="880" loading="lazy" decoding="async"><figcaption><b>After</b>80 kg · 31-inch waist</figcaption></figure>
-      </div>
-      <div class="mine__text">
-        <p class="tag"><span class="tag__dot"></span>My own transformation</p>
-        <h3>I was the boy hiding under seven shirts.</h3>
-        <p>Ten years ago I weighed 54 kg. Six feet tall and so thin that kids said I looked like clothes on a hanger. I wore seven layers in 45-degree heat just to look less lanky.</p>
-        <p>To gain weight I tried everything people told me. Twenty boiled eggs blended with water. I numbed the shame with alcohol and the wrong company, and depression came quietly. Ten years of that, and I was 108 kg with a 48-inch waist.</p>
-        <p>Things changed the day I understood the body was never the real problem. The mind was. You can't out-train a fight going on in your own head. So I fixed that first, and the body followed.</p>
-        <blockquote>“You're not lazy and you're not broken. You've been fighting alone something that was never meant to be fought alone.”</blockquote>
-        <button class="btn btn--dark" type="button" data-book>Book a free call <span class="btn__icon" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></button>
-      </div>
-    </div>
-  </div>
-  <div class="wrap">
-    <div class="sa-nums">
-      <div class="reveal"><b><span data-count="1000">0</span>+</b><span>people coached</span></div>
-      <div class="reveal"><b><span data-count="5">0</span> years</b><span>of coaching</span></div>
-      <div class="reveal"><b><span data-count="70">0</span>+</b><span>transformations</span></div>
-      <div class="reveal"><b><span data-count="8">0</span></b><span>teams and companies</span></div>
-    </div>
-
-    <ol class="sa-steps">
-      <li class="reveal"><span class="sa-steps__n">01</span><h3>The cricket field</h3><p>For six years I played state-level cricket. Every player had a coach, a physio and a trainer, and they talked about us every day. If something hurt, the plan changed the same day. I thought that was normal.</p></li>
-      <li class="reveal"><span class="sa-steps__n">02</span><h3>1,000+ people later</h3><p>At FITTR I coached over a thousand people and became their Wellbeing Manager. I built the five-level wellbeing framework they use with companies, and ran sessions for teams at TATA AutoComp, McCann and others.</p></li>
-      <li class="reveal"><span class="sa-steps__n">03</span><h3>What I kept seeing</h3><p>Smart, hardworking people, stuck. A dietitian said eat less. A trainer said train harder. A therapist said rest. Nobody talked to each other, and the person in the middle paid for it.</p></li>
-    </ol>
-
-    <div class="sa-why reveal">
-      <div class="sa-why__l">
-        <p class="tag tag--dark"><span class="tag__dot"></span>Why I started Ekatvahum</p>
-        <h3>Ekatva means oneness.</h3>
-      </div>
-      <div class="sa-why__r">
-        <p>Your sleep, your stress, your food, your body and the people around you aren't separate problems. They're one life. So I trained in all of it, psychology, nutrition, strength and yoga therapy, so one person could look at the whole of you.</p>
-        <p>My vision is simple. Everyone with a job and a family should get what an athlete gets: a team in their corner, a plan that fits their real life, and someone who checks in every day.</p>
-        <blockquote>“You don't need more willpower. You need a plan that understands you.”</blockquote>
-        <a class="btn btn--light" href="#" data-wa="Hi Agrim, I read your story. I'd like to talk.">Talk to me on WhatsApp <span class="btn__icon" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></a>
-      </div>
-    </div>
-  </div>
-
-  <div class="talk reveal">
-    <img src="assets/img/agrim-tata-talk.jpg" alt="Agrim Singh running a health and fitness session for TATA AutoComp" width="1400" height="573" loading="lazy">
-    <p>Session for TATA AutoComp</p>
   </div>
   <div class="marquee" aria-label="Teams Agrim has worked with">
     <div class="marquee__track">
@@ -636,6 +445,8 @@
       <p class="lead reveal">Something else? <a href="#" data-wa="Hi Agrim, I have a question before I start.">Ask me on WhatsApp.</a></p>
     </div>
     <div class="faq__list">
+      <details class="reveal"><summary>What happens in the 45-minute consultation?</summary><p>We go through your sleep, food, movement and stress on a video call. You leave knowing what to change first, and which programme fits you, if any. After you pay, I'll message you on WhatsApp within 24 hours to fix a time.</p></details>
+      <details class="reveal"><summary>Is payment safe?</summary><p>Yes. Payments go through Razorpay, and you can pay by UPI, card or net banking. Full refund if you cancel at least 48 hours before your start date or session.</p></details>
       <details class="reveal"><summary>Do I need a gym?</summary><p>No. A floor and your bodyweight are enough to start. If you already go to a gym, we'll use it.</p></details>
       <details class="reveal"><summary>I travel a lot. Will this work?</summary><p>Yes. Sessions are on video and check-ins are on WhatsApp, so they travel with you.</p></details>
       <details class="reveal"><summary>Why do I have to start at Level 1?</summary><p>Level 1 is where I learn how your body, food, sleep and stress behave. Levels 2 and 3 are built on that.</p></details>
@@ -669,7 +480,8 @@
       <ul>
         <li><a href="#lifestyle-reset" data-open="lifestyle-reset">Lifestyle Reset · one to one</a></li>
         <li><a href="#home-workouts" data-open="home-workouts">Integrative Home Workouts</a></li>
-        <li><a href="#tracks">Problems I solve</a></li>
+        <li><a href="#programmes" data-pay="consult">45-min consultation · ₹1,000</a></li>
+        <li><a href="about.html">My story</a></li>
       </ul>
     </div>
     <div>
@@ -712,8 +524,8 @@
         <li><svg><use href="#i-physio"/></svg>1 physio session</li>
       </ul>
       <div class="lvl__buy">
-        <p class="price__meta">Next start 1 January · 5 spots.<br>New spots open on the 1st and 15th.</p>
-        <a class="btn btn--light" href="#start" data-enrol="reset">Reserve Level 1 <span class="btn__icon" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></a>
+        <p class="price__meta">Next start <span data-reset-date>1 January</span> · 5 spots.<br>New spots open on the 1st and 15th.</p>
+        <a class="btn btn--pay" href="#programmes" data-pay="reset"><span data-pay-label>Reserve Level 1</span> · <span data-price="reset">₹15,000</span></a>
       </div>
     </div>
     <div class="lvl lvl--locked" role="tabpanel" id="lv2" aria-labelledby="lv2-tab" hidden>
@@ -784,28 +596,8 @@
     <p class="sheet__small">Plus 2 stress-management sessions. Yoga days include breathwork and meditation.</p>
 
     <div class="lvl__buy lvl__buy--light">
-      <div><p class="price__meta">8 weeks · 32 live classes.<br>Starts 1 January · 8 am or 8 pm IST.</p></div>
-      <a class="btn btn--dark" href="#start" data-enrol="hw">Reserve a seat <span class="btn__icon" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></a>
-    </div>
-  </div>
-</dialog>
-
-<!-- Book a free call -->
-<dialog class="sheet" id="book" aria-labelledby="book-title">
-  <div class="sheet__inner">
-    <button class="sheet__close" type="button" data-close aria-label="Close"><svg><use href="#i-x"/></svg></button>
-    <p class="pcard__kicker">Free · 30 minutes · Google Meet</p>
-    <h2 class="sheet__title" id="book-title">Book a call with me</h2>
-    <p class="sheet__lead">We'll talk about your goals and your week, and I'll tell you what would work best. No pressure to join anything.</p>
-    <div class="gcal" data-gcal hidden></div>
-    <div class="picker" data-picker>
-      <p class="four__h">1. Choose a day</p>
-      <div class="picker__days" data-days role="radiogroup" aria-label="Day"></div>
-      <p class="four__h">2. Choose a time (IST)</p>
-      <div class="picker__times" data-times role="radiogroup" aria-label="Time"></div>
-      <p class="picker__sum" data-sum>Pick a day and a time.</p>
-      <a class="btn btn--dark is-off" href="#" target="_blank" rel="noopener" data-book-send aria-disabled="true">Confirm on WhatsApp <span class="btn__icon" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></a>
-      <p class="sheet__small">I'll confirm your slot and send the Google Meet link on WhatsApp.</p>
+      <div><p class="price__meta">8 weeks · 32 live classes.<br>Starts 1 January · pick 8 am or 8 pm IST when you pay.</p></div>
+      <a class="btn btn--pay" href="#programmes" data-pay="hw"><span data-pay-label>Reserve a seat</span> · <span data-price="hw">₹16,000</span></a>
     </div>
   </div>
 </dialog>
@@ -827,12 +619,12 @@
   </div>
 </dialog>
 
-<button class="sticky-cta" type="button" data-book>
-  <svg aria-hidden="true"><use href="#i-cal"/></svg>
-  Book a free 30-min call
-</button>
+<div class="sticky-cta" role="complementary" aria-label="Book a consultation">
+  <p class="sticky-cta__t"><b data-price="consult">₹1,000</b><span>45-min consultation</span></p>
+  <a class="btn btn--pay btn--sm" href="#programmes" data-pay="consult">Book now</a>
+</div>
 
-<script src="assets/js/enrol-config.js?v=20261210a" defer></script>
-<script src="assets/js/main.js?v=20261210a" defer></script>
+<script src="assets/js/enrol-config.js?v=20261211a" defer></script>
+<script src="assets/js/main.js?v=20261211a" defer></script>
 </body>
 </html>
