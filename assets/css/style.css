@@ -1107,3 +1107,20 @@ button.sticky-cta{border:0; font-family:var(--sans); cursor:pointer}
 }
 [data-card="consult"] .wcard__img img{object-position:50% 92%}
 .nw{white-space:nowrap}
+
+/* Sangam logo (Dec 2026): two halves meet around a light */
+.brand{color:var(--cream-50)}
+.nav.is-solid .brand{color:var(--brown-800)}
+.brand__mark{width:46px; height:auto; flex:none; overflow:visible}
+.brand__mark path{fill:none; stroke-width:8; stroke-linecap:round}
+.brand__mark .l{stroke:currentColor}
+.brand__mark .r{stroke:#dc9850}
+.nav.is-solid .brand__mark .r{stroke:#c7782f}
+.brand__mark .c{fill:#ffb433; stroke:none; transform-box:fill-box; transform-origin:center}
+.nav .brand__mark .l{animation:sgL 1s var(--ease) .2s both}
+.nav .brand__mark .r{animation:sgR 1s var(--ease) .2s both}
+.nav .brand__mark .c{animation:sgC .7s var(--ease) .9s both}
+@keyframes sgL{from{transform:translateX(-9px); opacity:0}}
+@keyframes sgR{from{transform:translateX(9px); opacity:0}}
+@keyframes sgC{from{transform:scale(0); opacity:0}}
+.merge__core img{width:72px}
