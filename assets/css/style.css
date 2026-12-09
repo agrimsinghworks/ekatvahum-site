@@ -984,3 +984,9 @@ button.sticky-cta{border:0; font-family:var(--sans); cursor:pointer}
 }
 #book.has-gcal{width:min(860px,100%)}
 #book.has-gcal .gcal iframe{height:calc(100vh - 230px); min-height:520px}
+
+/* paid consultation link under the free call */
+.scard__alt{display:block; margin-top:14px; font-size:14.5px; line-height:1.45; color:inherit; opacity:.85; text-decoration:none}
+.scard__alt b{font-weight:600; text-decoration:underline; text-underline-offset:3px; text-decoration-thickness:1px}
+.scard__alt:hover{opacity:1}
+.scard__alt[hidden]{display:none}

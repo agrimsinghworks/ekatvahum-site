@@ -599,6 +599,14 @@
       if (H.price) $(".scard__what", hCard).insertAdjacentHTML("afterend", `<p class="scard__price">${H.price}</p>`);
       paintHw();
     }
+    // Paid consultation link under the free call
+    const K = C.consult || {};
+    const kLink = $("[data-consult]");
+    if (kLink && K.payUrl) {
+      kLink.href = K.payUrl;
+      if (K.price) $("[data-consult-price]", kLink).textContent = K.price;
+      kLink.hidden = false;
+    }
     const anyPay = R.payUrl || Object.values(H.batches || {}).some((b) => b.payUrl);
     const payNote = $("[data-pay-note]");
     if (payNote && anyPay) payNote.lastChild.textContent = "Payments are handled securely by Razorpay. Your spot is confirmed as soon as you pay.";

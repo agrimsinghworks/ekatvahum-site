@@ -28,8 +28,8 @@ window.EKAT = {
       "2027-01-01": 0,
       // "2027-01-15": 0,
     },
-    payUrl: "",                      // Razorpay payment link, later
-    price: "",                       // e.g. "₹14,999". Empty = not shown
+    payUrl: "https://rzp.io/rzp/ekatvahum-lifestyle-reset", // Razorpay payment page
+    price: "₹15,000",                // shown on the card. Empty = not shown
   },
 
   /* 3. INTEGRATIVE HOME WORKOUTS */
@@ -37,9 +37,17 @@ window.EKAT = {
     start: "2027-01-01",
     seatsPerBatch: 5,
     batches: {
-      am: { label: "8 am IST", taken: 0, payUrl: "" },
-      pm: { label: "8 pm IST", taken: 0, payUrl: "" },
+      // One Razorpay page for both batches; it asks which batch
+      am: { label: "8 am IST", taken: 0, payUrl: "https://rzp.io/rzp/ekatvahum-home-workouts" },
+      pm: { label: "8 pm IST", taken: 0, payUrl: "https://rzp.io/rzp/ekatvahum-home-workouts" },
     },
-    price: "",
+    price: "₹16,000",
+  },
+
+  /* 4. PAID 45-MINUTE WELLBEING CONSULTATION
+     Shown as a link under the free call. Empty payUrl = hidden. */
+  consult: {
+    payUrl: "https://rzp.io/rzp/ekatvahum-consultation",
+    price: "₹1,000",
   },
 };
