@@ -566,7 +566,7 @@
 
     // What each pay button does
     const plan = {
-      consult: { name: "Wellbeing Consultation", pay: K.payUrl, wait: false },
+      consult: { name: "Clarity Session", pay: K.payUrl, wait: false },
       reset: { name: "Lifestyle Reset", pay: R.payUrl, wait: rFull, date: fmtDate(rDate) },
       hw: { name: "Integrative Home Workouts", pay: hwPay, wait: hwFull, date: fmtDate(hwStart) },
     };

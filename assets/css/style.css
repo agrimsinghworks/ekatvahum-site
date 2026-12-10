@@ -1124,3 +1124,6 @@ button.sticky-cta{border:0; font-family:var(--sans); cursor:pointer}
 @keyframes sgR{from{transform:translateX(9px); opacity:0}}
 @keyframes sgC{from{transform:scale(0); opacity:0}}
 .merge__core img{width:72px}
+
+.lvl__next{font-size:14px; color:rgba(248,236,218,.85); margin-top:8px}
+.lvl__next a{color:#ffb433; text-decoration:underline; text-underline-offset:3px}
