@@ -29,7 +29,7 @@ window.EKAT = {
       // "2027-01-15": 0,
     },
     payUrl: "https://rzp.io/rzp/ekatvahum-lifestyle-reset", // Razorpay payment page
-    price: "₹15,000",                // shown on the card. Empty = not shown
+    price: "₹16,000",                // shown on the card. Empty = not shown
   },
 
   /* 3. INTEGRATIVE HOME WORKOUTS */
