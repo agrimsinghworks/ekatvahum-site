@@ -1051,6 +1051,13 @@ button.sticky-cta{border:0; font-family:var(--sans); cursor:pointer}
 .wcard__dot{width:8px; height:8px; border-radius:50%; background:#e0531f; box-shadow:0 0 0 0 rgba(224,83,31,.5); animation:seatPing 1.8s ease-out infinite}
 @keyframes seatPing{70%{box-shadow:0 0 0 8px rgba(224,83,31,0)} 100%{box-shadow:0 0 0 0 rgba(224,83,31,0)}}
 .wcard.is-full .wcard__dot{background:var(--muted); animation:none}
+.wcard__seats{transition:background-color .6s}
+.wcard__seats.is-bump{background:#ffe7a8}
+.wcard__recent{display:block; margin:-8px 0 16px; padding:0 2px; font-size:13px; line-height:1.35; color:var(--brown-700); opacity:0; transform:translateY(4px); transition:opacity .5s, transform .5s}
+.wcard__recent.is-in{opacity:1; transform:none}
+.wcard__recent::before{content:""; display:inline-block; vertical-align:-3px; margin-right:7px; width:16px; height:16px; border-radius:50%; background:#2f9e5a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.3 2.3 4.7-4.9' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.wcard__recent b{font-weight:700}
+.wcard__recent time{color:var(--muted); white-space:nowrap}
 .wcard__buy{margin-top:auto; display:flex; flex-direction:column; gap:14px; padding-top:16px; border-top:1px dashed var(--line)}
 .wcard__price{margin:0; display:flex; align-items:baseline; gap:8px}
 .wcard__price b{font-family:var(--display); font-size:34px; font-weight:700; letter-spacing:-.03em; color:var(--brown-900); line-height:1}
@@ -1104,6 +1111,7 @@ button.sticky-cta{border:0; font-family:var(--sans); cursor:pointer}
 }
 @media (prefers-reduced-motion:reduce){
   .btn--pay,.btn--pay::before,.wcard__dot{animation:none !important}
+  .wcard__recent{transition:none}
 }
 [data-card="consult"] .wcard__img img{object-position:50% 92%}
 .nw{white-space:nowrap}

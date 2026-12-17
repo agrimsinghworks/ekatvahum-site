@@ -522,54 +522,109 @@
     const fmtDate = (d) => d.toLocaleDateString("en-IN", { day: "numeric", month: "long", timeZone: "UTC" });
     const setAll = (q, text) => $$(q).forEach((n) => (n.textContent = text));
 
-    // Lifestyle Reset: starts on the 1st and 15th, from firstStart
+    // New batches start on the 1st of every month, from firstStart. Spots for
+    // a batch open on the 1st of the month before it (same rule as Coach OS
+    // /api/seats: a payment counts towards the next 1st after the payment date).
     const R = C.reset || {};
-    const resetStarts = (count) => {
-      const first = D(R.firstStart || key(today()));
+    const H = C.hw || {};
+    const starts = (from, count) => {
+      const first = D(from || key(today()));
       const out = []; const t = today();
       let y = first.getUTCFullYear(), m = first.getUTCMonth();
       while (out.length < count) {
-        for (const day of [1, 15]) {
-          const d = new Date(Date.UTC(y, m, day));
-          if (d >= first && d > t && out.length < count) out.push(d);
-        }
+        const d = new Date(Date.UTC(y, m, 1));
+        if (d >= first && d > t) out.push(d);
         m++; if (m > 11) { m = 0; y++; }
       }
       return out;
     };
     const spots = R.spots || 5;
-    const [c0, c1] = resetStarts(2);
-    const rTaken = Math.min(spots, (R.taken || {})[key(c0)] || 0);
-    const rFull = rTaken >= spots;
-    const rDate = rFull ? c1 : c0;
-    setAll("[data-reset-date]", fmtDate(rDate));
-    setAll("[data-reset-left]", rFull ? `${fmtDate(c0)} is full · waitlist open` : `Only ${spots - rTaken} of ${spots} spots left`);
-
-    // Home Workouts: one start date, two batches, one payment page (batch is chosen there)
-    const H = C.hw || {};
-    const hwStart = D(H.start || key(today()));
-    const hwStarted = today() >= hwStart;
     const per = H.seatsPerBatch || 5;
+    const [c0, c1] = starts(R.firstStart, 2);
+    const [h0] = starts(H.start || R.firstStart, 1);
     const batches = H.batches || {};
-    const left = Object.values(batches).map((b) => Math.max(0, per - (b.taken || 0)));
-    const hwFull = hwStarted || (left.length && left.every((n) => n === 0));
-    setAll("[data-hw-date]", fmtDate(hwStart));
-    setAll("[data-hw-left]", hwStarted ? "Next batch opening soon" : hwFull ? "Both batches full · waitlist open"
-      : left.every((n) => n === left[0]) ? `Only ${left[0]} seats left in each batch`
-      : Object.values(batches).map((b, i) => `${b.label.replace(" IST", "")}: ${left[i]} left`).join(" · "));
     const hwPay = Object.values(batches).map((b) => b.payUrl).find(Boolean);
+    const monthName = (d) => d.toLocaleDateString("en-IN", { month: "long", timeZone: "UTC" });
 
     // Prices from the config
     const K = C.consult || {};
     const price = { consult: K.price, reset: R.price, hw: H.price };
     Object.entries(price).forEach(([k, v]) => v && setAll(`[data-price="${k}"]`, v));
 
-    // What each pay button does
-    const plan = {
-      consult: { name: "Clarity Session", pay: K.payUrl, wait: false },
-      reset: { name: "Lifestyle Reset", pay: R.payUrl, wait: rFull, date: fmtDate(rDate) },
-      hw: { name: "Integrative Home Workouts", pay: hwPay, wait: hwFull, date: fmtDate(hwStart) },
+    // "taken" in enrol-config.js still works: it adds people who paid outside
+    // Razorpay (cash, direct UPI) on top of the live count.
+    const manual = (obj, d) => (obj && (obj[key(d)] ?? obj[key(d).slice(0, 7)])) || 0;
+    const plan = { consult: { name: "Clarity Session", pay: K.payUrl, wait: false } };
+    let last = null;
+
+    const render = (live) => {
+      const same = live && live.cohort === key(c0);
+      // Lifestyle Reset
+      const rTaken = Math.min(spots, (same ? live.reset.taken : 0) + manual(R.taken, c0));
+      const rFull = rTaken >= spots;
+      const rDate = rFull ? c1 : c0;
+      setAll("[data-reset-date]", fmtDate(rDate));
+      setAll("[data-reset-left]", rFull ? `${fmtDate(c0)} is full · waitlist open`
+        : rTaken === 0 ? `${spots} of ${spots} spots open` : `Only ${spots - rTaken} of ${spots} spots left`);
+      plan.reset = { name: "Lifestyle Reset", pay: R.payUrl, wait: rFull, date: fmtDate(rDate) };
+
+      // Home Workouts: two batches of `per` seats, one payment page (batch is chosen there)
+      const hwSame = live && live.cohort === key(h0);
+      const ids = Object.keys(batches);
+      const left = ids.map((id) => Math.max(0, per - ((hwSame && live.hw[id]) || 0) - (batches[id].taken || 0)));
+      const hwFull = left.length > 0 && left.every((n) => n === 0);
+      setAll("[data-hw-date]", fmtDate(h0));
+      setAll("[data-hw-left]", hwFull ? "Both batches full · waitlist open"
+        : left.every((n) => n === per) ? `${per} seats in each batch`
+        : left.every((n) => n === left[0]) ? `Only ${left[0]} seats left in each batch`
+        : ids.map((id, i) => `${batches[id].label.replace(" IST", "")}: ${left[i]} left`).join(" · "));
+      plan.hw = { name: "Integrative Home Workouts", pay: hwPay, wait: hwFull, date: fmtDate(h0) };
+
+      // Buttons and card state follow the counts
+      $$("[data-pay]").forEach((a) => {
+        const p = plan[a.dataset.pay]; if (!p) return;
+        const lbl = $("[data-pay-label]", a);
+        if (lbl && !lbl.dataset.orig) lbl.dataset.orig = lbl.textContent;
+        if (lbl) lbl.textContent = p.wait ? "Join the waitlist" : lbl.dataset.orig;
+        a.closest(".wcard")?.classList.toggle("is-full", !!p.wait);
+        if (!p.wait && p.pay) { a.href = p.pay; a.target = "_blank"; a.rel = "noopener"; }
+        else { a.href = "#programmes"; a.removeAttribute("target"); }
+      });
+
+      // Flash the seat line when a number changes while someone is reading
+      const sig = `${rTaken}|${left.join(",")}`;
+      if (last !== null && last !== sig) $$(".wcard__seats").forEach((n) => { n.classList.add("is-bump"); setTimeout(() => n.classList.remove("is-bump"), 1400); });
+      last = sig;
+
+      // Real recent joiners only: first name + city when they agreed to be shown
+      const ago = (iso) => {
+        const mins = Math.max(1, Math.round((Date.now() - new Date(iso)) / 6e4));
+        if (mins < 60) return `${mins} min ago`;
+        const h = Math.round(mins / 60); if (h < 24) return `${h} hour${h > 1 ? "s" : ""} ago`;
+        const d = Math.round(h / 24); return d === 1 ? "yesterday" : `${d} days ago`;
+      };
+      $$("[data-recent]").forEach((n) => {
+        const r = live && live.recent && live.recent.find((x) => x.programme === n.dataset.recent);
+        if (!r) { n.hidden = true; n.classList.remove("is-in"); return; }
+        const who = r.name ? (r.city ? `${r.name} from ${r.city}` : r.name) : (r.city ? `Someone from ${r.city}` : "Someone");
+        const batch = monthName(n.dataset.recent === "hw" ? h0 : c0);
+        n.textContent = "";
+        const b = document.createElement("b"); b.textContent = who;
+        const t = document.createElement("time"); t.dateTime = r.at; t.textContent = `· ${ago(r.at)}`;
+        n.append(b, ` took a spot in the ${batch} batch `, t);
+        n.hidden = false; requestAnimationFrame(() => n.classList.add("is-in"));
+      });
     };
+
+    render(null);
+    if (C.seatsApi) {
+      const load = () => fetch(C.seatsApi, { cache: "no-store" })
+        .then((r) => (r.ok ? r.json() : null)).then((j) => j && render(j)).catch(() => {});
+      load();
+      setInterval(() => { if (!document.hidden) load(); }, 60000);
+      document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
+    }
+
     const enrol = document.getElementById("enrol");
     let ctx = null;
     const openEnrol = (k) => {
@@ -588,18 +643,12 @@
       enrol.showModal(); document.documentElement.style.overflow = "hidden";
       return true;
     };
+    // One click handler that reads the current plan, so live updates apply
     $$("[data-pay]").forEach((a) => {
-      const p = plan[a.dataset.pay]; if (!p) return;
-      const lbl = $("[data-pay-label]", a);
-      if (p.wait) {
-        if (lbl) lbl.textContent = "Join the waitlist";
-        a.closest(".wcard")?.classList.add("is-full");
-        a.addEventListener("click", (e) => { if (openEnrol(a.dataset.pay)) e.preventDefault(); });
-      } else if (p.pay) {
-        a.href = p.pay; a.target = "_blank"; a.rel = "noopener";
-      } else {
-        a.addEventListener("click", (e) => { if (openEnrol(a.dataset.pay)) e.preventDefault(); });
-      }
+      a.addEventListener("click", (e) => {
+        const p = plan[a.dataset.pay]; if (!p) return;
+        if ((p.wait || !p.pay) && openEnrol(a.dataset.pay)) e.preventDefault();
+      });
     });
 
     if (enrol) {

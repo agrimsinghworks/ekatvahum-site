@@ -18,21 +18,30 @@ window.EKAT = {
   callLength: 30,                    // minutes
   daysAhead: 6,                      // how many bookable days to show
 
+  /* LIVE SEATS
+     Seats now count down by themselves: every Razorpay payment is recorded
+     by Coach OS, and the site reads the count from this address.
+     A new batch starts on the 1st of every month. Its 5 spots open on the
+     1st of the month before (so on 1 January, the February batch opens).
+     Leave it empty ("") to switch the live count off. */
+  seatsApi: "https://coach-os-mocha.vercel.app/api/seats",
+
   /* 2. LIFESTYLE RESET
-     Spots open on the 1st and the 15th of every month, from firstStart.
-     When a start date fills up, change its number in "taken". */
+     "taken" is only for people who paid OUTSIDE Razorpay (cash, direct UPI):
+     add them here by batch month and they come off the live count too. */
   reset: {
     firstStart: "2027-01-01",
     spots: 5,
     taken: {
-      "2027-01-01": 0,
-      // "2027-01-15": 0,
+      // "2027-01": 1,
     },
     payUrl: "https://rzp.io/rzp/ekatvahum-lifestyle-reset", // Razorpay payment page
     price: "₹16,000",                // shown on the card. Empty = not shown
   },
 
-  /* 3. INTEGRATIVE HOME WORKOUTS */
+  /* 3. INTEGRATIVE HOME WORKOUTS
+     Monthly too: two batches (8 am, 8 pm), 5 seats each. "taken" here is
+     also only for payments made outside Razorpay, for the open batch. */
   hw: {
     start: "2027-01-01",
     seatsPerBatch: 5,
