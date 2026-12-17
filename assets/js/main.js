@@ -510,120 +510,29 @@
     t.querySelectorAll(".reveal").forEach((n) => { n.style.transition = "none"; n.classList.add("is-in"); requestAnimationFrame(() => requestAnimationFrame(() => { n.style.transition = ""; })); });
   });
 
-  /* ---------- WORK WITH ME: prices, seats, and one-click payment ---------- */
+  /* ---------- WORK WITH ME: prices, one-click payment, waitlist ---------- */
   (() => {
     const C = window.EKAT || {};
     const $ = (q, r = document) => r.querySelector(q);
     const $$ = (q, r = document) => [...r.querySelectorAll(q)];
-    const D = (s) => new Date(s + "T00:00:00Z");
-    const key = (d) => d.toISOString().slice(0, 10);
-    const istNow = () => new Date(Date.now() + 330 * 6e4);           // IST wall clock, read with getUTC*
-    const today = () => { const n = istNow(); return new Date(Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate())); };
-    const fmtDate = (d) => d.toLocaleDateString("en-IN", { day: "numeric", month: "long", timeZone: "UTC" });
     const setAll = (q, text) => $$(q).forEach((n) => (n.textContent = text));
 
-    // New batches start on the 1st of every month, from firstStart. Spots for
-    // a batch open on the 1st of the month before it (same rule as Coach OS
-    // /api/seats: a payment counts towards the next 1st after the payment date).
+    const K = C.consult || {};
     const R = C.reset || {};
     const H = C.hw || {};
-    const starts = (from, count) => {
-      const first = D(from || key(today()));
-      const out = []; const t = today();
-      let y = first.getUTCFullYear(), m = first.getUTCMonth();
-      while (out.length < count) {
-        const d = new Date(Date.UTC(y, m, 1));
-        if (d >= first && d > t) out.push(d);
-        m++; if (m > 11) { m = 0; y++; }
-      }
-      return out;
-    };
-    const spots = R.spots || 5;
-    const per = H.seatsPerBatch || 5;
-    const [c0, c1] = starts(R.firstStart, 2);
-    const [h0] = starts(H.start || R.firstStart, 1);
-    const batches = H.batches || {};
-    const hwPay = Object.values(batches).map((b) => b.payUrl).find(Boolean);
-    const monthName = (d) => d.toLocaleDateString("en-IN", { month: "long", timeZone: "UTC" });
-
-    // Prices from the config
-    const K = C.consult || {};
     const price = { consult: K.price, reset: R.price, hw: H.price };
     Object.entries(price).forEach(([k, v]) => v && setAll(`[data-price="${k}"]`, v));
 
-    // "taken" in enrol-config.js still works: it adds people who paid outside
-    // Razorpay (cash, direct UPI) on top of the live count.
-    const manual = (obj, d) => (obj && (obj[key(d)] ?? obj[key(d).slice(0, 7)])) || 0;
-    const plan = { consult: { name: "Clarity Session", pay: K.payUrl, wait: false } };
-    let last = null;
-
-    const render = (live) => {
-      const same = live && live.cohort === key(c0);
-      // Lifestyle Reset
-      const rTaken = Math.min(spots, (same ? live.reset.taken : 0) + manual(R.taken, c0));
-      const rFull = rTaken >= spots;
-      const rDate = rFull ? c1 : c0;
-      setAll("[data-reset-date]", fmtDate(rDate));
-      setAll("[data-reset-left]", rFull ? `${fmtDate(c0)} is full · waitlist open`
-        : rTaken === 0 ? `${spots} of ${spots} spots open` : `Only ${spots - rTaken} of ${spots} spots left`);
-      plan.reset = { name: "Lifestyle Reset", pay: R.payUrl, wait: rFull, date: fmtDate(rDate) };
-
-      // Home Workouts: two batches of `per` seats, one payment page (batch is chosen there)
-      const hwSame = live && live.cohort === key(h0);
-      const ids = Object.keys(batches);
-      const left = ids.map((id) => Math.max(0, per - ((hwSame && live.hw[id]) || 0) - (batches[id].taken || 0)));
-      const hwFull = left.length > 0 && left.every((n) => n === 0);
-      setAll("[data-hw-date]", fmtDate(h0));
-      setAll("[data-hw-left]", hwFull ? "Both batches full · waitlist open"
-        : left.every((n) => n === per) ? `${per} seats in each batch`
-        : left.every((n) => n === left[0]) ? `Only ${left[0]} seats left in each batch`
-        : ids.map((id, i) => `${batches[id].label.replace(" IST", "")}: ${left[i]} left`).join(" · "));
-      plan.hw = { name: "Integrative Home Workouts", pay: hwPay, wait: hwFull, date: fmtDate(h0) };
-
-      // Buttons and card state follow the counts
-      $$("[data-pay]").forEach((a) => {
-        const p = plan[a.dataset.pay]; if (!p) return;
-        const lbl = $("[data-pay-label]", a);
-        if (lbl && !lbl.dataset.orig) lbl.dataset.orig = lbl.textContent;
-        if (lbl) lbl.textContent = p.wait ? "Join the waitlist" : lbl.dataset.orig;
-        a.closest(".wcard")?.classList.toggle("is-full", !!p.wait);
-        if (!p.wait && p.pay) { a.href = p.pay; a.target = "_blank"; a.rel = "noopener"; }
-        else { a.href = "#programmes"; a.removeAttribute("target"); }
-      });
-
-      // Flash the seat line when a number changes while someone is reading
-      const sig = `${rTaken}|${left.join(",")}`;
-      if (last !== null && last !== sig) $$(".wcard__seats").forEach((n) => { n.classList.add("is-bump"); setTimeout(() => n.classList.remove("is-bump"), 1400); });
-      last = sig;
-
-      // Real recent joiners only: first name + city when they agreed to be shown
-      const ago = (iso) => {
-        const mins = Math.max(1, Math.round((Date.now() - new Date(iso)) / 6e4));
-        if (mins < 60) return `${mins} min ago`;
-        const h = Math.round(mins / 60); if (h < 24) return `${h} hour${h > 1 ? "s" : ""} ago`;
-        const d = Math.round(h / 24); return d === 1 ? "yesterday" : `${d} days ago`;
-      };
-      $$("[data-recent]").forEach((n) => {
-        const r = live && live.recent && live.recent.find((x) => x.programme === n.dataset.recent);
-        if (!r) { n.hidden = true; n.classList.remove("is-in"); return; }
-        const who = r.name ? (r.city ? `${r.name} from ${r.city}` : r.name) : (r.city ? `Someone from ${r.city}` : "Someone");
-        const batch = monthName(n.dataset.recent === "hw" ? h0 : c0);
-        n.textContent = "";
-        const b = document.createElement("b"); b.textContent = who;
-        const t = document.createElement("time"); t.dateTime = r.at; t.textContent = `· ${ago(r.at)}`;
-        n.append(b, ` took a spot in the ${batch} batch `, t);
-        n.hidden = false; requestAnimationFrame(() => n.classList.add("is-in"));
-      });
+    // waitlist: true sends the button to the waitlist form instead of payment
+    const plan = {
+      consult: { name: "Clarity Session", pay: K.payUrl, wait: !!K.waitlist },
+      reset: { name: "Lifestyle Reset", pay: R.payUrl, wait: !!R.waitlist },
+      hw: { name: "Integrative Home Workouts", pay: H.payUrl, wait: !!H.waitlist },
     };
-
-    render(null);
-    if (C.seatsApi) {
-      const load = () => fetch(C.seatsApi, { cache: "no-store" })
-        .then((r) => (r.ok ? r.json() : null)).then((j) => j && render(j)).catch(() => {});
-      load();
-      setInterval(() => { if (!document.hidden) load(); }, 60000);
-      document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
-    }
+    $$("[data-pay]").forEach((a) => {
+      const p = plan[a.dataset.pay]; if (!p) return;
+      if (!p.wait && p.pay) { a.href = p.pay; a.target = "_blank"; a.rel = "noopener"; }
+    });
 
     const enrol = document.getElementById("enrol");
     let ctx = null;
@@ -633,8 +542,8 @@
       $("[data-enrol-kicker]", enrol).textContent = ctx.name;
       $("[data-enrol-title]", enrol).textContent = ctx.wait ? "Join the waitlist" : "Reserve your spot";
       $("[data-enrol-lead]", enrol).textContent = ctx.wait
-        ? "This one is full right now. Leave your details and you'll be first in line for the next start."
-        : `Starts ${ctx.date || "soon"}. Leave your details and I'll send you a secure payment link.`;
+        ? "The next batch is being planned. Leave your details and you'll be the first to hear when it opens."
+        : "Leave your details and I'll send you a secure payment link.";
       $("[data-enrol-submit]", enrol).textContent = ctx.wait ? "Join on WhatsApp" : "Reserve on WhatsApp";
       $("[data-enrol-small]", enrol).textContent = ctx.wait
         ? "This opens WhatsApp with your details filled in. No payment needed for the waitlist."
@@ -643,7 +552,6 @@
       enrol.showModal(); document.documentElement.style.overflow = "hidden";
       return true;
     };
-    // One click handler that reads the current plan, so live updates apply
     $$("[data-pay]").forEach((a) => {
       a.addEventListener("click", (e) => {
         const p = plan[a.dataset.pay]; if (!p) return;

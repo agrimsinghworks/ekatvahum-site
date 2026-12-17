@@ -18,39 +18,23 @@ window.EKAT = {
   callLength: 30,                    // minutes
   daysAhead: 6,                      // how many bookable days to show
 
-  /* LIVE SEATS
-     Seats now count down by themselves: every Razorpay payment is recorded
-     by Coach OS, and the site reads the count from this address.
-     A new batch starts on the 1st of every month. Its 5 spots open on the
-     1st of the month before (so on 1 January, the February batch opens).
-     Leave it empty ("") to switch the live count off. */
-  seatsApi: "https://coach-os-mocha.vercel.app/api/seats",
-
   /* 2. LIFESTYLE RESET
-     "taken" is only for people who paid OUTSIDE Razorpay (cash, direct UPI):
-     add them here by batch month and they come off the live count too. */
+     The button goes straight to this Razorpay page.
+     Set waitlist: true to switch it to a "Join the waitlist" form instead. */
   reset: {
-    firstStart: "2027-01-01",
-    spots: 5,
-    taken: {
-      // "2027-01": 1,
-    },
-    payUrl: "https://rzp.io/rzp/ekatvahum-lifestyle-reset", // Razorpay payment page
+    payUrl: "https://rzp.io/rzp/ekatvahum-lifestyle-reset",
     price: "₹16,000",                // shown on the card. Empty = not shown
+    waitlist: false,
   },
 
   /* 3. INTEGRATIVE HOME WORKOUTS
-     Monthly too: two batches (8 am, 8 pm), 5 seats each. "taken" here is
-     also only for payments made outside Razorpay, for the open batch. */
+     Waitlist for now: the button opens a short form that sends the person's
+     details to you on WhatsApp. When a batch is ready, set waitlist: false
+     and change the button text in index.html back to "Reserve my seat". */
   hw: {
-    start: "2027-01-01",
-    seatsPerBatch: 5,
-    batches: {
-      // One Razorpay page for both batches; it asks which batch
-      am: { label: "8 am IST", taken: 0, payUrl: "https://rzp.io/rzp/ekatvahum-home-workouts" },
-      pm: { label: "8 pm IST", taken: 0, payUrl: "https://rzp.io/rzp/ekatvahum-home-workouts" },
-    },
+    payUrl: "https://rzp.io/rzp/ekatvahum-home-workouts",
     price: "₹16,000",
+    waitlist: true,
   },
 
   /* 4. PAID 45-MINUTE WELLBEING CONSULTATION
