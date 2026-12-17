@@ -284,6 +284,23 @@
     }, 1000);
   }
 
+  /* ---------- LIFESTYLE RESET: 60-day calendar ---------- */
+  // A sample 60 days starting on a Monday: exploration on day 1, sports physio
+  // on day 4, then a session about once a week, and the review on day 60.
+  // Every other weekday is a check-in.
+  document.querySelectorAll("[data-cal]").forEach((grid) => {
+    const sessions = { 1: 1, 4: 2, 11: 3, 18: 4, 25: 5, 32: 6, 39: 7, 46: 8, 53: 9, 60: 10 };
+    for (let i = 0; i < 63; i++) {
+      const day = i + 1, cell = document.createElement("span");
+      cell.style.setProperty("--i", i);
+      if (day > 60) cell.className = "cd cd--x";
+      else if (sessions[day]) { cell.className = `cd ${sessions[day] === 2 ? "cd--physio" : "cd--me"}`; cell.textContent = sessions[day]; }
+      else if (i % 7 < 5) { cell.className = "cd cd--chk"; cell.append(document.createElement("i")); }
+      else cell.className = "cd cd--off";
+      grid.append(cell);
+    }
+  });
+
   /* ---------- PROGRAMME SHEETS ---------- */
   const openSheet = (id) => {
     const d = document.getElementById(id);
@@ -291,6 +308,19 @@
     d.showModal();
     document.documentElement.style.overflow = "hidden";
     history.replaceState(null, "", `#${id}`);
+    // Replay the journey animation every time the sheet opens
+    d.querySelectorAll("[data-journey]").forEach((j) => {
+      // The line runs from the centre of the first circle to the centre of the last
+      const ol = j.querySelector(".jr__steps"), ns = j.querySelectorAll(".jr__n");
+      const fit = () => {
+        if (!ol || ns.length < 2) return;
+        const top = ns[0].offsetTop + ns[0].offsetHeight / 2, last = ns[ns.length - 1];
+        ol.style.setProperty("--jr-top", `${top}px`);
+        ol.style.setProperty("--jr-h", `${last.offsetTop + last.offsetHeight / 2 - top}px`);
+      };
+      fit(); if (!j.dataset.fit) { j.dataset.fit = 1; addEventListener("resize", fit); }
+      j.classList.remove("is-play"); void j.offsetWidth; j.classList.add("is-play");
+    });
     return true;
   };
   document.querySelectorAll("[data-open]").forEach((b) => b.addEventListener("click", (e) => {

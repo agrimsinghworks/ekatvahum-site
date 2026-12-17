@@ -34,7 +34,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
 <link rel="preload" as="image" href="assets/img/agrim-desk.jpg?v=2" fetchpriority="high">
-<link rel="stylesheet" href="assets/css/style.css?v=20261217a">
+<link rel="stylesheet" href="assets/css/style.css?v=20261217b">
 
 <script type="application/ld+json">
 {
@@ -381,7 +381,7 @@
             <p class="wcard__price"><b data-price="reset">₹16,000</b><span>for 60 days</span></p>
             <a class="btn btn--pay" href="#programmes" data-pay="reset"><span data-pay-label>Start my Reset</span> <span class="btn__icon" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></a>
           </div>
-          <a class="wcard__more" href="#lifestyle-reset" data-open="lifestyle-reset">See how the 60 days run <span aria-hidden="true">→</span></a>
+          <a class="wcard__more" href="#lifestyle-reset" data-open="lifestyle-reset">See your 60 days, session by session <span aria-hidden="true">→</span></a>
         </div>
       </article>
 
@@ -408,10 +408,10 @@
       </article>
     </div>
 
-    <div class="vs reveal">
-      <h3 class="vs__h">Why not just a gym, a dietitian or an app?</h3>
+    <div class="vs reveal" data-vs>
+      <h3 class="vs__h">Why not just a gym, a diet coach or an app?</h3>
       <div class="vs__scroll"><table class="vs__t">
-        <thead><tr><th></th><th>Gym trainer</th><th>Dietitian</th><th>Fitness app</th><th class="vs__oth">The usual way</th><th class="vs__me">Ekatvahum</th></tr></thead>
+        <thead><tr><th></th><th>Gym trainer</th><th>Diet coach</th><th>Fitness app</th><th class="vs__oth">The usual way</th><th class="vs__me">Ekatvahum</th></tr></thead>
         <tbody>
           <tr><th>Food, training, sleep and stress in one plan</th><td class="no">–</td><td class="no">–</td><td class="no">–</td><td class="vs__oth">Separate people</td><td class="vs__me">✓</td></tr>
           <tr><th>Posture and movement checked by a sports physio</th><td class="no">–</td><td class="no">–</td><td class="no">–</td><td class="vs__oth">Rarely</td><td class="vs__me">✓</td></tr>
@@ -523,75 +523,62 @@
 <dialog class="sheet sheet--dark" id="lifestyle-reset" aria-labelledby="lr-title">
   <div class="sheet__inner">
     <button class="sheet__close" type="button" data-close aria-label="Close"><svg><use href="#i-x"/></svg></button>
-    <p class="pcard__kicker">One to one</p>
-    <h2 class="sheet__title" id="lr-title">Lifestyle Reset</h2>
-    <p class="sheet__lead">For entrepreneurs, people in high-stress jobs, and anyone who wants to look their best and feel at ease with themselves. Three levels, each building on the last.</p>
+    <p class="pcard__kicker">One to one · 60 days</p>
+    <h2 class="sheet__title" id="lr-title">Your 60 days with me</h2>
+    <p class="sheet__lead">10 sessions, and a check-in from me every weekday in between. Here's how they fit together.</p>
 
-    <div class="path" role="tablist" aria-label="Lifestyle Reset levels">
-      <span class="path__line" aria-hidden="true"><span></span></span>
-      <button class="path__node is-open" role="tab" id="lv1-tab" aria-controls="lv1" aria-selected="true"><span class="path__dot">1</span><b>Root</b><small>Open now</small></button>
-      <button class="path__node" role="tab" id="lv2-tab" aria-controls="lv2" aria-selected="false" tabindex="-1"><span class="path__dot"><svg><use href="#i-lock"/></svg></span><b>Regulate</b><small>After Level 1</small></button>
-      <button class="path__node" role="tab" id="lv3-tab" aria-controls="lv3" aria-selected="false" tabindex="-1"><span class="path__dot"><svg><use href="#i-lock"/></svg></span><b>Integrate</b><small>After Level 2</small></button>
-    </div>
-
-    <div class="lvl" role="tabpanel" id="lv1" aria-labelledby="lv1-tab">
-      <p class="lvl__num">Level 1 · Root</p>
-      <h3>How you eat, how you train, and how you carry stress.</h3>
-      <ul class="lvl__facts"><li><svg><use href="#i-cal"/></svg>60 days</li><li><svg><use href="#i-live"/></svg>10 sessions</li><li><svg><use href="#i-chat"/></svg>Weekday check-ins</li></ul>
-      <ul class="stack">
-        <li><svg><use href="#i-physio"/></svg>Sports physio assessment</li>
-        <li><svg><use href="#i-food"/></svg>Your relationship with food</li>
-        <li><svg><use href="#i-train"/></svg>Workouts for your body</li>
-        <li><svg><use href="#i-wave"/></svg>Nervous system relaxation</li>
-        <li><svg><use href="#i-mind"/></svg>Managing and using stress</li>
-      </ul>
-      <p class="four__h tl__h">How the 60 days run</p>
-      <ol class="tl">
-        <li><b>Week 1 · See the full picture</b><span>An assessment with a sports physio, and an honest look at your food, training, sleep and stress as they really are.</span></li>
-        <li><b>Weeks 2–4 · Build the base</b><span>Meals that work in your own kitchen, training for your body, and a sleep routine you can keep on a work night.</span></li>
-        <li><b>Weeks 5–8 · Make it hold</b><span>Ways to calm your nervous system, and to manage stress and use it, so the plan survives a bad week.</span></li>
-        <li><b>Day 60 · Run it yourself</b><span>A full review, your plan for what's next, and an invite to Level 2 if you want to go deeper.</span></li>
-      </ol>
-      <div class="lvl__buy">
-        <p class="price__meta">60 days · 10 sessions · a check-in every weekday.<br>After you enrol, I message you on WhatsApp within 24 hours to plan your start.</p>
-        <a class="btn btn--pay" href="#programmes" data-pay="reset"><span data-pay-label>Reserve Level 1</span> · <span data-price="reset">₹16,000</span></a>
+    <div class="jr" data-journey>
+      <p class="four__h">Your 60 days at a glance</p>
+      <div class="cal" aria-label="A sample 60 days: sessions about once a week, a check-in every weekday">
+        <div class="cal__head" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+        <div class="cal__grid" data-cal aria-hidden="true"></div>
       </div>
-    </div>
-    <div class="lvl lvl--locked" role="tabpanel" id="lv2" aria-labelledby="lv2-tab" hidden>
-      <p class="lvl__num">Level 2 · Regulate</p>
-      <h3>Understand your nervous system: why you crash, snap or can't switch off.</h3>
-      <ul class="lvl__facts"><li><svg><use href="#i-cal"/></svg>120 days</li><li><svg><use href="#i-live"/></svg>15 sessions</li></ul>
-      <ul class="stack">
-        <li class="stack__old"><svg><use href="#i-check"/></svg>Everything in Root</li>
-        <li class="stack__new"><svg><use href="#i-wave"/></svg>Nervous system work</li>
-        <li class="stack__new"><svg><use href="#i-yoga"/></svg>Yoga sessions</li>
-        <li><svg><use href="#i-physio"/></svg>1 sports physio check</li>
+      <ul class="cal__key">
+        <li><i class="k k--me"></i>Session with me</li>
+        <li><i class="k k--physio"></i>Sports physio</li>
+        <li><i class="k k--chk"></i>Weekday check-in</li>
       </ul>
-      <p class="lvl__lock"><svg><use href="#i-lock"/></svg>Opens once you finish Level 1</p>
-      <p class="lvl__next">Finished Level 1? <a href="https://wa.me/919821377085?text=Hi%20Agrim%2C%20I%27ve%20finished%20Level%201.%20Please%20send%20me%20the%20Level%202%20details." target="_blank" rel="noopener">Message me for your Level 2 invite</a></p>
-    </div>
-    <div class="lvl lvl--locked" role="tabpanel" id="lv3" aria-labelledby="lv3-tab" hidden>
-      <p class="lvl__num">Level 3 · Integrate</p>
-      <h3>Handle stress, and bring the first two levels together so you can run it yourself.</h3>
-      <ul class="lvl__facts"><li><svg><use href="#i-cal"/></svg>180 days</li><li><svg><use href="#i-live"/></svg>20 sessions</li></ul>
-      <ul class="stack">
-        <li class="stack__old"><svg><use href="#i-check"/></svg>Everything in Root and Regulate</li>
-        <li class="stack__new"><svg><use href="#i-mind"/></svg>Stress work</li>
-        <li class="stack__new"><svg><use href="#i-chat"/></svg>Counselling-based sessions</li>
-        <li><svg><use href="#i-physio"/></svg>1 sports physio check</li>
-      </ul>
-      <p class="lvl__lock"><svg><use href="#i-lock"/></svg>Opens once you finish Level 2</p>
-      <p class="lvl__next">Finished Level 2? <a href="https://wa.me/919821377085?text=Hi%20Agrim%2C%20I%27ve%20finished%20Level%202.%20Please%20send%20me%20the%20Level%203%20details." target="_blank" rel="noopener">Message me for your Level 3 invite</a></p>
+
+      <p class="four__h jr__h">Your 10 sessions, step by step</p>
+      <ol class="jr__steps">
+        <li class="jr__phase" style="--i:0">Week 1 · Getting to know you</li>
+        <li class="jr__step" style="--i:1">
+          <span class="jr__n">1</span>
+          <div><b>Exploration session</b><small>With me · on video</small>
+          <p>We talk about your strengths, your limitations and what you've tried before. Then we agree on one goal, together, as a team.</p></div>
+        </li>
+        <li class="jr__step jr__step--physio" style="--i:2">
+          <span class="jr__n">2</span>
+          <div><b>Sports physio assessment</b><small>With a sports physio</small>
+          <p>How your body moves, where it's tight, what to protect. Your workouts are built for you, not copied from someone else's plan.</p></div>
+        </li>
+        <li class="jr__phase" style="--i:3">Weeks 2 to 8 · Built around you</li>
+        <li class="jr__step jr__step--wide" style="--i:4">
+          <span class="jr__n">3–9</span>
+          <div><b>7 sessions on what you need most</b><small>With me · about once a week</small>
+          <p>We choose the focus of each one from where you are that week:</p>
+          <ul class="jr__chips">
+            <li><svg><use href="#i-food"/></svg>Your relationship with food</li>
+            <li><svg><use href="#i-train"/></svg>The way you train</li>
+            <li><svg><use href="#i-wave"/></svg>Calming your nervous system</li>
+            <li><svg><use href="#i-mind"/></svg>Managing stress and using it</li>
+          </ul>
+          <span class="jr__dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+        </li>
+        <li class="jr__phase" style="--i:5">Day 60 · Making it yours</li>
+        <li class="jr__step jr__step--end" style="--i:6">
+          <span class="jr__n">10</span>
+          <div><b>Review session</b><small>With me</small>
+          <p>Where you started, where you are now, and a plan you can run on your own from here.</p></div>
+        </li>
+      </ol>
+
+      <div class="jr__rail" style="--i:7"><svg><use href="#i-chat"/></svg><p><b>Between sessions, every weekday</b>A check-in from me on WhatsApp. What you ate, how you slept, how the day went. You're never on your own for long.</p></div>
     </div>
 
-    <div class="four">
-      <p class="four__h">What we work on, at every level</p>
-      <ul>
-        <li><svg><use href="#i-mind"/></svg><b>Mind</b><span>Stress, focus, sleep</span></li>
-        <li><svg><use href="#i-train"/></svg><b>Body</b><span>Food, training, recovery</span></li>
-        <li><svg><use href="#i-spirit"/></svg><b>Spirit</b><span>Breath, yoga, meaning</span></li>
-        <li><svg><use href="#i-people"/></svg><b>Community</b><span>The people around you</span></li>
-      </ul>
+    <div class="lvl__buy lvl__buy--dark">
+      <p class="price__meta">60 days · 10 sessions · a check-in every weekday.<br>After you enrol, I message you on WhatsApp within 24 hours to plan your start.</p>
+      <a class="btn btn--pay" href="#programmes" data-pay="reset"><span data-pay-label>Start my Reset</span> · <span data-price="reset">₹16,000</span></a>
     </div>
   </div>
 </dialog>
@@ -663,7 +650,7 @@
   <a class="btn btn--pay btn--sm" href="#programmes" data-pay="consult">Book now</a>
 </div>
 
-<script src="assets/js/enrol-config.js?v=20261217a" defer></script>
-<script src="assets/js/main.js?v=20261217a" defer></script>
+<script src="assets/js/enrol-config.js?v=20261217b" defer></script>
+<script src="assets/js/main.js?v=20261217b" defer></script>
 </body>
 </html>

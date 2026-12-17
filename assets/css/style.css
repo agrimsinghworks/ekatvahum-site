@@ -1175,3 +1175,82 @@ button.sticky-cta{border:0; font-family:var(--sans); cursor:pointer}
   .vs__t .vs__oth{display:table-cell; color:rgba(248,236,218,.5); font-size:12.5px}
   .vs__t th,.vs__t td{padding:12px 10px}
 }
+
+/* Lifestyle Reset sheet (Dec 2026): 60-day calendar + 10-session journey */
+.sheet--dark .sheet__title{font-size:clamp(32px,3.8vw,44px)}
+.sheet[open] .pcard__kicker,.sheet[open] .sheet__title,.sheet[open] .sheet__lead{animation:lvlIn .6s var(--ease) backwards}
+.sheet[open] .sheet__title{animation-delay:.08s}
+.sheet[open] .sheet__lead{animation-delay:.16s}
+.jr__h{margin-top:30px}
+.cal{border:1px solid rgba(255,236,214,.12); border-radius:16px; padding:12px; background:rgba(255,236,214,.035)}
+.cal__head,.cal__grid{display:grid; grid-template-columns:repeat(7,1fr); gap:5px}
+.cal__head{font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:rgba(248,236,218,.45); text-align:center; margin-bottom:6px}
+.cd{height:32px; border-radius:8px; display:grid; place-items:center; background:rgba(255,236,214,.06); font-family:var(--display); font-weight:700; font-size:13px; color:var(--brown-950)}
+.cd--off{background:rgba(255,236,214,.02)}
+.cd--x{background:none}
+.cd--chk i{width:6px; height:6px; border-radius:50%; background:var(--amber-400)}
+.cd--me{background:var(--sun-500); box-shadow:0 0 0 3px rgba(255,180,51,.2)}
+.cd--physio{background:var(--cream-50); box-shadow:0 0 0 3px rgba(253,250,242,.2)}
+.cal__key{list-style:none; padding:0; margin:12px 0 0; display:flex; flex-wrap:wrap; gap:8px 18px; font-size:13px; color:rgba(248,236,218,.75)}
+.cal__key li{display:inline-flex; align-items:center; gap:8px}
+.k{width:14px; height:14px; border-radius:4px; display:inline-grid; place-items:center}
+.k--me{background:var(--sun-500)} .k--physio{background:var(--cream-50)}
+.k--chk{background:rgba(255,236,214,.08)} .k--chk::after{content:""; width:5px; height:5px; border-radius:50%; background:var(--amber-400)}
+
+.jr__steps{list-style:none; padding:0; margin:0; position:relative}
+.jr__steps::before{content:""; position:absolute; left:23px; top:var(--jr-top,56px); height:var(--jr-h,calc(100% - 116px)); width:2px; border-radius:2px; background:linear-gradient(var(--cream-50),var(--sun-500) 25%,var(--sun-500) 80%,var(--amber-400)); transform-origin:top}
+.jr__phase{padding:14px 0 10px 64px; font-size:11.5px; letter-spacing:.14em; text-transform:uppercase; font-weight:600; color:var(--amber-400)}
+.jr__step{display:flex; gap:16px; align-items:flex-start; margin-bottom:10px}
+.jr__n{flex:none; width:48px; height:48px; border-radius:50%; display:grid; place-items:center; background:var(--sun-500); color:var(--brown-950); font-family:var(--display); font-weight:700; font-size:18px; letter-spacing:-.02em; box-shadow:0 0 0 6px rgba(255,180,51,.14); position:relative; z-index:1}
+.jr__step--physio .jr__n{background:var(--cream-50); box-shadow:0 0 0 6px rgba(253,250,242,.12)}
+.jr__step--wide .jr__n{font-size:14.5px}
+.jr__step--end .jr__n{background:linear-gradient(135deg,var(--sun-300),var(--sun-600))}
+.jr__step>div{flex:1; min-width:0; background:rgba(255,236,214,.06); border:1px solid rgba(255,236,214,.12); border-radius:16px; padding:14px 16px}
+.jr__step b{display:block; font-family:var(--display); font-weight:600; font-size:18px; letter-spacing:-.02em; color:var(--cream-50)}
+.jr__step small{display:block; font-size:12px; font-weight:600; color:var(--amber-400); margin:2px 0 6px}
+.jr__step p{margin:0; font-size:14.5px; line-height:1.5; color:rgba(248,236,218,.78)}
+.jr__chips{list-style:none; padding:0; margin:10px 0 0; display:grid; grid-template-columns:1fr 1fr; gap:6px}
+.jr__chips li{display:flex; align-items:center; gap:8px; font-size:13px; line-height:1.3; padding:9px 10px; border-radius:10px; background:rgba(255,236,214,.07); color:var(--cream-50)}
+.jr__chips svg{width:16px !important; height:16px !important; flex:none; color:var(--sun-400)}
+.jr__dots{display:flex; gap:7px; margin-top:12px}
+.jr__dots i{width:10px; height:10px; border-radius:50%; background:var(--sun-500)}
+.jr__rail{display:flex; gap:14px; align-items:flex-start; margin-top:16px; padding:16px; border-radius:16px; border:1px dashed rgba(255,180,51,.45); background:rgba(255,180,51,.06)}
+.jr__rail svg{flex:none; width:22px !important; height:22px !important; color:var(--sun-400); margin-top:2px}
+.jr__rail p{margin:0; font-size:14px; line-height:1.5; color:rgba(248,236,218,.78)}
+.jr__rail b{display:block; color:var(--cream-50); font-size:15px; margin-bottom:2px}
+.lvl__buy--dark{border-top-color:rgba(255,236,214,.14); margin-top:28px}
+.lvl__buy--dark .price__meta{color:rgba(248,236,218,.65)}
+
+/* Opening animation: calendar fills day by day, the path draws, steps rise */
+.jr.is-play .cd{animation:cdIn .35s var(--ease) backwards; animation-delay:calc(var(--i) * 11ms + .2s)}
+.jr.is-play .cd--me,.jr.is-play .cd--physio{animation:cdPop .6s var(--ease) backwards; animation-delay:calc(var(--i) * 11ms + .35s)}
+.jr.is-play .cal__key li{animation:lvlIn .5s var(--ease) backwards; animation-delay:.95s}
+.jr.is-play .jr__steps::before{animation:jrLine 1.6s var(--ease) .9s backwards}
+.jr.is-play .jr__phase,.jr.is-play .jr__step,.jr.is-play .jr__rail{animation:lvlIn .6s var(--ease) backwards; animation-delay:calc(var(--i) * .13s + .8s)}
+.jr.is-play .jr__n{animation:cdPop .6s var(--ease) backwards; animation-delay:calc(var(--i) * .13s + .9s)}
+.jr.is-play .jr__dots i{animation:cdPop .45s var(--ease) backwards; animation-delay:calc(1.5s + var(--d,0) * 90ms)}
+.jr__dots i:nth-child(2){--d:1}.jr__dots i:nth-child(3){--d:2}.jr__dots i:nth-child(4){--d:3}.jr__dots i:nth-child(5){--d:4}.jr__dots i:nth-child(6){--d:5}.jr__dots i:nth-child(7){--d:6}
+@keyframes cdIn{from{opacity:0; transform:scale(.5)}}
+@keyframes cdPop{0%{opacity:0; transform:scale(0)} 70%{transform:scale(1.15)} 100%{transform:none}}
+@keyframes jrLine{from{transform:scaleY(0)}}
+
+/* Comparison table: rows slide in, the Ekatvahum column lights up */
+.vs.is-in .vs__t tbody tr{animation:vsRow .6s var(--ease) backwards; animation-delay:calc(var(--r,0) * 110ms + .25s)}
+.vs__t tbody tr:nth-child(2){--r:1}.vs__t tbody tr:nth-child(3){--r:2}.vs__t tbody tr:nth-child(4){--r:3}.vs__t tbody tr:nth-child(5){--r:4}
+.vs.is-in .vs__t td.vs__me{animation:vsTick .6s var(--ease) backwards; animation-delay:calc(var(--r,0) * 110ms + .75s)}
+.vs.is-in .vs__t thead .vs__me{animation:vsGlow 1.4s var(--ease) .2s backwards}
+@keyframes vsRow{from{opacity:0; transform:translateX(-18px)}}
+@keyframes vsTick{0%{opacity:0; transform:scale(.3)} 70%{transform:scale(1.25)} 100%{transform:none}}
+@keyframes vsGlow{0%{opacity:0; text-shadow:0 0 0 rgba(255,180,51,0)} 50%{opacity:1; text-shadow:0 0 18px rgba(255,180,51,.9)}}
+
+@media (max-width:560px){
+  .jr__chips{grid-template-columns:1fr}
+  .jr__n{width:40px; height:40px; font-size:16px}
+  .jr__step--wide .jr__n{font-size:12.5px}
+  .jr__steps::before{left:19px}
+  .jr__phase{padding-left:56px}
+  .cd{height:28px; font-size:12px}
+}
+@media (prefers-reduced-motion:reduce){
+  .jr.is-play *,.jr.is-play .jr__steps::before,.vs.is-in .vs__t *{animation:none !important}
+}
