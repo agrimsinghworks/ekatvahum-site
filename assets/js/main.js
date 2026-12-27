@@ -31,6 +31,8 @@
   };
   menuBtn?.addEventListener("click", () => setMenu(menuBtn.getAttribute("aria-expanded") !== "true"));
   menu?.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && menu && !menu.hidden) { setMenu(false); menuBtn.focus(); } });
+  matchMedia("(min-width:1241px)").addEventListener("change", (e) => { if (e.matches && menu && !menu.hidden) setMenu(false); });
 
   // Reveal on scroll, staggered within each group
   const io = new IntersectionObserver((entries) => {
@@ -164,8 +166,8 @@
   }));
   document.querySelectorAll("dialog.sheet").forEach((d) => {
     d.addEventListener("close", () => {
-      document.documentElement.style.overflow = "";
-      if (location.hash === `#${d.id}`) history.replaceState(null, "", "#programmes");
+      if (!document.querySelector("dialog[open]")) document.documentElement.style.overflow = "";
+      if (location.hash === `#${d.id}`) history.replaceState(null, "", location.pathname + location.search);
     });
     d.addEventListener("click", (e) => { if (e.target === d) d.close(); });
     d.querySelectorAll("[data-close]").forEach((c) => c.addEventListener("click", () => d.close()));
@@ -175,8 +177,9 @@
     openSheet(location.hash.slice(1));
   }
 
-  /* ---------- TABS (Lifestyle Reset levels) ---------- */
+  /* ---------- TABS (question groups). Without JS every group simply shows ---------- */
   document.querySelectorAll('[role="tablist"]:not(.one__tabs)').forEach((list) => {
+    list.hidden = false;
     const tabs = [...list.querySelectorAll('[role="tab"]')];
     const select = (i, focus) => {
       tabs.forEach((t, k) => {
@@ -259,7 +262,7 @@
   const fBtns = [...document.querySelectorAll("[data-f]")];
   fBtns.forEach((b) => b.addEventListener("click", () => {
     fBtns.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-    strip.querySelectorAll(".tf").forEach((c) => { c.hidden = b.dataset.f !== "all" && c.dataset.g !== b.dataset.f; });
+    strip.querySelectorAll(".tf").forEach((c) => { c.hidden = b.dataset.f !== "all" && !(c.dataset.g || "").split(" ").includes(b.dataset.f); });
     strip.scrollTo({ left: 0 });
   }));
   const proof = document.getElementById("proof");
@@ -279,7 +282,7 @@
     const d = STORIES[k]; if (!d) return;
     storyCur = k;
     const img = storyDlg.querySelector(".story__img img");
-    img.src = `assets/img/proof/k-${k}.jpg`; img.alt = `${d.n}, before and after`;
+    img.src = `assets/img/proof/k-${k}.webp`; img.alt = `${d.n}, before and after`;
     storyDlg.querySelector("#story-name").textContent = d.n;
     storyDlg.querySelector("[data-s-ba]").textContent = d.ba;
     storyDlg.querySelector("[data-s-t]").textContent = `in ${d.t}`;
@@ -295,7 +298,7 @@
     showStory(ks[(i + +b.dataset.sStep + ks.length) % ks.length]);
   }));
   storyDlg?.querySelector("[data-s-post]").addEventListener("click", () => {
-    proofImg.src = `assets/img/proof/s-${storyCur}.jpg`;
+    proofImg.src = `assets/img/proof/s-${storyCur}.webp`;
     proofImg.alt = `${STORIES[storyCur].n}'s original words`;
     proof.showModal();
   });
@@ -320,13 +323,19 @@
     const sc = document.createElement("script"); sc.async = true; sc.src = "https://connect.facebook.net/en_US/fbevents.js"; document.head.append(sc);
     f("init", pixelId); f("track", "PageView");
   }
-  // Only event names are sent.
-  const track = (name, custom) => { if (window.fbq) window.fbq(custom ? "trackCustom" : "track", name); };
+  /* ---------- FUNNEL EVENTS: see README, "Measuring the funnel" ----------
+     Sends an event name and, at most, which programme it was about. Never names, numbers, goals or health details.
+     With no Pixel ID (and no other analytics listening for "ekat:track") nothing leaves the browser. */
+  const STANDARD = ["Contact", "Lead", "InitiateCheckout"];
+  const track = (name, programme) => {
+    const data = programme ? { content_name: programme } : {};
+    document.dispatchEvent(new CustomEvent("ekat:track", { detail: { name, ...data } }));
+    if (window.fbq) window.fbq(STANDARD.includes(name) ? "track" : "trackCustom", name, data);
+  };
   document.addEventListener("click", (e) => {
-    const a = e.target.closest("a"); if (!a) return;
-    if (a.href.startsWith("https://wa.me/")) track("Contact");
-    else if (a.href.startsWith("https://rzp.io/")) track("InitiateCheckout");
+    const a = e.target.closest("a"); if (a && a.href.startsWith("https://wa.me/")) track("Contact");
   });
+  if (document.body.dataset.page) track(document.body.dataset.page);
 
   /* ---------- PLACES: real numbers from enrol-config.js, never a made-up count ---------- */
   const slot = (() => {
@@ -398,68 +407,174 @@
     new IntersectionObserver(([e]) => { if (!e.isIntersecting) v.pause(); else if (!held) play(); }, { threshold: 0.25 }).observe(v);
   });
 
-  /* ---------- WORK WITH ME: prices, one-click payment, waitlist ---------- */
+  /* ---------- ENQUIRY + BEFORE YOU PAY: the same two panels on every page ----------
+     [data-enquire="reset|hw|consult|team|unsure"] opens the enquiry form.
+     [data-pay="reset|hw|consult"] shows the start date, price and refund terms first, then Razorpay.
+     Nothing is stored or sent by the website: the visitor sends the message from WhatsApp or email. */
   (() => {
-    const C = window.EKAT || {};
-    const $ = (q, r = document) => r.querySelector(q);
-    const $$ = (q, r = document) => [...r.querySelectorAll(q)];
-    const setAll = (q, text) => $$(q).forEach((n) => (n.textContent = text));
-
-    const K = C.consult || {};
-    const R = C.reset || {};
-    const H = C.hw || {};
-    const price = { consult: K.price, reset: R.price, hw: H.price };
-    Object.entries(price).forEach(([k, v]) => v && setAll(`[data-price="${k}"]`, v));
-
-    // waitlist: true sends the button to the waitlist form instead of payment
+    const C = window.EKAT || {}, K = C.consult || {}, R = C.reset || {}, H = C.hw || {};
+    const $ = (q, r = document) => r.querySelector(q), $$ = (q, r = document) => [...r.querySelectorAll(q)];
     const plan = {
-      consult: { name: "Clarity Session", pay: K.payUrl, wait: !!K.waitlist },
-      reset: { name: "Lifestyle Reset", pay: R.payUrl, wait: !!R.waitlist },
-      hw: { name: "Integrative Home Workouts", pay: H.payUrl, wait: !!H.waitlist },
+      reset: { name: "Lifestyle Reset", price: R.price, pay: R.payUrl, wait: !!R.waitlist },
+      hw: { name: "Integrative Home Workouts", price: H.price, pay: H.payUrl, wait: !!H.waitlist },
+      consult: { name: "Clarity Session", price: K.price, pay: K.payUrl, wait: !!K.waitlist },
+      unsure: { name: "Not sure yet" },
+      team: { name: "A session for my team" },
     };
-    $$("[data-pay]").forEach((a) => {
-      const p = plan[a.dataset.pay]; if (!p) return;
-      if (!p.wait && p.pay) { a.href = p.pay; a.target = "_blank"; a.rel = "noopener"; }
+    ["reset", "hw", "consult"].forEach((k) => plan[k].price && $$(`[data-price="${k}"]`).forEach((n) => (n.textContent = plan[k].price)));
+
+    const x = '<button class="sheet__close" type="button" data-close aria-label="Close"><svg aria-hidden="true"><use href="#i-x"/></svg></button>';
+    const arrow = '<span class="btn__icon" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span>';
+    const opts = (a) => a.map((t) => `<option>${t}</option>`).join("");
+    document.body.insertAdjacentHTML("beforeend", `
+<dialog class="sheet" id="before-you-pay" aria-labelledby="pay-title"><div class="sheet__inner">${x}
+  <p class="pcard__kicker" data-p-name></p>
+  <h2 class="sheet__title" id="pay-title">Before you pay</h2>
+  <dl class="terms" data-p-terms></dl>
+  <p class="sheet__small">This is wellbeing coaching. It doesn't replace a doctor, a psychologist or emergency care. If you have a medical condition, new pain, or you're pregnant, ask me first.</p>
+  <div class="terms__go"><a class="btn btn--pay" data-p-go target="_blank" rel="noopener"><span data-p-label></span> ${arrow}</a>
+  <button class="textlink" type="button" data-p-ask>Ask me a question first</button></div>
+</div></dialog>
+<dialog class="sheet" id="enquiry" aria-labelledby="enq-title"><div class="sheet__inner">${x}
+  <div data-e-ask>
+    <p class="pcard__kicker" data-e-kicker></p>
+    <h2 class="sheet__title" id="enq-title" data-e-title tabindex="-1"></h2>
+    <p class="sheet__lead" data-e-lead></p>
+    <form class="enrol" data-e-form novalidate>
+      <div class="fld"><label for="e-name">Your name</label><input id="e-name" name="name" autocomplete="name" required maxlength="80" aria-describedby="e-name-err"><p class="err" id="e-name-err"></p></div>
+      <div class="fld" data-e-team><label for="e-org">Company</label><input id="e-org" name="company" autocomplete="organization" maxlength="100" aria-describedby="e-org-err"><p class="err" id="e-org-err"></p></div>
+      <div class="fld"><label for="e-phone">WhatsApp number</label><input id="e-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="24" aria-describedby="e-phone-hint e-phone-err"><p class="hint" id="e-phone-hint">Outside India? Start with your country code, like +44.</p><p class="err" id="e-phone-err"></p></div>
+      <div class="fld"><label for="e-email">Email</label><input id="e-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="120" aria-describedby="e-email-err"><p class="err" id="e-email-err"></p></div>
+      <div class="fld" data-e-solo><label for="e-prog">Programme</label><select id="e-prog" name="programme"><option value="unsure">I'm not sure yet</option><option value="reset">Lifestyle Reset</option><option value="hw">Integrative Home Workouts</option><option value="consult">Clarity Session</option></select></div>
+      <div class="fld" data-e-batch><label for="e-batch">Which batch suits you?</label><select id="e-batch" name="batch">${opts(["Either is fine", "8 am IST", "8 pm IST"])}</select></div>
+      <div class="fld" data-e-solo><label for="e-goal">What do you want to change most?</label><select id="e-goal" name="goal" required aria-describedby="e-goal-err"><option value="">Choose one</option>${opts(["Less stress", "Lose fat", "Sleep better", "More energy", "Get stronger", "Move without stiffness", "Something else"])}</select><p class="err" id="e-goal-err"></p></div>
+      <div class="fld" data-e-team><label for="e-need">What does your team need?</label><select id="e-need" name="need">${opts(["Not sure yet", "Stress management workshop", "Leadership wellness session", "Movement and exercise sessions", "Health education talk", "A programme over several weeks"])}</select></div>
+      <div class="fld"><label for="e-how">How should I reply?</label><select id="e-how" name="how">${opts(["WhatsApp message", "Phone call", "Email"])}</select></div>
+      <p class="sheet__small" data-e-note></p>
+      <p class="err err--all" role="alert" data-e-all></p>
+      <button class="btn btn--pay" type="submit"><span data-e-submit></span> ${arrow}</button>
+    </form>
+  </div>
+  <div class="sent" data-e-sent hidden>
+    <p class="pcard__kicker">One step left</p>
+    <h2 class="sheet__title" tabindex="-1" data-e-done>Press send in WhatsApp</h2>
+    <p class="sheet__lead">Your message is written and waiting there. It reaches me only when you press send.</p>
+    <pre class="sent__msg" data-e-msg></pre>
+    <div class="sent__go"><a class="btn btn--pay" data-e-wa target="_blank" rel="noopener">Open WhatsApp again ${arrow}</a>
+    <a class="textlink" data-e-mail>Send it by email instead</a>
+    <button class="textlink" type="button" data-e-edit>Change my answers</button></div>
+  </div>
+</div></dialog>`);
+
+    const payDlg = $("#before-you-pay"), enq = $("#enquiry"), form = $("[data-e-form]", enq);
+    const swap = (d) => { $$("dialog[open]").forEach((o) => o.close()); d.showModal(); d.scrollTop = 0; document.documentElement.style.overflow = "hidden"; };
+    [payDlg, enq].forEach((d) => {
+      d.addEventListener("close", () => { if (!$("dialog[open]")) document.documentElement.style.overflow = ""; });
+      d.addEventListener("click", (e) => { if (e.target === d || e.target.closest("[data-close]")) d.close(); });
     });
 
-    const enrol = document.getElementById("enrol");
-    let ctx = null;
-    const openEnrol = (k) => {
-      if (!enrol || typeof enrol.showModal !== "function") return false;
-      ctx = { k, ...plan[k] };
-      $("[data-enrol-kicker]", enrol).textContent = ctx.name;
-      $("[data-enrol-title]", enrol).textContent = ctx.wait ? "Join the waitlist" : "Reserve your spot";
-      $("[data-enrol-lead]", enrol).textContent = ctx.wait
-        ? "Enrolment opens on the 1st of every month. Leave your details and I'll message you when it does."
-        : "Leave your details and I'll send you a secure payment link.";
-      $("[data-enrol-submit]", enrol).textContent = ctx.wait ? "Join on WhatsApp" : "Reserve on WhatsApp";
-      $("[data-enrol-small]", enrol).textContent = ctx.wait
-        ? "This opens WhatsApp with your details filled in. No payment needed for the waitlist."
-        : "This opens WhatsApp with your details filled in.";
-      $("[data-enrol-batch]", enrol).hidden = k !== "hw";
-      document.querySelectorAll("dialog[open]").forEach((o) => o.close());
-      enrol.showModal(); document.documentElement.style.overflow = "hidden";
-      return true;
+    /* Before you pay */
+    let payKey = null;
+    const openPay = (k) => {
+      const p = plan[k]; payKey = k;
+      $("[data-p-name]", payDlg).textContent = p.name;
+      const when = {
+        reset: `${slot.date}.${slot.full ? ` ${slot.was} is full, so this pays for the next group.` : ""} If the last place goes just before you pay, yours is kept for the next month, or you can have your money back.`,
+        hw: `${slot.hw}. You pick your batch when you join.`,
+        consult: "We choose a time together. I message you on WhatsApp within 24 hours of your payment.",
+      }[k];
+      const get = {
+        reset: "10 one-to-one video sessions of 45 minutes over 60 days: 9 with me and 1 with a sports physio. Your own food and workout plans, and a check-in every weekday.",
+        hw: "40 live classes over 8 weeks in a group of up to 5, and 1 one-to-one movement check with a sports physio.",
+        consult: "One video call with me, 45 to 55 minutes.",
+      }[k];
+      const rows = [["You get", get], [k === "consult" ? "When" : "You start on", when], ["Price", `${p.price}, one payment`], ["If you cancel", ""]];
+      $("[data-p-terms]", payDlg).replaceChildren(...rows.flatMap(([t, v]) => {
+        const a = document.createElement("dt"), b = document.createElement("dd"); a.textContent = t; b.textContent = v;
+        if (t === "If you cancel") b.innerHTML = 'Full refund up to 48 hours before you start. After that, no refund. <a href="refunds.html">Read the refund terms</a>';
+        return [a, b];
+      }));
+      $("[data-p-label]", payDlg).textContent = `Pay ${p.price} on Razorpay`;
+      $("[data-p-go]", payDlg).href = p.pay;
+      swap(payDlg); track("BeforeYouPay", k);
     };
-    $$("[data-pay]").forEach((a) => {
-      a.addEventListener("click", (e) => {
-        const p = plan[a.dataset.pay]; if (!p) return;
-        if ((p.wait || !p.pay) && openEnrol(a.dataset.pay)) e.preventDefault();
-      });
-    });
+    $("[data-p-go]", payDlg).addEventListener("click", () => track("InitiateCheckout", payKey));
+    $("[data-p-ask]", payDlg).addEventListener("click", () => openEnq(payKey));
 
-    if (enrol) {
-      enrol.addEventListener("close", () => { if (!document.querySelector("dialog[open]")) document.documentElement.style.overflow = ""; });
-      enrol.addEventListener("click", (e) => { if (e.target === enrol) enrol.close(); });
-      enrol.querySelectorAll("[data-close]").forEach((c) => c.addEventListener("click", () => enrol.close()));
-      $("[data-enrol-form]", enrol)?.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const f = new FormData(e.target);
-        const msg = `Hi Agrim, I'd like to ${ctx.wait ? "join the waitlist for" : "reserve a spot in"} ${ctx.name}.\n\nName: ${f.get("name")}\nWhatsApp: ${f.get("phone")}${ctx.k === "hw" ? `\nBatch: ${f.get("batch")}` : ""}\nMain goal: ${f.get("goal")}`;
-        window.open(wa(msg), "_blank", "noopener");
-        enrol.close();
-      });
-    }
+    /* Enquiry */
+    const f = (n) => form.elements[n];
+    let team = false, started = false, busy = false;
+    const paint = () => {
+      const k = team ? "team" : f("programme").value, wait = !!(plan[k] && plan[k].wait);
+      $$("[data-e-team]", form).forEach((n) => (n.hidden = !team));
+      $$("[data-e-solo]", form).forEach((n) => (n.hidden = team));
+      $("[data-e-batch]", form).hidden = k !== "hw";
+      $("[data-e-kicker]", enq).textContent = team ? "For companies" : wait ? plan[k].name : "Ask me first";
+      $("[data-e-title]", enq).textContent = team ? "Plan a session for your team" : wait ? "Join the waitlist" : "Tell me what you need";
+      $("[data-e-lead]", enq).textContent = team ? "Tell me who you are and what your people need. I'll reply with ideas and dates."
+        : wait ? `The next group opens on ${slot.hw}. I'll message you when it does. There's nothing to pay now.`
+        : "I'll tell you which programme fits, or if none of them do. There's nothing to pay now.";
+      $("[data-e-submit]", enq).textContent = wait ? "Join on WhatsApp" : "Continue on WhatsApp";
+      $("[data-e-note]", enq).innerHTML = `${team ? "" : "Please leave out medical details here. We can talk about those privately. "}This website doesn't save your answers. <a href="privacy.html">How I handle your details</a>`;
+    };
+    const show = (sent) => { $("[data-e-ask]", enq).hidden = sent; $("[data-e-sent]", enq).hidden = !sent; };
+    const setErr = (n, msg) => { const i = f(n), e = document.getElementById(`${i.id}-err`); i.setAttribute("aria-invalid", String(!!msg)); e.textContent = msg; return !msg; };
+    const clearAll = () => { ["name", "company", "phone", "email", "goal"].forEach((n) => setErr(n, "")); $("[data-e-all]", enq).textContent = ""; };
+    const openEnq = (k) => {
+      team = k === "team"; started = false; busy = false;
+      if (!team) f("programme").value = plan[k] ? k : "unsure";
+      clearAll(); paint(); show(false); swap(enq);
+    };
+    // Any normal way of typing a number becomes +<country><number>; null means it can't be a real one
+    const phone = (raw) => {
+      const s = raw.trim(); if (/[^\d+\s().-]/.test(s)) return null;
+      let d = s.replace(/\D/g, "");
+      if (s.startsWith("+") || s.startsWith("00")) { d = d.replace(/^00/, ""); if (d.startsWith("91")) return /^91[6-9]\d{9}$/.test(d) ? `+${d}` : null; return /^[1-9]\d{7,14}$/.test(d) ? `+${d}` : null; }
+      if (/^0?[6-9]\d{9}$/.test(d)) return `+91${d.slice(-10)}`;
+      return /^91[6-9]\d{9}$/.test(d) ? `+${d}` : null;
+    };
+    const check = {
+      name: () => setErr("name", f("name").value.trim().length > 1 ? "" : "Please add your name."),
+      company: () => setErr("company", !team || f("company").value.trim() ? "" : "Please add your company's name."),
+      phone: () => setErr("phone", phone(f("phone").value) ? "" : f("phone").value.trim() ? "This number doesn't look complete. Use 10 digits, or start with your country code." : "Please add your WhatsApp number."),
+      email: () => setErr("email", /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f("email").value.trim()) ? "" : f("email").value.trim() ? "This email doesn't look right. It should look like name@example.com." : "Please add your email."),
+      goal: () => setErr("goal", team || f("goal").value ? "" : "Please choose one."),
+    };
+    Object.keys(check).forEach((n) => {
+      f(n).addEventListener("blur", () => { if (f(n).value.trim()) check[n](); });
+      f(n).addEventListener("input", () => { if (f(n).getAttribute("aria-invalid") === "true") check[n](); });
+    });
+    f("programme").addEventListener("change", paint);
+    form.addEventListener("input", () => { if (!started) { started = true; track("EnquiryStart", team ? "team" : f("programme").value); } });
+    form.addEventListener("submit", (e) => {
+      e.preventDefault(); if (busy) return;
+      const bad = Object.keys(check).filter((n) => !check[n]());
+      $("[data-e-all]", enq).textContent = bad.length ? `Please fix ${bad.length === 1 ? "the field" : `the ${bad.length} fields`} marked above.` : "";
+      if (bad.length) { f(bad[0]).focus(); return; }
+      busy = true;
+      const btn = $("button[type=submit]", form), k = team ? "team" : f("programme").value;
+      btn.disabled = true; $("[data-e-submit]", enq).textContent = "Opening WhatsApp…";
+      const val = (n) => f(n).value.trim().replace(/\s+/g, " ");
+      const msg = [
+        team ? "Hi Agrim, I'd like to talk about a session for my team." : plan[k].wait ? `Hi Agrim, I'd like to join the waitlist for ${plan[k].name}.` : k === "unsure" ? "Hi Agrim, can you help me choose a programme?" : `Hi Agrim, I'd like to know more about the ${plan[k].name}.`, "",
+        `Name: ${val("name")}`, team && `Company: ${val("company")}`, `Phone: ${phone(f("phone").value)}`, `Email: ${val("email")}`,
+        k === "hw" && `Batch: ${val("batch")}`, team ? `We need: ${val("need")}` : `I want: ${val("goal")}`, `Please reply by: ${val("how")}`,
+      ].filter((l) => l !== false).join("\n");
+      const url = wa(msg);
+      $("[data-e-msg]", enq).textContent = msg;
+      $("[data-e-wa]", enq).href = url;
+      $("[data-e-mail]", enq).href = `mailto:agrimsinghworks@gmail.com?subject=${encodeURIComponent(team ? "A session for my team" : `Enquiry: ${plan[k].name}`)}&body=${encodeURIComponent(msg)}`;
+      window.open(url, "_blank", "noopener");
+      track("Lead", k);
+      setTimeout(() => { btn.disabled = false; paint(); show(true); enq.scrollTop = 0; $("[data-e-done]", enq).focus({ preventScroll: true }); }, 500);
+    });
+    $("[data-e-edit]", enq).addEventListener("click", () => { busy = false; show(false); f("name").focus(); });
+
+    $$("[data-enquire]").forEach((b) => b.addEventListener("click", (e) => { e.preventDefault(); openEnq(b.dataset.enquire); }));
+    $$("[data-pay]").forEach((a) => {
+      const k = a.dataset.pay, p = plan[k]; if (!p) return;
+      a.addEventListener("click", (e) => { e.preventDefault(); track("SelectProgramme", k); p.wait || !p.pay ? openEnq(k) : openPay(k); });
+    });
   })();
 
   document.querySelectorAll("[data-year]").forEach((n) => (n.textContent = new Date().getFullYear()));

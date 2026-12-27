@@ -33,10 +33,10 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="assets/css/style.css?v=20261227q">
+<link rel="stylesheet" href="assets/css/style.css?v=20261227r">
 
 </head>
-<body>
+<body data-page="ViewPrivacy">
 <a class="skip" href="#main">Skip to content</a>
 <div class="progress" aria-hidden="true"><span></span></div>
 
@@ -70,9 +70,10 @@
 <div class="frame">
 <header class="nav" id="top">
   <nav class="nav__links" aria-label="Primary">
-    <a href="index.html#why">Why it works</a>
-    <a href="index.html#results">Results</a>
+    <a href="programmes.html#how">How it works</a>
     <a href="index.html#programmes">Programmes</a>
+    <a href="index.html#results">Results</a>
+    <a href="index.html#teams">Companies</a>
     <a href="about.html">About</a>
     <a href="index.html#faq">Questions</a>
   </nav>
@@ -85,13 +86,14 @@
     <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
   </div>
 </header>
-<div class="mobile-menu" id="mobile-menu" hidden>
-  <a href="index.html#why">Why it works</a>
-  <a href="index.html#results">Results</a>
+<nav class="mobile-menu" id="mobile-menu" aria-label="Menu" hidden>
+  <a href="programmes.html#how">How it works</a>
   <a href="index.html#programmes">Programmes</a>
-  <a href="about.html">About me</a>
+  <a href="index.html#results">Results</a>
+  <a href="index.html#teams">Companies</a>
+  <a href="about.html">About</a>
   <a href="index.html#faq">Questions</a>
-</div>
+</nav>
 
 <main id="main">
 <section class="page-hero">
@@ -113,20 +115,27 @@
 
 <h2>What I collect</h2>
 <ul><li><b>When you message me:</b> your name, your WhatsApp number or email, and whatever you write.</li>
-<li><b>When you use the waitlist form:</b> your answers stay in your browser. They reach me only when you send the WhatsApp message.</li>
+<li><b>When you use the enquiry or waitlist form:</b> your name, phone number, email, the programme you like, one goal, and how you want me to reply. Company enquiries also ask for the company name. This website doesn't save any of it. It writes a message for you, and it reaches me only when you press send in WhatsApp or your email.</li>
 <li><b>When you pay:</b> your name, email, phone number, and anything else you fill in on the payment page. Razorpay handles the payment. I can see that you paid, but I never see your full card number, PIN or bank password.</li>
 <li><b>When you use my app:</b> the email you sign in with, and what you enter there, including your assessment answers.</li>
 <li><b>When I coach you:</b> what you share about your food, sleep, stress, injuries, workouts and weight, plus photos or blood reports if you choose to send them.</li></ul>
-<p>You don't have to share health details to message me. If you become a client, I'll need to know about injuries and conditions so I can plan safely.</p>
+<p>You don't have to share health details to message me. If you become a client, I'll need to know about injuries and conditions so I can plan safely. The enquiry form asks you to leave medical details out.</p>
 
 <h2>What I use it for</h2>
 <ul><li>Replying to you and booking your sessions.</li><li>Making and reviewing your food and workout plans.</li><li>Checking in with you on WhatsApp.</li><li>Keeping payment and tax records.</li></ul>
+
+<h2>Health details and your permission</h2>
+<p>I ask for health details only when I coach you, because I can't plan food or training safely without them. Sharing them is your choice. By sending them, you agree to me using them for your coaching and for nothing else. Blood reports and progress photos are always optional. You can take back your permission at any time, and I'll tell you if that means I can't continue safely.</p>
+<p>If you'd rather not send something on WhatsApp, tell me and we'll talk about it on our call.</p>
+
+<h2>Offers and updates</h2>
+<p>Asking a question or joining a programme doesn't sign you up for marketing. If I'd like to send you offers, I'll ask first, and you can say stop at any time.</p>
 
 <h2>Who else sees it</h2>
 <ul><li><b>Your sports physio</b> sees what they need for your assessment, such as your injuries and pain.</li>
 <li><b>Razorpay</b> handles payments.</li>
 <li><b>WhatsApp and Google</b> carry our messages, emails and calendar bookings.</li>
-<li><b>Vercel</b> runs the servers for my app.</li>
+<li><b>Vercel</b> runs my app, and <b>Supabase</b> stores what you enter in it.</li>
 <li><b>GitHub and Google Fonts</b> deliver this website. Like most web services, they receive your IP address when a page loads.</li></ul>
 <p>Each of these companies has its own privacy policy, and some may store data outside India. I'd also share details if the law required me to.</p>
 <p>In Home Workouts, the others in your class can see and hear you on video when your camera and microphone are on. I won't share your health details with them.</p>
@@ -160,7 +169,9 @@
       <ul>
         <li><a href="index.html#lifestyle-reset">Lifestyle Reset · one to one</a></li>
         <li><a href="index.html#home-workouts">Integrative Home Workouts</a></li>
-        <li><a href="index.html#programmes" data-pay="consult">Clarity Session · ₹1,500</a></li>
+        <li><a href="programmes.html#clarity">Clarity Session · <span data-price="consult">₹1,500</span></a></li>
+        <li><a href="programmes.html">Compare the programmes</a></li>
+        <li><a href="index.html#teams">For companies</a></li>
         <li><a href="about.html">My story</a></li>
       </ul>
     </div>
@@ -174,13 +185,13 @@
   </div>
   <div class="wrap footer__base">
     <p>© <span data-year></span> Ekatvahum · Integrative wellbeing coaching, online.</p>
-    <p>Coaching supports, and does not replace, medical care.</p>
+    <p class="footer__care">Ekatvahum is wellbeing coaching. It supports, and does not replace, medical care or therapy. <a href="programmes.html#care">Who does what</a></p>
     <p class="footer__legal"><a href="privacy.html">Privacy</a><a href="refunds.html">Refunds</a></p>
   </div>
 </footer>
 </div>
 
-<script src="assets/js/enrol-config.js?v=20261227q" defer></script>
-<script src="assets/js/main.js?v=20261227q" defer></script>
+<script src="assets/js/enrol-config.js?v=20261227r" defer></script>
+<script src="assets/js/main.js?v=20261227r" defer></script>
 </body>
 </html>

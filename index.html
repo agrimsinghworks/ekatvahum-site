@@ -33,62 +33,283 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Caveat:wght@600&display=swap">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Caveat:wght@600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Caveat:wght@600&display=swap" rel="stylesheet"></noscript>
-<link rel="preload" as="image" href="assets/img/agrim-hero.jpg" fetchpriority="high">
-<link rel="stylesheet" href="assets/css/style.css?v=20261227q">
+<link rel="preload" as="image" href="assets/img/agrim-hero.webp" fetchpriority="high">
+<link rel="stylesheet" href="assets/css/style.css?v=20261227r">
 
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@graph": [
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://ekatvahum.com/#org",
+   "name": "Ekatvahum",
+   "url": "https://ekatvahum.com/",
+   "logo": "https://ekatvahum.com/assets/img/logo-mark.png",
+   "email": "agrimsinghworks@gmail.com",
+   "telephone": "+91-98213-77085",
+   "founder": {
+    "@id": "https://ekatvahum.com/#agrim"
+   },
+   "areaServed": "Worldwide (online)",
+   "description": "Integrative wellbeing coaching that combines nutrition, strength training, yoga and psychology in one plan."
+  },
+  {
+   "@type": "Person",
+   "@id": "https://ekatvahum.com/#agrim",
+   "name": "Agrim Singh",
+   "jobTitle": "Integrative wellbeing coach",
+   "worksFor": {
+    "@id": "https://ekatvahum.com/#org"
+   },
+   "image": "https://ekatvahum.com/assets/img/agrim-portrait.jpg",
+   "knowsAbout": [
+    "Nutrition",
+    "Strength training",
+    "Yoga therapy",
+    "Psychology",
+    "Stress management",
+    "Sleep",
+    "Fat loss",
+    "Menopause fitness",
+    "Healthy ageing"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://ekatvahum.com/#site",
+   "url": "https://ekatvahum.com/",
+   "name": "Ekatvahum",
+   "publisher": {
+    "@id": "https://ekatvahum.com/#org"
+   },
+   "inLanguage": "en-IN"
+  },
+  {
+   "@type": "Service",
+   "name": "Lifestyle Reset",
+   "provider": {
+    "@id": "https://ekatvahum.com/#org"
+   },
+   "serviceType": "One-to-one integrative health coaching",
+   "description": "60 days of one-to-one online coaching: 10 video sessions of 45 minutes, 9 with Agrim Singh and 1 with a sports physio, with food and workout plans reviewed every 30 days and a check-in every weekday.",
+   "url": "https://ekatvahum.com/programmes.html",
+   "offers": {
+    "@type": "Offer",
+    "price": "19000",
+    "priceCurrency": "INR",
+    "url": "https://ekatvahum.com/programmes.html"
+   }
+  },
+  {
+   "@type": "Service",
+   "name": "Integrative Home Workouts",
+   "provider": {
+    "@id": "https://ekatvahum.com/#org"
+   },
+   "serviceType": "Live online small-group training, yoga and stress management",
+   "description": "8 weeks, 5 live classes a week: strength, yoga for mobility and flexibility, and a day of breathwork and pranayama. A maximum of 5 people per batch, and a one-to-one check with a sports physio.",
+   "url": "https://ekatvahum.com/programmes.html",
+   "offers": {
+    "@type": "Offer",
+    "price": "18000",
+    "priceCurrency": "INR",
+    "url": "https://ekatvahum.com/programmes.html"
+   }
+  },
+  {
+   "@type": "Service",
+   "name": "Clarity Session",
+   "provider": {
+    "@id": "https://ekatvahum.com/#org"
+   },
+   "serviceType": "One-to-one wellbeing coaching call",
+   "description": "One video call with Agrim Singh, 45 to 55 minutes. Wellbeing coaching, not therapy or medical care.",
+   "url": "https://ekatvahum.com/programmes.html#clarity",
+   "offers": {
+    "@type": "Offer",
+    "price": "1500",
+    "priceCurrency": "INR"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
     {
-      "@type": "Organization",
-      "@id": "https://ekatvahum.com/#org",
-      "name": "Ekatvahum",
-      "url": "https://ekatvahum.com/",
-      "logo": "https://ekatvahum.com/assets/img/logo-mark.png",
-      "email": "agrimsinghworks@gmail.com",
-      "telephone": "+91-98213-77085",
-      "founder": { "@id": "https://ekatvahum.com/#agrim" },
-      "areaServed": "Worldwide (online)",
-      "description": "Integrative wellbeing coaching that combines nutrition, strength training, yoga and psychology in one plan."
+     "@type": "Question",
+     "name": "Which programme is right for me?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Choose the Lifestyle Reset if you want a plan made only for you, covering food, training and stress. Choose Home Workouts if you mainly want to train, live, with other people. If you only want to talk one thing through, book a Clarity Session. Compare them side by side."
+     }
     },
     {
-      "@type": "Person",
-      "@id": "https://ekatvahum.com/#agrim",
-      "name": "Agrim Singh",
-      "jobTitle": "Integrative wellbeing coach",
-      "worksFor": { "@id": "https://ekatvahum.com/#org" },
-      "image": "https://ekatvahum.com/assets/img/agrim-portrait.jpg",
-      "knowsAbout": ["Nutrition", "Strength training", "Yoga therapy", "Psychology", "Stress management", "Sleep", "Fat loss", "Menopause fitness", "Healthy ageing"]
+     "@type": "Question",
+     "name": "What if the 5 places are full?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "I take 5 people a month for the Lifestyle Reset, because I look after each one myself. If a month is full, you can still pay and your place is kept for the next month. You start on the 1st."
+     }
     },
     {
-      "@type": "Service",
-      "name": "Lifestyle Reset",
-      "provider": { "@id": "https://ekatvahum.com/#org" },
-      "serviceType": "One-to-one integrative health coaching",
-      "description": "60 days of one-to-one online coaching: 10 personal sessions of 45 minutes including a sports physio assessment, diet and workout plans reviewed every 30 days, and coach support every weekday for food, training, stress and the nervous system."
+     "@type": "Question",
+     "name": "When can I join Home Workouts?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Enrolment opens once a month, on the 1st. There are two batches a day and you pick the one that suits you when you join. Each batch has a maximum of 5 people. Join the waitlist and I'll message you when it opens."
+     }
     },
     {
-      "@type": "Service",
-      "name": "Integrative Home Workouts",
-      "provider": { "@id": "https://ekatvahum.com/#org" },
-      "serviceType": "Live online small-group training, yoga and stress management",
-      "description": "8 weeks, 5 live classes a week: strength, yoga for mobility and flexibility, and a day of breathwork and pranayama. A maximum of 5 people per batch, and a one-to-one check with a sports physio."
+     "@type": "Question",
+     "name": "Can I do both programmes?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Some clients join a Home Workouts batch while doing Lifestyle Reset one to one."
+     }
     },
     {
-      "@type": "FAQPage",
-      "mainEntity": [
-        { "@type": "Question", "name": "Do I need a gym?", "acceptedAnswer": { "@type": "Answer", "text": "No. Everything can be done at home with a floor and your own bodyweight. If you already go to a gym, we use it." } },
-        { "@type": "Question", "name": "I travel a lot. Will this work?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Sessions are on video and check-ins are on WhatsApp, so they move with you." } },
-        { "@type": "Question", "name": "Do you replace my doctor or physiotherapist?", "acceptedAnswer": { "@type": "Answer", "text": "No. I work alongside them. Every Lifestyle Reset level includes a session with a physiotherapist." } },
-        { "@type": "Question", "name": "Can I do both programmes?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Some clients join a Home Workouts batch while doing Lifestyle Reset one to one." } }
-      ]
+     "@type": "Question",
+     "name": "What happens in a Clarity Session?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It's a one-to-one video call with me, 45 to 55 minutes long. You bring what's bothering you: stress, anxiety, a relationship, food, or something you haven't found words for. We talk it through and work out what you can do next. After you pay, I'll message you on WhatsApp within 24 hours to fix a time."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is payment safe?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Payments go through Razorpay, and you can pay by UPI, card or net banking. I never see your full card number, PIN or bank password."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What happens after I pay for the Lifestyle Reset?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "You get a link to my app. Sign in with the email you paid with and take your assessment. There's no password, the app emails you a code. I message you on WhatsApp within 24 hours to plan your start. New groups start on the 1st of the month."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I cancel and get my money back?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, all of it, if you cancel at least 48 hours before your start date or session. After that the fee isn't refundable. Read the refund terms."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What do you check before I start?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "In the Lifestyle Reset there are two parts. You answer an assessment in my app, and a sports physio checks how you move and where it hurts, one to one, on video. I make your plans after that. Home Workouts includes the physio check too."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do I need blood reports for the Lifestyle Reset?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No, but recent ones help. If you share them, I use them to plan your food with you. I don't diagnose or change your medicines. That stays with your doctor."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "I have back, neck or knee pain. Can I join?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Usually, yes. A sports physio sees you before the training plan is made, and we train around what they find. If your pain is new, severe or getting worse, see a doctor first."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "I have a medical condition, or I'm pregnant. Can I join?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Message me before you pay. I may ask you to check with your doctor first, and if this isn't right for you, I'll say so."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do you replace my doctor or physio?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. I work alongside them. Both programmes include a one-to-one movement check with a sports physio."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is this therapy?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. This is wellbeing coaching. I don't diagnose or treat mental illness. If you need a psychologist or a doctor, I'll tell you. In a crisis in India, call Tele-MANAS on 14416, free, day or night."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Who will I be talking to?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Me. In the Lifestyle Reset, 9 of your 10 sessions are with me and 1 is with a sports physio."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What are you trained in?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Clinical nutrition and yoga therapy. I was Wellbeing Manager at FITTR, where I coached more than a thousand people. Ask me for my certificates if you'd like to see them. Read my story."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Where do the sessions happen?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "On video, wherever you are. Check-ins are on WhatsApp."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do I need a gym?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. A floor and your bodyweight are enough to start. If you already go to a gym, we'll use it."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "I travel a lot. Will this work?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Sessions are on video and check-ins are on WhatsApp, so they travel with you."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Who sees what I tell you?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "I do. Your sports physio sees only what they need, such as your injuries and pain. In Home Workouts I don't share your health details with the group. Read how I handle your details."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Will you post my photos?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Only if you say yes. If you change your mind later, tell me and I'll take them down."
+     }
     }
-  ]
+   ]
+  }
+ ]
 }
 </script>
 </head>
-<body>
+<body data-page="ViewHome">
 <a class="skip" href="#main">Skip to content</a>
 <div class="progress" aria-hidden="true"><span></span></div>
 
@@ -122,9 +343,10 @@
 <div class="frame">
 <header class="nav" id="top">
   <nav class="nav__links" aria-label="Primary">
-    <a href="#why">Why it works</a>
-    <a href="#results">Results</a>
+    <a href="programmes.html#how">How it works</a>
     <a href="#programmes">Programmes</a>
+    <a href="#results">Results</a>
+    <a href="#teams">Companies</a>
     <a href="about.html">About</a>
     <a href="#faq">Questions</a>
   </nav>
@@ -137,20 +359,21 @@
     <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
   </div>
 </header>
-<div class="mobile-menu" id="mobile-menu" hidden>
-  <a href="#why">Why it works</a>
-  <a href="#results">Results</a>
+<nav class="mobile-menu" id="mobile-menu" aria-label="Menu" hidden>
+  <a href="programmes.html#how">How it works</a>
   <a href="#programmes">Programmes</a>
-  <a href="about.html">About me</a>
+  <a href="#results">Results</a>
+  <a href="#teams">Companies</a>
+  <a href="about.html">About</a>
   <a href="#faq">Questions</a>
-</div>
+</nav>
 
 <main id="main">
 <!-- HERO -->
 <section class="hero">
   <div class="hero__bg" aria-hidden="true"></div>
   <div class="hero__img">
-    <img src="assets/img/agrim-hero.jpg" alt="Agrim Singh, integrative wellbeing coach, smiling at his desk" width="800" height="647" fetchpriority="high">
+    <img src="assets/img/agrim-hero.webp" alt="Agrim Singh, integrative wellbeing coach, smiling at his desk" width="800" height="647" fetchpriority="high">
   </div>
   <div class="hero__inner">
     <p class="hero__name"><b>Agrim Singh</b>Integrative wellbeing coach</p>
@@ -159,7 +382,7 @@
       <span class="line"><span>Who looks after <mark>you?</mark></span></span>
     </h1>
     <p class="hero__wel reveal">Welcome to Ekatvahum, an integrative transformation system for your health.</p>
-    <p class="hero__lead reveal">We work on how you look, how you feel, and how you <mark>handle stress at work and at home.</mark></p>
+    <p class="hero__lead reveal">Food, strength, yoga and psychology in one plan, online. We work on how you look, how you feel, and how you <mark>handle stress at work and at home.</mark></p>
     <div class="hero__actions reveal">
       <a class="btn btn--pay" href="#programmes">See how we'd work <span class="btn__icon" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></a>
       <a class="hero__alt" href="#" data-wa="Hi Agrim, I'm on your website and not sure where to start.">Not sure? Ask me on WhatsApp</a>
@@ -230,6 +453,7 @@
     <div class="one__body reveal" data-one>
       <div class="one__bar"><div class="one__tabs" role="tablist" aria-label="What are you doing now?"><button type="button" role="tab" id="t-gym" aria-controls="p-gym" aria-selected="true" data-time="1 of 3 cared for">The gym</button><button type="button" role="tab" id="t-diet" aria-controls="p-diet" aria-selected="false" data-time="1 of 3 cared for">The diet</button><button type="button" role="tab" id="t-fit" aria-controls="p-fit" aria-selected="false" data-time="1 of 3 cared for">Looking fit</button><button type="button" role="tab" id="t-all" aria-controls="p-all" aria-selected="false" data-time="All 3, together">All three</button></div><button class="one__pause" type="button" data-one-pause aria-label="Pause the animation"><i></i></button></div>
       <div class="one__panes"><div class="one__p is-on" role="tabpanel" id="p-gym" aria-labelledby="t-gym"><h3>You go to the gym. Your back still hurts.</h3><p>You train hard, but <mark>nobody has checked how you move,</mark> how you sleep, or what stress is doing to your body.</p></div><div class="one__p" role="tabpanel" id="p-diet" aria-labelledby="t-diet"><h3>You have a diet plan. You can't follow it.</h3><p>It works until there's a deadline, a wedding or a bad day. It counts your calories. <mark>It never asks why you're eating.</mark></p></div><div class="one__p" role="tabpanel" id="p-fit" aria-labelledby="t-fit"><h3>You look fit. You don't feel it.</h3><p>People say you look great. Then you lie awake, snap at home and lose focus at work. <mark>Abs don't switch off a busy mind.</mark></p></div><div class="one__p" role="tabpanel" id="p-all" aria-labelledby="t-all"><h3>Look after all three, and they help each other.</h3><p>You eat better when you're calm. You sleep better when you train. You handle a hard day better when you've slept. <mark>That's what we build together.</mark></p></div></div>
+      <a class="one__more" href="programmes.html#approach">See the five parts we work on <span aria-hidden="true">→</span></a>
     </div>
   </div>
 </section>
@@ -242,9 +466,9 @@
       <h2 class="h2 reveal" id="tale-title">I used to hide under <mark>seven shirts.</mark></h2>
     </div>
     <ol class="tri">
-      <li class="tri__c reveal"><div class="tri__p"><img src="assets/img/story-2011.jpg" alt="Agrim in 2011, thin, standing with his arms crossed" width="581" height="683" loading="lazy"><span class="tri__st"><svg class="tri__svg" viewBox="0 60 300 330" role="img" aria-label="Seven shirts on one hanger, each smaller than the one behind it"><path class="tri__hook" d="M150 152V118c0-10 17-12 17-27a17 17 0 0 0-34 0"/><g class="sh" style="--i:6"><path transform="translate(150 238) scale(2.28)" d="M-15-34 C-10-26 10-26 15-34 L38-26 L60 2 L42 17 L33 6 L33 58 L-33 58 L-33 6 L-42 17 L-60 2 L-38-26Z" fill="#3a1a0c"/></g><g class="sh" style="--i:5"><path transform="translate(150 241) scale(2.08)" d="M-15-34 C-10-26 10-26 15-34 L38-26 L60 2 L42 17 L33 6 L33 58 L-33 58 L-33 6 L-42 17 L-60 2 L-38-26Z" fill="#7a3a17"/></g><g class="sh" style="--i:4"><path transform="translate(150 244) scale(1.88)" d="M-15-34 C-10-26 10-26 15-34 L38-26 L60 2 L42 17 L33 6 L33 58 L-33 58 L-33 6 L-42 17 L-60 2 L-38-26Z" fill="#a8561f"/></g><g class="sh" style="--i:3"><path transform="translate(150 247) scale(1.68)" d="M-15-34 C-10-26 10-26 15-34 L38-26 L60 2 L42 17 L33 6 L33 58 L-33 58 L-33 6 L-42 17 L-60 2 L-38-26Z" fill="#c7782f"/></g><g class="sh" style="--i:2"><path transform="translate(150 250) scale(1.48)" d="M-15-34 C-10-26 10-26 15-34 L38-26 L60 2 L42 17 L33 6 L33 58 L-33 58 L-33 6 L-42 17 L-60 2 L-38-26Z" fill="#dc9850"/></g><g class="sh" style="--i:1"><path transform="translate(150 253) scale(1.28)" d="M-15-34 C-10-26 10-26 15-34 L38-26 L60 2 L42 17 L33 6 L33 58 L-33 58 L-33 6 L-42 17 L-60 2 L-38-26Z" fill="#f2d2a6"/></g><g class="sh" style="--i:0"><path transform="translate(150 256) scale(1.08)" d="M-15-34 C-10-26 10-26 15-34 L38-26 L60 2 L42 17 L33 6 L33 58 L-33 58 L-33 6 L-42 17 L-60 2 L-38-26Z" fill="#fdfaf2"/></g></svg></span></div><div class="tri__t"><p class="tri__n">54<small>kg</small></p><p>I was six feet tall. Kids said I looked like clothes on a hanger, so I wore seven layers in 45-degree heat.</p></div></li>
-      <li class="tri__c reveal"><div class="tri__p"><img src="assets/img/transform-before.jpg" alt="Agrim at 108 kg" width="486" height="880" loading="lazy"></div><div class="tri__t"><p class="tri__n">108<small>kg</small></p><p>Years later I had a 48-inch waist. I'd been both, and <mark>I felt the same inside.</mark></p></div></li>
-      <li class="tri__c reveal"><div class="tri__p"><img src="assets/img/transform-after.jpg" alt="Agrim at 80 kg, by the sea" width="486" height="880" loading="lazy"></div><div class="tri__t"><p class="tri__n">80<small>kg</small></p><p>What changed it was <mark>working on my mind first.</mark> Then the body followed.</p></div></li>
+      <li class="tri__c reveal"><div class="tri__p"><img src="assets/img/story-2011.webp" alt="Agrim in 2011, thin, standing with his arms crossed" width="581" height="683" loading="lazy"><span class="tri__st"><svg class="tri__svg" viewBox="0 60 300 330" role="img" aria-label="Seven shirts on one hanger, each smaller than the one behind it"><path class="tri__hook" d="M150 152V118c0-10 17-12 17-27a17 17 0 0 0-34 0"/><g class="sh" style="--i:6"><path transform="translate(150 238) scale(2.28)" d="M-15-34 C-10-26 10-26 15-34 L38-26 L60 2 L42 17 L33 6 L33 58 L-33 58 L-33 6 L-42 17 L-60 2 L-38-26Z" fill="#3a1a0c"/></g><g class="sh" style="--i:5"><path transform="translate(150 241) scale(2.08)" d="M-15-34 C-10-26 10-26 15-34 L38-26 L60 2 L42 17 L33 6 L33 58 L-33 58 L-33 6 L-42 17 L-60 2 L-38-26Z" fill="#7a3a17"/></g><g class="sh" style="--i:4"><path transform="translate(150 244) scale(1.88)" d="M-15-34 C-10-26 10-26 15-34 L38-26 L60 2 L42 17 L33 6 L33 58 L-33 58 L-33 6 L-42 17 L-60 2 L-38-26Z" fill="#a8561f"/></g><g class="sh" style="--i:3"><path transform="translate(150 247) scale(1.68)" d="M-15-34 C-10-26 10-26 15-34 L38-26 L60 2 L42 17 L33 6 L33 58 L-33 58 L-33 6 L-42 17 L-60 2 L-38-26Z" fill="#c7782f"/></g><g class="sh" style="--i:2"><path transform="translate(150 250) scale(1.48)" d="M-15-34 C-10-26 10-26 15-34 L38-26 L60 2 L42 17 L33 6 L33 58 L-33 58 L-33 6 L-42 17 L-60 2 L-38-26Z" fill="#dc9850"/></g><g class="sh" style="--i:1"><path transform="translate(150 253) scale(1.28)" d="M-15-34 C-10-26 10-26 15-34 L38-26 L60 2 L42 17 L33 6 L33 58 L-33 58 L-33 6 L-42 17 L-60 2 L-38-26Z" fill="#f2d2a6"/></g><g class="sh" style="--i:0"><path transform="translate(150 256) scale(1.08)" d="M-15-34 C-10-26 10-26 15-34 L38-26 L60 2 L42 17 L33 6 L33 58 L-33 58 L-33 6 L-42 17 L-60 2 L-38-26Z" fill="#fdfaf2"/></g></svg></span></div><div class="tri__t"><p class="tri__n">54<small>kg</small></p><p>I was six feet tall. Kids said I looked like clothes on a hanger, so I wore seven layers in 45-degree heat.</p></div></li>
+      <li class="tri__c reveal"><div class="tri__p"><img src="assets/img/transform-before.webp" alt="Agrim at 108 kg" width="486" height="880" loading="lazy"></div><div class="tri__t"><p class="tri__n">108<small>kg</small></p><p>Years later I had a 48-inch waist. I'd been both, and <mark>I felt the same inside.</mark></p></div></li>
+      <li class="tri__c reveal"><div class="tri__p"><img src="assets/img/transform-after.webp" alt="Agrim at 80 kg, by the sea" width="486" height="880" loading="lazy"></div><div class="tri__t"><p class="tri__n">80<small>kg</small></p><p>What changed it was <mark>working on my mind first.</mark> Then the body followed.</p></div></li>
     </ol>
     <div class="tale__end reveal">
       <p class="tale__say">So when you tell me you've tried everything, I believe you.</p>
@@ -281,18 +505,19 @@
       </div>
     </div>
   </div>
+  <div class="wrap"><div class="tf-f" role="group" aria-label="Show stories about"><button type="button" data-f="all" aria-pressed="true">All stories</button><button type="button" data-f="food" aria-pressed="false">Food habits</button><button type="button" data-f="strong" aria-pressed="false">Stronger, more active</button><button type="button" data-f="mind" aria-pressed="false">Confidence</button><button type="button" data-f="busy" aria-pressed="false">Busy days</button></div></div>
   <div class="tf-strip" tabindex="0" aria-label="Client transformations">
-        <figure class="tf" data-g="w"><button class="tf__open protect" type="button" data-story="kruti" aria-label="Read Kruti's story"><img src="assets/img/proof/k-kruti.jpg" alt="Kruti, before and after: 67 to 56 kg in 24 weeks" width="760" height="760" loading="lazy" draggable="false"><span class="shield" aria-hidden="true"></span><span class="tf__read">Read Kruti's story</span></button><figcaption><span>Kruti</span></figcaption></figure>
-        <figure class="tf" data-g="m"><button class="tf__open protect" type="button" data-story="harshit" aria-label="Read Harshit's story"><img src="assets/img/proof/k-harshit.jpg" alt="Harshit, before and after: 80 to 70.2 kg in 14 weeks" width="760" height="760" loading="lazy" draggable="false"><span class="shield" aria-hidden="true"></span><span class="tf__read">Read Harshit's story</span></button><figcaption><span>Harshit</span></figcaption></figure>
-        <figure class="tf" data-g="w"><button class="tf__open protect" type="button" data-story="rachana" aria-label="Read Rachana's story"><img src="assets/img/proof/k-rachana.jpg" alt="Rachana, before and after: 80+ to 68 kg in 8 months" width="760" height="760" loading="lazy" draggable="false"><span class="shield" aria-hidden="true"></span><span class="tf__read">Read Rachana's story</span></button><figcaption><span>Rachana</span></figcaption></figure>
-        <figure class="tf" data-g="m"><button class="tf__open protect" type="button" data-story="raghvendra" aria-label="Read Raghvendra's story"><img src="assets/img/proof/k-raghvendra.jpg" alt="Raghvendra, before and after: 76.4 to 68 kg in 3 months" width="760" height="760" loading="lazy" draggable="false"><span class="shield" aria-hidden="true"></span><span class="tf__read">Read Raghvendra's story</span></button><figcaption><span>Raghvendra</span></figcaption></figure>
-        <figure class="tf" data-g="m"><button class="tf__open protect" type="button" data-story="shubham" aria-label="Read Shubham's story"><img src="assets/img/proof/k-shubham.jpg" alt="Shubham, before and after: 68.2 to 62.8 kg in 70 days" width="760" height="760" loading="lazy" draggable="false"><span class="shield" aria-hidden="true"></span><span class="tf__read">Read Shubham's story</span></button><figcaption><span>Shubham</span></figcaption></figure>
-        <figure class="tf" data-g="m"><button class="tf__open protect" type="button" data-story="nine-months" aria-label="Read Tejeshwar's story"><img src="assets/img/proof/k-nine-months.jpg" alt="Tejeshwar, before and after: 118 to 99 kg in 9 months" width="760" height="760" loading="lazy" draggable="false"><span class="shield" aria-hidden="true"></span><span class="tf__read">Read Tejeshwar's story</span></button><figcaption><span>Tejeshwar</span></figcaption></figure>
-        <figure class="tf" data-g="w"><button class="tf__open protect" type="button" data-story="kasturi" aria-label="Read Kasturi's story"><img src="assets/img/proof/k-kasturi.jpg" alt="Kasturi, before and after: 75 to 61 kg in 24 weeks" width="760" height="760" loading="lazy" draggable="false"><span class="shield" aria-hidden="true"></span><span class="tf__read">Read Kasturi's story</span></button><figcaption><span>Kasturi</span></figcaption></figure>
-        <figure class="tf" data-g="w"><button class="tf__open protect" type="button" data-story="dafna" aria-label="Read Dafna's story"><img src="assets/img/proof/k-dafna.jpg" alt="Dafna, before and after: 77.5 to 65.4 kg in 4 months" width="760" height="760" loading="lazy" draggable="false"><span class="shield" aria-hidden="true"></span><span class="tf__read">Read Dafna's story</span></button><figcaption><span>Dafna</span></figcaption></figure>
-        <figure class="tf" data-g="m"><button class="tf__open protect" type="button" data-story="ashutosh" aria-label="Read Ashutosh's story"><img src="assets/img/proof/k-ashutosh.jpg" alt="Ashutosh, before and after: 68 to 60.5 kg in 40 weeks" width="760" height="760" loading="lazy" draggable="false"><span class="shield" aria-hidden="true"></span><span class="tf__read">Read Ashutosh's story</span></button><figcaption><span>Ashutosh</span></figcaption></figure>
-        <figure class="tf" data-g="m"><button class="tf__open protect" type="button" data-story="abhinandan" aria-label="Read Abhinandan's story"><img src="assets/img/proof/k-abhinandan.jpg" alt="Abhinandan, before and after: 90 to 74 kg in 6 months" width="760" height="760" loading="lazy" draggable="false"><span class="shield" aria-hidden="true"></span><span class="tf__read">Read Abhinandan's story</span></button><figcaption><span>Abhinandan</span></figcaption></figure>
-        <figure class="tf" data-g="m"><button class="tf__open protect" type="button" data-story="rahul" aria-label="Read Rahul's story"><img src="assets/img/proof/k-rahul.jpg" alt="Rahul, before and after: 73 to 67 kg in 4 months" width="760" height="760" loading="lazy" draggable="false"><span class="shield" aria-hidden="true"></span><span class="tf__read">Read Rahul's story</span></button><figcaption><span>Rahul</span></figcaption></figure>
+        <figure class="tf" data-g="food"><button class="tf__open protect" type="button" data-story="kruti" aria-label="Read Kruti's story"><img src="assets/img/proof/k-kruti.webp" alt="Kruti, before and after: 67 to 56 kg in 24 weeks" width="760" height="760" loading="lazy" draggable="false"><span class="shield" aria-hidden="true"></span><span class="tf__read">Read Kruti's story</span></button><figcaption><span>Kruti</span></figcaption></figure>
+        <figure class="tf" data-g="mind strong"><button class="tf__open protect" type="button" data-story="harshit" aria-label="Read Harshit's story"><img src="assets/img/proof/k-harshit.webp" alt="Harshit, before and after: 80 to 70.2 kg in 14 weeks" width="760" height="760" loading="lazy" draggable="false"><span class="shield" aria-hidden="true"></span><span class="tf__read">Read Harshit's story</span></button><figcaption><span>Harshit</span></figcaption></figure>
+        <figure class="tf" data-g=""><button class="tf__open protect" type="button" data-story="rachana" aria-label="Read Rachana's story"><img src="assets/img/proof/k-rachana.webp" alt="Rachana, before and after: 80+ to 68 kg in 8 months" width="760" height="760" loading="lazy" draggable="false"><span class="shield" aria-hidden="true"></span><span class="tf__read">Read Rachana's story</span></button><figcaption><span>Rachana</span></figcaption></figure>
+        <figure class="tf" data-g="strong"><button class="tf__open protect" type="button" data-story="raghvendra" aria-label="Read Raghvendra's story"><img src="assets/img/proof/k-raghvendra.webp" alt="Raghvendra, before and after: 76.4 to 68 kg in 3 months" width="760" height="760" loading="lazy" draggable="false"><span class="shield" aria-hidden="true"></span><span class="tf__read">Read Raghvendra's story</span></button><figcaption><span>Raghvendra</span></figcaption></figure>
+        <figure class="tf" data-g="strong busy"><button class="tf__open protect" type="button" data-story="shubham" aria-label="Read Shubham's story"><img src="assets/img/proof/k-shubham.webp" alt="Shubham, before and after: 68.2 to 62.8 kg in 70 days" width="760" height="760" loading="lazy" draggable="false"><span class="shield" aria-hidden="true"></span><span class="tf__read">Read Shubham's story</span></button><figcaption><span>Shubham</span></figcaption></figure>
+        <figure class="tf" data-g=""><button class="tf__open protect" type="button" data-story="nine-months" aria-label="Read Tejeshwar's story"><img src="assets/img/proof/k-nine-months.webp" alt="Tejeshwar, before and after: 118 to 99 kg in 9 months" width="760" height="760" loading="lazy" draggable="false"><span class="shield" aria-hidden="true"></span><span class="tf__read">Read Tejeshwar's story</span></button><figcaption><span>Tejeshwar</span></figcaption></figure>
+        <figure class="tf" data-g="food strong"><button class="tf__open protect" type="button" data-story="kasturi" aria-label="Read Kasturi's story"><img src="assets/img/proof/k-kasturi.webp" alt="Kasturi, before and after: 75 to 61 kg in 24 weeks" width="760" height="760" loading="lazy" draggable="false"><span class="shield" aria-hidden="true"></span><span class="tf__read">Read Kasturi's story</span></button><figcaption><span>Kasturi</span></figcaption></figure>
+        <figure class="tf" data-g="busy"><button class="tf__open protect" type="button" data-story="dafna" aria-label="Read Dafna's story"><img src="assets/img/proof/k-dafna.webp" alt="Dafna, before and after: 77.5 to 65.4 kg in 4 months" width="760" height="760" loading="lazy" draggable="false"><span class="shield" aria-hidden="true"></span><span class="tf__read">Read Dafna's story</span></button><figcaption><span>Dafna</span></figcaption></figure>
+        <figure class="tf" data-g="mind"><button class="tf__open protect" type="button" data-story="ashutosh" aria-label="Read Ashutosh's story"><img src="assets/img/proof/k-ashutosh.webp" alt="Ashutosh, before and after: 68 to 60.5 kg in 40 weeks" width="760" height="760" loading="lazy" draggable="false"><span class="shield" aria-hidden="true"></span><span class="tf__read">Read Ashutosh's story</span></button><figcaption><span>Ashutosh</span></figcaption></figure>
+        <figure class="tf" data-g="food"><button class="tf__open protect" type="button" data-story="abhinandan" aria-label="Read Abhinandan's story"><img src="assets/img/proof/k-abhinandan.webp" alt="Abhinandan, before and after: 90 to 74 kg in 6 months" width="760" height="760" loading="lazy" draggable="false"><span class="shield" aria-hidden="true"></span><span class="tf__read">Read Abhinandan's story</span></button><figcaption><span>Abhinandan</span></figcaption></figure>
+        <figure class="tf" data-g="food"><button class="tf__open protect" type="button" data-story="rahul" aria-label="Read Rahul's story"><img src="assets/img/proof/k-rahul.webp" alt="Rahul, before and after: 73 to 67 kg in 4 months" width="760" height="760" loading="lazy" draggable="false"><span class="shield" aria-hidden="true"></span><span class="tf__read">Read Rahul's story</span></button><figcaption><span>Rahul</span></figcaption></figure>
   </div>
 </section>
 
@@ -302,7 +527,7 @@
   <div class="sheet__inner">
     <button class="sheet__close" type="button" data-close aria-label="Close"><svg><use href="#i-x"/></svg></button>
     <h2 class="sheet__title" id="rv-title">Their original words</h2>
-    <div class="rv-shots protect"><img data-src="assets/img/proof/r-10.jpg" alt="Five-star review from Priyanka K Naithani" width="520" height="939" draggable="false"><img data-src="assets/img/proof/r-01.jpg" alt="Five-star review from Anshul Divakar and Jisha Johnson" width="520" height="731" draggable="false"><img data-src="assets/img/proof/r-07.jpg" alt="Five-star review from Samridhi and Tanmay Jain" width="520" height="935" draggable="false"><img data-src="assets/img/proof/r-12.jpg" alt="Five-star review from Avani Mishra" width="520" height="344" draggable="false"><img data-src="assets/img/proof/r-14.jpg" alt="Five-star review from Pankaj Nayak and Abhishek Soni" width="520" height="943" draggable="false"><img data-src="assets/img/proof/r-02.jpg" alt="Five-star review from Latika Singh and Uday Kumar" width="520" height="893" draggable="false"><img data-src="assets/img/proof/r-15.jpg" alt="Five-star review from Mizanur Rahman" width="520" height="935" draggable="false"><img data-src="assets/img/proof/r-04.jpg" alt="Five-star review from Prashant Singh and Romit Raste" width="520" height="935" draggable="false"><img data-src="assets/img/proof/r-08.jpg" alt="Five-star review from Sandy and Sajith" width="520" height="943" draggable="false"><img data-src="assets/img/proof/r-06.jpg" alt="Five-star review from Plo" width="520" height="943" draggable="false"><img data-src="assets/img/proof/r-13.jpg" alt="Five-star review from Ranjit Singh Wadhawan" width="520" height="264" draggable="false"><img data-src="assets/img/proof/r-09.jpg" alt="Five-star review from Prabhat Sharma" width="520" height="943" draggable="false"><img data-src="assets/img/proof/r-03.jpg" alt="Five-star review from Kritika and Saakshi" width="520" height="891" draggable="false"><img data-src="assets/img/proof/r-05.jpg" alt="Five-star review from Sudhir BS" width="520" height="338" draggable="false"></div>
+    <div class="rv-shots protect"><img data-src="assets/img/proof/r-10.webp" alt="Five-star review from Priyanka K Naithani" width="520" height="939" draggable="false"><img data-src="assets/img/proof/r-01.webp" alt="Five-star review from Anshul Divakar and Jisha Johnson" width="520" height="731" draggable="false"><img data-src="assets/img/proof/r-07.webp" alt="Five-star review from Samridhi and Tanmay Jain" width="520" height="935" draggable="false"><img data-src="assets/img/proof/r-12.webp" alt="Five-star review from Avani Mishra" width="520" height="344" draggable="false"><img data-src="assets/img/proof/r-14.webp" alt="Five-star review from Pankaj Nayak and Abhishek Soni" width="520" height="943" draggable="false"><img data-src="assets/img/proof/r-02.webp" alt="Five-star review from Latika Singh and Uday Kumar" width="520" height="893" draggable="false"><img data-src="assets/img/proof/r-15.webp" alt="Five-star review from Mizanur Rahman" width="520" height="935" draggable="false"><img data-src="assets/img/proof/r-04.webp" alt="Five-star review from Prashant Singh and Romit Raste" width="520" height="935" draggable="false"><img data-src="assets/img/proof/r-08.webp" alt="Five-star review from Sandy and Sajith" width="520" height="943" draggable="false"><img data-src="assets/img/proof/r-06.webp" alt="Five-star review from Plo" width="520" height="943" draggable="false"><img data-src="assets/img/proof/r-13.webp" alt="Five-star review from Ranjit Singh Wadhawan" width="520" height="264" draggable="false"><img data-src="assets/img/proof/r-09.webp" alt="Five-star review from Prabhat Sharma" width="520" height="943" draggable="false"><img data-src="assets/img/proof/r-03.webp" alt="Five-star review from Kritika and Saakshi" width="520" height="891" draggable="false"><img data-src="assets/img/proof/r-05.webp" alt="Five-star review from Sudhir BS" width="520" height="338" draggable="false"></div>
   </div>
 </dialog>
 
@@ -355,13 +580,13 @@
           </div>
           <div class="wcard__when slot"><span class="slot__d" data-slot-dots aria-hidden="true"></span><span><b data-slot-line>New groups start on the 1st.</b> I look after each person myself, so I stop at 5 a month.</span></div>
           <a class="wcard__more" href="#lifestyle-reset" data-open="lifestyle-reset">See your 60 days, session by session <span aria-hidden="true">→</span></a>
-          <details class="fn"><summary><img src="assets/img/agrim-thumb.jpg" alt="" width="44" height="44" loading="lazy"><span><b>Why I started this</b><small>A note from Agrim</small></span><i aria-hidden="true"></i></summary><div class="fn__in"><p>I've coached more than a thousand people. The ones who changed the most didn't have the perfect diet or the best workout. They understood <mark>the patterns underneath, in the mind and in the body.</mark></p><p>I also met people who looked good and still couldn't focus, couldn't sleep, or were struggling at work.</p><p>So I built this to work on all of it. We check how your body moves and where it hurts. I don't just hand you a diet. We look at your history and your blood reports, watch how you eat, and change your relationship with food together. Then we work on stress and calming your nervous system.</p><p>What I want for you is simple: <mark>you show up to your life at your best.</mark></p><p class="fn__sign">Agrim</p></div></details>
+          <details class="fn"><summary><img src="assets/img/agrim-thumb.webp" alt="" width="44" height="44" loading="lazy"><span><b>Why I started this</b><small>A note from Agrim</small></span><i aria-hidden="true"></i></summary><div class="fn__in"><p>I've coached more than a thousand people. The ones who changed the most didn't have the perfect diet or the best workout. They understood <mark>the patterns underneath, in the mind and in the body.</mark></p><p>I also met people who looked good and still couldn't focus, couldn't sleep, or were struggling at work.</p><p>So I built this to work on all of it. We check how your body moves and where it hurts. I don't just hand you a diet. We look at your history and your blood reports, watch how you eat, and change your relationship with food together. Then we work on stress and calming your nervous system.</p><p>What I want for you is simple: <mark>you show up to your life at your best.</mark></p><p class="fn__sign">Agrim</p></div></details>
         </div>
       </article>
 
       <!-- 2 · Home Workouts -->
       <article class="wcard reveal" data-card="hw">
-        <div class="wcard__img"><img src="assets/img/agrim-strength.jpg" alt="Agrim Singh during a strength workout" width="760" height="992" loading="lazy" decoding="async"><span class="wcard__badge">Opens on the 1st</span></div>
+        <div class="wcard__img"><img src="assets/img/agrim-strength.webp" alt="Agrim Singh during a strength workout" width="760" height="992" loading="lazy" decoding="async"><span class="wcard__badge">Opens on the 1st</span></div>
         <div class="wcard__body">
           <p class="wcard__kicker">8 weeks · live classes · 5 people</p>
           <h3>Integrative Home Workouts</h3>
@@ -379,10 +604,12 @@
           </div>
           <p class="wcard__when"><svg aria-hidden="true"><use href="#i-cal"/></svg><span><b>Next opening: <span data-hw-date>the 1st</span>.</b> Two batches, 5 people in each. It opens once a month.</span></p>
           <a class="wcard__more" href="#home-workouts" data-open="home-workouts">See your week, class by class <span aria-hidden="true">→</span></a>
-          <details class="fn"><summary><img src="assets/img/agrim-thumb.jpg" alt="" width="44" height="44" loading="lazy"><span><b>Why I started this</b><small>A note from Agrim</small></span><i aria-hidden="true"></i></summary><div class="fn__in"><p>Most home workouts do one thing. Either they build your body, or they do yoga that is only stretching. Many cost too much. And you train alone, or in a group so big that nobody knows your name.</p><p>Here we understand your body and your pain first. Then you train in <mark>a team of five who push each other.</mark></p><p>You learn strength training to build muscle. You learn yoga from the tradition it comes from. I'm trained in yoga therapy, so it's fitted to your body. And you get an introduction to relaxation breathing, pranayama and meditation.</p><p>What I want for you: <mark>a strong body that looks good and feels good.</mark></p><p class="fn__sign">Agrim</p></div></details>
+          <details class="fn"><summary><img src="assets/img/agrim-thumb.webp" alt="" width="44" height="44" loading="lazy"><span><b>Why I started this</b><small>A note from Agrim</small></span><i aria-hidden="true"></i></summary><div class="fn__in"><p>Most home workouts do one thing. Either they build your body, or they do yoga that is only stretching. Many cost too much. And you train alone, or in a group so big that nobody knows your name.</p><p>Here we understand your body and your pain first. Then you train in <mark>a team of five who push each other.</mark></p><p>You learn strength training to build muscle. You learn yoga from the tradition it comes from. I'm trained in yoga therapy, so it's fitted to your body. And you get an introduction to relaxation breathing, pranayama and meditation.</p><p>What I want for you: <mark>a strong body that looks good and feels good.</mark></p><p class="fn__sign">Agrim</p></div></details>
         </div>
       </article>
     </div>
+
+    <p class="cmp-link reveal"><a class="btn btn--ghost" href="programmes.html">Compare them side by side</a></p>
 
     <div class="clar reveal" id="clarity-session" data-card="consult">
       <div class="clar__a">
@@ -411,7 +638,7 @@
       </ul>
       <svg class="ask__w" viewBox="0 0 90 300" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 50C50 50 40 150 90 150"/><path pathLength="1" d="M0 150H90"/><path pathLength="1" d="M0 250C50 250 40 150 90 150"/></svg>
       <div class="ask__me">
-        <div class="ask__top"><img src="assets/img/agrim-thumb.jpg" alt="" width="112" height="112" loading="lazy"><div><p class="ask__who">With me, at Ekatvahum</p><p class="ask__say">“Tell me about your week.”</p></div></div>
+        <div class="ask__top"><img src="assets/img/agrim-thumb.webp" alt="" width="112" height="112" loading="lazy"><div><p class="ask__who">With me, at Ekatvahum</p><p class="ask__say">“Tell me about your week.”</p></div></div>
         <p class="ask__then">Then we change the plan around it.</p>
         <ul class="ask__t">
           <li><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><b>One plan</b> for food, training, sleep and stress</div></li>
@@ -426,21 +653,22 @@
     </div>
 
     <p class="work__safe reveal"><svg aria-hidden="true"><use href="#i-lock"/></svg>Secure payment by Razorpay · UPI, cards, net banking · Full refund if you cancel 48 hours before you start</p>
-    <p class="work__help reveal">Question first? <a href="#" data-wa="Hi Agrim, I have a question about your programmes.">Ask me on WhatsApp</a></p>
+    <p class="work__help reveal">Not sure which one? <a href="#" data-enquire="unsure">Tell me what you need</a></p>
   </div>
 </section>
 
 <section class="rooms section" id="teams" aria-labelledby="rooms-title">
   <div class="wrap">
     <div class="rooms__g">
-      <figure class="rooms__a reveal"><img src="assets/img/team-tata.jpg" alt="Agrim on stage with a microphone at a Tata AutoComp health and fitness session" width="1240" height="860" loading="lazy" decoding="async"><figcaption>Tata AutoComp</figcaption></figure>
-      <figure class="rooms__b reveal"><img src="assets/img/team-pneumatics.jpg" alt="Agrim speaking to a team at Electro Pneumatics" width="900" height="1036" loading="lazy" decoding="async"><figcaption>Electro Pneumatics</figcaption></figure>
-      <figure class="rooms__c reveal"><img src="assets/img/team-table.jpg" alt="Agrim talking something through across a table" width="600" height="600" loading="lazy" decoding="async"></figure>
+      <figure class="rooms__a reveal"><img src="assets/img/team-tata.webp" alt="Agrim on stage with a microphone at a Tata AutoComp health and fitness session" width="1240" height="860" loading="lazy" decoding="async"><figcaption>Tata AutoComp</figcaption></figure>
+      <figure class="rooms__b reveal"><img src="assets/img/team-pneumatics.webp" alt="Agrim speaking to a team at Electro Pneumatics" width="900" height="1036" loading="lazy" decoding="async"><figcaption>Electro Pneumatics</figcaption></figure>
+      <figure class="rooms__c reveal"><img src="assets/img/team-table.webp" alt="Agrim talking something through across a table" width="600" height="600" loading="lazy" decoding="async"></figure>
       <div class="rooms__t">
         <p class="tag tag--dark reveal"><span class="tag__dot"></span>For companies</p>
         <h2 class="h2 reveal" id="rooms-title">Leadership wellness <mark>for teams.</mark></h2>
         <p class="reveal">I also work with companies. A tired, stressed leader is hard to work for. I teach your people to handle stress, look after their health and keep their energy, so they become better leaders and better employees.</p>
-        <a class="btn btn--pay reveal" href="#" data-wa="Hi Agrim, I'd like to talk about a leadership wellness session for my team. Our company is ">Plan a session for your team <span class="btn__icon" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></a>
+        <ul class="rooms__l reveal"><li>Stress management workshops</li><li>Movement and exercise sessions</li><li>Health education talks</li><li>Wellbeing programmes built around your team</li></ul>
+        <a class="btn btn--pay reveal" href="#" data-enquire="team">Plan a session for your team <span class="btn__icon" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></a>
       </div>
     </div>
   </div>
@@ -462,19 +690,43 @@
       <p class="lead reveal">Something else? <a href="#" data-wa="Hi Agrim, I have a question before I start.">Ask me on WhatsApp.</a></p>
       <img class="faq__img reveal" src="assets/img/yoga-side-angle.jpg" alt="Agrim in a side stretch by the river, one arm reaching up" width="860" height="890" loading="lazy" decoding="async">
     </div>
-    <div class="faq__list">
-      <details class="reveal"><summary>What happens in a Clarity Session?</summary><p>It's a one-to-one video call with me, 45 to 55 minutes long. You bring what's bothering you: stress, anxiety, a relationship, food, or something you haven't found words for. We talk it through and work out what you can do next. You'll also see how I work before you think about a longer programme. After you pay, I'll message you on WhatsApp within 24 hours to fix a time.</p></details>
-      <details class="reveal"><summary>What happens after I pay for the Lifestyle Reset?</summary><p>You get a link to my app. Sign in with the email you paid with and take your assessment. There's no password, the app emails you a code. I message you on WhatsApp within 24 hours to plan your start. New groups start on the 1st of the month.</p></details>
-      <details class="reveal"><summary>What if the 5 places are full?</summary><p>I take 5 people a month for the Lifestyle Reset, because I look after each one myself. If a month is full, you can still pay and your place is kept for the next month. You start on the 1st.</p></details>
-      <details class="reveal"><summary>When can I join Home Workouts?</summary><p>Enrolment opens once a month, on the 1st. There are two batches a day and you pick the one that suits you when you join. Each batch has a maximum of 5 people. Join the waitlist and I'll message you when it opens.</p></details>
-      <details class="reveal"><summary>Is payment safe?</summary><p>Yes. Payments go through Razorpay, and you can pay by UPI, card or net banking. Full refund if you cancel at least 48 hours before your start date or session.</p></details>
-      <details class="reveal"><summary>Do I need a gym?</summary><p>No. A floor and your bodyweight are enough to start. If you already go to a gym, we'll use it.</p></details>
-      <details class="reveal"><summary>I travel a lot. Will this work?</summary><p>Yes. Sessions are on video and check-ins are on WhatsApp, so they travel with you.</p></details>
-      <details class="reveal"><summary>I have back, neck or knee pain. Can I join?</summary><p>Usually, yes. A sports physio sees you before the training plan is made, and we train around what they find. If your pain is new, severe or getting worse, see a doctor first.</p></details>
-      <details class="reveal"><summary>Which programme is right for me?</summary><p>Choose the Lifestyle Reset if you want a plan made only for you, covering food, training and stress. Choose Home Workouts if you mainly want to train, live, with other people. Still not sure? The four-tap check above will point you to one.</p></details>
-      <details class="reveal"><summary>Do I need blood reports for the Lifestyle Reset?</summary><p>No, but recent ones help. If you share them, I use them to plan your food with you. I don't diagnose or change your medicines. That stays with your doctor.</p></details>
-      <details class="reveal"><summary>Do you replace my doctor or physio?</summary><p>No. I work alongside them. Both programmes include a one-to-one movement check with a sports physio.</p></details>
-      <details class="reveal"><summary>Can I do both programmes?</summary><p>Yes. Some clients join a Home Workouts batch while doing Lifestyle Reset one to one.</p></details>
+    <div class="faq__list fq">
+      <div class="fq__tabs" role="tablist" aria-label="Question groups" hidden><button type="button" role="tab" id="fqt0" aria-controls="fqp0">Programmes</button><button type="button" role="tab" id="fqt1" aria-controls="fqp1">Payment and refunds</button><button type="button" role="tab" id="fqt2" aria-controls="fqp2">Your assessment</button><button type="button" role="tab" id="fqt3" aria-controls="fqp3">Health</button><button type="button" role="tab" id="fqt4" aria-controls="fqp4">Who you work with</button><button type="button" role="tab" id="fqt5" aria-controls="fqp5">Online</button><button type="button" role="tab" id="fqt6" aria-controls="fqp6">Privacy</button></div>
+      <div class="fq__p" role="tabpanel" id="fqp0" aria-labelledby="fqt0">
+        <details><summary>Which programme is right for me?</summary><p>Choose the Lifestyle Reset if you want a plan made only for you, covering food, training and stress. Choose Home Workouts if you mainly want to train, live, with other people. If you only want to talk one thing through, book a Clarity Session. <a href="programmes.html">Compare them side by side</a>.</p></details>
+        <details><summary>What if the 5 places are full?</summary><p>I take 5 people a month for the Lifestyle Reset, because I look after each one myself. If a month is full, you can still pay and your place is kept for the next month. You start on the 1st.</p></details>
+        <details><summary>When can I join Home Workouts?</summary><p>Enrolment opens once a month, on the 1st. There are two batches a day and you pick the one that suits you when you join. Each batch has a maximum of 5 people. Join the waitlist and I'll message you when it opens.</p></details>
+        <details><summary>Can I do both programmes?</summary><p>Yes. Some clients join a Home Workouts batch while doing Lifestyle Reset one to one.</p></details>
+        <details><summary>What happens in a Clarity Session?</summary><p>It's a one-to-one video call with me, 45 to 55 minutes long. You bring what's bothering you: stress, anxiety, a relationship, food, or something you haven't found words for. We talk it through and work out what you can do next. After you pay, I'll message you on WhatsApp within 24 hours to fix a time.</p></details>
+      </div>
+      <div class="fq__p" role="tabpanel" id="fqp1" aria-labelledby="fqt1">
+        <details><summary>Is payment safe?</summary><p>Yes. Payments go through Razorpay, and you can pay by UPI, card or net banking. I never see your full card number, PIN or bank password.</p></details>
+        <details><summary>What happens after I pay for the Lifestyle Reset?</summary><p>You get a link to my app. Sign in with the email you paid with and take your assessment. There's no password, the app emails you a code. I message you on WhatsApp within 24 hours to plan your start. New groups start on the 1st of the month.</p></details>
+        <details><summary>Can I cancel and get my money back?</summary><p>Yes, all of it, if you cancel at least 48 hours before your start date or session. After that the fee isn't refundable. <a href="refunds.html">Read the refund terms</a>.</p></details>
+      </div>
+      <div class="fq__p" role="tabpanel" id="fqp2" aria-labelledby="fqt2">
+        <details><summary>What do you check before I start?</summary><p>In the Lifestyle Reset there are two parts. You answer an assessment in my app, and a sports physio checks how you move and where it hurts, one to one, on video. I make your plans after that. Home Workouts includes the physio check too.</p></details>
+        <details><summary>Do I need blood reports for the Lifestyle Reset?</summary><p>No, but recent ones help. If you share them, I use them to plan your food with you. I don't diagnose or change your medicines. That stays with your doctor.</p></details>
+      </div>
+      <div class="fq__p" role="tabpanel" id="fqp3" aria-labelledby="fqt3">
+        <details><summary>I have back, neck or knee pain. Can I join?</summary><p>Usually, yes. A sports physio sees you before the training plan is made, and we train around what they find. If your pain is new, severe or getting worse, see a doctor first.</p></details>
+        <details><summary>I have a medical condition, or I'm pregnant. Can I join?</summary><p>Message me before you pay. I may ask you to check with your doctor first, and if this isn't right for you, I'll say so.</p></details>
+        <details><summary>Do you replace my doctor or physio?</summary><p>No. I work alongside them. Both programmes include a one-to-one movement check with a sports physio.</p></details>
+        <details><summary>Is this therapy?</summary><p>No. This is wellbeing coaching. I don't diagnose or treat mental illness. If you need a psychologist or a doctor, I'll tell you. In a crisis in India, call Tele-MANAS on <a href="tel:14416">14416</a>, free, day or night.</p></details>
+      </div>
+      <div class="fq__p" role="tabpanel" id="fqp4" aria-labelledby="fqt4">
+        <details><summary>Who will I be talking to?</summary><p>Me. In the Lifestyle Reset, 9 of your 10 sessions are with me and 1 is with a sports physio.</p></details>
+        <details><summary>What are you trained in?</summary><p>Clinical nutrition and yoga therapy. I was Wellbeing Manager at FITTR, where I coached more than a thousand people. Ask me for my certificates if you'd like to see them. <a href="about.html">Read my story</a>.</p></details>
+      </div>
+      <div class="fq__p" role="tabpanel" id="fqp5" aria-labelledby="fqt5">
+        <details><summary>Where do the sessions happen?</summary><p>On video, wherever you are. Check-ins are on WhatsApp.</p></details>
+        <details><summary>Do I need a gym?</summary><p>No. A floor and your bodyweight are enough to start. If you already go to a gym, we'll use it.</p></details>
+        <details><summary>I travel a lot. Will this work?</summary><p>Yes. Sessions are on video and check-ins are on WhatsApp, so they travel with you.</p></details>
+      </div>
+      <div class="fq__p" role="tabpanel" id="fqp6" aria-labelledby="fqt6">
+        <details><summary>Who sees what I tell you?</summary><p>I do. Your sports physio sees only what they need, such as your injuries and pain. In Home Workouts I don't share your health details with the group. <a href="privacy.html">Read how I handle your details</a>.</p></details>
+        <details><summary>Will you post my photos?</summary><p>Only if you say yes. If you change your mind later, tell me and I'll take them down.</p></details>
+      </div>
     </div>
   </div>
 </section>
@@ -483,7 +735,7 @@
 <section class="final">
   <div class="final__inner final__inner--v">
     <div class="final__v">
-      <video data-loop muted loop playsinline preload="none" width="720" height="900" poster="assets/img/rishikesh-poster.jpg" data-src="assets/img/rishikesh.mp4" aria-label="Agrim doing surya namaskar beside a river"></video>
+      <video data-loop muted loop playsinline preload="none" width="720" height="900" poster="assets/img/rishikesh-poster.webp" data-src="assets/img/rishikesh.mp4" aria-label="Agrim doing surya namaskar beside a river"></video>
       <button class="prac__b" type="button" data-loop-btn aria-label="Pause the video"><i aria-hidden="true"></i></button>
     </div>
     <div class="final__t">
@@ -491,8 +743,7 @@
     <h2 class="final__title reveal">You don't have to work this out alone.</h2>
     <p class="final__slot reveal">I take 5 people a month for the Lifestyle Reset. <b data-slot-line>New groups start on the 1st.</b> <a href="#programmes">See the programme</a></p>
     <div class="final__actions reveal">
-      <a class="btn btn--light" href="#" data-wa="Hi Agrim, I'd like to start. Can we talk about which programme is right for me?">Message me on WhatsApp <span class="btn__icon" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></a>
-      <a class="btn btn--ghost" href="mailto:agrimsinghworks@gmail.com?subject=Starting%20with%20Ekatvahum">Email instead</a>
+      <a class="btn btn--pay" href="#" data-enquire="unsure">Tell me what you need <span class="btn__icon" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></a>
     </div>
   </div>
 </div>
@@ -510,7 +761,9 @@
       <ul>
         <li><a href="#lifestyle-reset" data-open="lifestyle-reset">Lifestyle Reset · one to one</a></li>
         <li><a href="#home-workouts" data-open="home-workouts">Integrative Home Workouts</a></li>
-        <li><a href="#programmes" data-pay="consult">Clarity Session · ₹1,500</a></li>
+        <li><a href="programmes.html#clarity">Clarity Session · <span data-price="consult">₹1,500</span></a></li>
+        <li><a href="programmes.html">Compare the programmes</a></li>
+        <li><a href="#teams">For companies</a></li>
         <li><a href="about.html">My story</a></li>
       </ul>
     </div>
@@ -524,7 +777,7 @@
   </div>
   <div class="wrap footer__base">
     <p>© <span data-year></span> Ekatvahum · Integrative wellbeing coaching, online.</p>
-    <p>Coaching supports, and does not replace, medical care.</p>
+    <p class="footer__care">Ekatvahum is wellbeing coaching. It supports, and does not replace, medical care or therapy. <a href="programmes.html#care">Who does what</a></p>
     <p class="footer__legal"><a href="privacy.html">Privacy</a><a href="refunds.html">Refunds</a></p>
   </div>
 </footer>
@@ -547,7 +800,7 @@
     <p class="d60__chk"><svg aria-hidden="true"><use href="#i-chat"/></svg><span><b>Every weekday in between,</b> I check in with you on WhatsApp.</span></p>
 
     <div class="lvl__buy lvl__buy--dark">
-      <p class="price__meta">After you pay, you get a link to my app to take your assessment. I message you within 24 hours to plan your start.</p>
+      <p class="price__meta"><b>Starts on <span data-slot-date>the 1st</span>.</b> After you pay, you get a link to my app to take your assessment. I message you within 24 hours to plan your start.</p>
       <a class="btn btn--pay" href="#programmes" data-pay="reset"><span data-pay-label>Start my Reset</span> · <span data-price="reset">₹19,000</span></a>
     </div>
   </div>
@@ -596,30 +849,12 @@
   </div>
 </dialog>
 
-<!-- Reserve a spot / join the waitlist -->
-<dialog class="sheet" id="enrol" aria-labelledby="enrol-title">
-  <div class="sheet__inner">
-    <button class="sheet__close" type="button" data-close aria-label="Close"><svg><use href="#i-x"/></svg></button>
-    <p class="pcard__kicker" data-enrol-kicker>Lifestyle Reset</p>
-    <h2 class="sheet__title" id="enrol-title" data-enrol-title>Reserve your spot</h2>
-    <p class="sheet__lead" data-enrol-lead></p>
-    <form class="enrol" data-enrol-form>
-      <label>Your name<input name="name" autocomplete="name" required></label>
-      <label>WhatsApp number<input name="phone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="+91"></label>
-      <label data-enrol-batch hidden>Which batch suits you?<select name="batch"><option>8 am IST</option><option>8 pm IST</option><option>Either is fine</option></select></label>
-      <label>What do you want to change most?<select name="goal"><option>Lose fat</option><option>Sleep better</option><option>Less stress</option><option>More energy</option><option>Get stronger</option><option>Something else</option></select></label>
-      <button class="btn btn--dark" type="submit"><span data-enrol-submit>Reserve on WhatsApp</span> <span class="btn__icon" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></button>
-      <p class="sheet__small" data-enrol-small>This opens WhatsApp with your details filled in. I'll reply with the fee and a secure payment link.</p>
-    </form>
-  </div>
-</dialog>
-
 <div class="sticky-cta" role="complementary" aria-label="See the programmes">
   <p class="sticky-cta__t"><b>Lifestyle Reset</b><span data-slot-badge>Starts on the 1st</span></p>
   <a class="btn btn--pay btn--sm" href="#programmes">See programmes</a>
 </div>
 
-<script src="assets/js/enrol-config.js?v=20261227q" defer></script>
-<script src="assets/js/main.js?v=20261227q" defer></script>
+<script src="assets/js/enrol-config.js?v=20261227r" defer></script>
+<script src="assets/js/main.js?v=20261227r" defer></script>
 </body>
 </html>

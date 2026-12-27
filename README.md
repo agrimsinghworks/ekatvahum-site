@@ -1,25 +1,48 @@
-# ekatvahum.com landing page
+# ekatvahum.com
 
-A single static page with no build step. It is hosted on GitHub Pages: push to `main` and the site updates in about a minute. `CNAME` holds the domain.
+A static website with no build step, hosted on GitHub Pages. Push to `main` and it updates in about a minute. `CNAME` holds the domain.
 
-- `index.html` holds the page, all copy, SEO tags and structured data (FAQ)
-- `assets/css/style.css` holds colours, fonts and layout. The palette is at the top
-- `assets/js/main.js` holds the WhatsApp number, animations and client stories (`STORIES`)
-- `robots.txt` and `sitemap.xml` are for Google
+- `index.html`: home page
+- `programmes.html`: which programme fits, comparison table, the five parts, the steps, Clarity Session, who does what
+- `about.html`: Agrim's story and training
+- `privacy.html`, `refunds.html`: policies
+- `welcome.html`: where Razorpay sends people after they pay (hidden from Google)
+- `assets/js/enrol-config.js`: prices, payment links, places taken and start dates. **This is the file you change each month.**
+- `assets/js/main.js`: enquiry form, "Before you pay" panel, client stories, menu
+- `assets/css/style.css`: colours, fonts and layout. The palette is at the top
+- `sitemap.xml`, `robots.txt`: for Google
 
-Preview locally: `cd site && python3 -m http.server 4321` and open http://127.0.0.1:4321
+Preview locally: `python3 -m http.server 4321` in this folder, then open http://127.0.0.1:4321
 
-## Things to swap when you have them
+After changing the CSS or JS, change the `?v=` number in every HTML file so visitors get the new version.
 
-| What | Where it goes | Notes |
+## Each month
+
+In `enrol-config.js`, set `reset.start` to the new date and `reset.taken` to 0. After each sale, add 1 to `taken`. At 5 the site offers the next month by itself.
+
+When Home Workouts opens for payment, set `hw.waitlist: false` and change the "Join the waitlist" button text in `index.html` and `programmes.html`.
+
+## Measuring the funnel
+
+Nothing is tracked until `metaPixelId` is filled in. Every step also fires a browser event called `ekat:track`, so another analytics tool can be connected later without changing the pages.
+
+| Step | Event | Extra detail |
 |---|---|---|
-| Professional photos (hero, about, training) | `assets/img/` with the same file names | Current photos are cropped from your screen recording and are soft. Hero: portrait or 4:5, face upper third, warm light. |
-| More client stories | `STORIES` in `assets/js/main.js` plus a card in `index.html` | Get written consent from each client. |
-| Logo as SVG or a transparent PNG | `assets/img/logo-mark.png`, `logo-mark-sm.png`, favicons | Current mark was cut out of the AI-generated logo image and has slight edge noise. |
-| Instagram / YouTube / LinkedIn links | Footer in `index.html` | Left out because there were no real links yet. |
-| Next Home Workouts batch date | Announcement bar at top of `index.html` | Currently says "ask for the next start date". |
-| Google Search Console + Analytics | `<head>` of `index.html` | Verify the domain after it goes live, then submit `sitemap.xml`. |
+| Opens a page | `ViewHome`, `ViewProgrammes`, `ViewAbout` | none |
+| Picks a programme | `SelectProgramme` | reset, hw or consult |
+| Reads the terms | `BeforeYouPay` | programme |
+| Goes to Razorpay | `InitiateCheckout` | programme |
+| Opens the enquiry form | `EnquiryStart` | programme, team or unsure |
+| Sends it to WhatsApp | `Lead` | same |
+| Taps a WhatsApp link | `Contact` | none |
+| Lands on the thank-you page | `PaymentReturn` | none |
+
+The funnel to watch: ViewHome → SelectProgramme → BeforeYouPay → InitiateCheckout → PaymentReturn.
+
+`Lead` means the person opened WhatsApp with their message ready. It can't tell whether they pressed send. `PaymentReturn` means the page was opened: check real payments in Razorpay.
+
+Never add names, phone numbers, goals or anything about health to these events.
 
 ## Writing rules
 
-All copy follows `.claude/skills/humane-writing/SKILL.md` (built from Wikipedia's "Signs of AI writing"). Use that skill for any new copy.
+All copy follows the humane-writing skill (built from Wikipedia's "Signs of AI writing").
