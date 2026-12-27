@@ -63,14 +63,15 @@
   }, { threshold: 0.6 });
   document.querySelectorAll("[data-count]").forEach((n) => countIO.observe(n));
 
-  /* ---------- ONE THING IS NOT ENOUGH: four scenes that play like stories ---------- */
+  /* ---------- BODY, MIND, SPIRIT: four scenes that play like stories ---------- */
   const one = document.querySelector("[data-one]");
   if (one) {
     const sec = one.closest(".one"), svg = sec.querySelector(".st");
     const tabs = [...one.querySelectorAll('[role="tab"]')], panes = [...one.querySelectorAll('[role="tabpanel"]')];
     const scenes = [...svg.querySelectorAll("[data-sc]")], arcs = [...svg.querySelectorAll("[data-part]")], parts = [...one.querySelectorAll(".one__parts li")];
+    const labels = [...svg.querySelectorAll(".rt")];
     const time = sec.querySelector("[data-one-time]"), pauseBtn = one.querySelector("[data-one-pause]");
-    const covers = [[0], [2], [0, 2], [0, 1, 2, 3, 4, 5]], HOLD = 6500;
+    const covers = [[0], [0], [0], [0, 1, 2]], HOLD = 6500;
     let cur = 0, auto = !reduce, seen = false, timer = 0;
     const plan = () => {
       clearTimeout(timer);
@@ -88,7 +89,7 @@
       parts.forEach((li, k) => {
         const on = covers[i].includes(k);
         arcs[k].style.transitionDelay = on ? `${c++ * 0.12}s` : "0s";
-        arcs[k].classList.toggle("is-on", on); li.classList.toggle("is-on", on);
+        arcs[k].classList.toggle("is-on", on); labels[k].classList.toggle("is-on", on); li.classList.toggle("is-on", on);
       });
       time.textContent = tabs[i].dataset.time;
       sec.classList.toggle("is-dawn", i === 3);
@@ -330,12 +331,41 @@
     else if (a.href.startsWith("https://rzp.io/")) track("InitiateCheckout");
   });
 
+  /* ---------- PLACES: real numbers from enrol-config.js, never a made-up count ---------- */
+  const slot = (() => {
+    const R = (window.EKAT || {}).reset || {}, total = +R.places || 5, taken = Math.max(0, +R.taken || 0);
+    const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+    const [ty, tm, td] = today.split("-").map(Number);
+    const at = (y, m) => new Date(Date.UTC(y, m, 1));                    // the 1st of a month, m from 0
+    const say = (d) => `1\u00a0${d.toLocaleDateString("en-GB", { month: "long", timeZone: "UTC" })}`;
+    const next = at(ty, td === 1 ? tm - 1 : tm);
+    const fresh = /^\d{4}-\d{2}-\d{2}$/.test(R.start || "") && R.start >= today;
+    const left = fresh ? Math.max(0, total - taken) : null, full = left === 0;
+    let start = next, was = "";
+    if (fresh) { const [y, m] = R.start.split("-").map(Number); start = at(y, full ? m : m - 1); was = say(at(y, m - 1)).slice(2); }
+    const date = say(start), places = left === 1 ? "1 place" : `${left} places`;
+    return { total, taken, left, full, date, month: date.slice(2), hw: say(next), places, was };
+  })();
+  (() => {
+    const put = (q, t) => document.querySelectorAll(q).forEach((n) => (n.textContent = t));
+    const { total, left, full, date, month, places } = slot, known = left !== null && !full;
+    put("[data-slot-bar]", known ? `${left} of ${total} places left for ${date}` : full ? `${slot.was} is full. Reserve your place for ${date}` : `The next group starts on ${date}`);
+    put("[data-slot-badge]", known ? `${left} of ${total} left for ${month}` : `Starts ${date}`);
+    put("[data-slot-line]", known ? `${places} left for ${date}.` : full ? `${slot.was} is full. You can reserve your place for ${date}.` : `The next group starts on ${date}.`);
+    put("[data-slot-date]", date); put("[data-hw-date]", slot.hw);
+    if (full) document.querySelectorAll('[data-pay="reset"] [data-pay-label]').forEach((n) => (n.textContent = `Reserve my ${month} place`));
+    document.querySelectorAll("[data-slot-dots]").forEach((n) => {
+      if (!known) { n.remove(); return; }
+      n.replaceChildren(...Array.from({ length: total }, (_, i) => { const d = document.createElement("i"); if (i < slot.taken) d.className = "is-taken"; return d; }));
+    });
+  })();
+
   /* ---------- QUIZ: four taps to a first answer ---------- */
   const quiz = document.querySelector("[data-quiz]");
   if (quiz) {
     const body = quiz.querySelector("[data-quiz-body]"), qbar = quiz.querySelector(".qz__bar span");
     const Q = [
-      ["What bothers you most right now?", [["look", "How I look in photos"], ["tired", "I'm tired by 4 pm"], ["pain", "My back, neck or knees"], ["wired", "I can't switch off at night"], ["food", "I eat well until I don't"]]],
+      ["What bothers you most right now?", [["look", "How I look in photos"], ["tired", "I'm tired by 4 pm"], ["pain", "My back, neck or knees"], ["wired", "I can't switch off at night"], ["food", "I eat well until I don't"], ["flat", "Life looks fine. Something's missing"]]],
       ["What have you already tried?", [["gym", "The gym"], ["yoga", "Yoga"], ["diet", "A diet plan"], ["app", "An app"], ["lots", "A bit of everything"]]],
       ["When does it usually fall apart?", [["work", "A heavy week at work"], ["evening", "Late evenings"], ["travel", "When I travel"], ["weeks", "After two or three weeks"], ["hurt", "When something hurts"]]],
       ["What would help you most?", [["reset", "My own plan, and one coach"], ["hw", "Live classes with other people"], ["consult", "Someone to tell me where to start"]]],
@@ -346,7 +376,9 @@
       pain: ["Get checked before you train.", "I wouldn't give you one exercise until a sports physio had seen how you move. If the pain is new, severe or getting worse, please see a doctor first."],
       wired: ["Work ends. Your body doesn't know that yet.", "I'd start with ten minutes of slow breathing before bed, and training that doesn't leave you more wound up than you came."],
       food: ["You already know what to eat.", "So another meal chart won't fix it. I'd find out what happens in the hour before you eat the thing you didn't plan to."],
+      flat: ["You've made time for everything except yourself.", "I'd start with ten quiet minutes a day, and ask what you've stopped making time for. If you've felt low most days for two weeks or more, please talk to a doctor too."],
     };
+    const PART = { look: "Body", tired: "Body", pain: "Body", wired: "Mind", food: "Mind", flat: "Spirit" };
     const TRIED = {
       gym: "The gym made you stronger. It didn't teach you to slow down.",
       yoga: "Yoga helped you move and breathe. You still need some strength work next to it.",
@@ -359,8 +391,8 @@
       weeks: "week three, before it arrives", hurt: "what you can still do on a sore day",
     };
     const REC = {
-      reset: ["Lifestyle Reset", "60 days, one to one", "lifestyle-reset", "See your 60 days"],
-      hw: ["Integrative Home Workouts", "8 weeks, live, 5 people. Opens on the 1st", "home-workouts", "See your week"],
+      reset: ["Lifestyle Reset", slot.left ? `60 days, one to one. ${slot.places} left for ${slot.date}` : `60 days, one to one. Next start: ${slot.date}`, "lifestyle-reset", "See your 60 days"],
+      hw: ["Integrative Home Workouts", `8 weeks, live, 5 people. Opens on ${slot.hw}`, "home-workouts", "See your week"],
       consult: ["Clarity Session", "45 to 55 minutes with me on video, ₹1,500", "", ""],
     };
     const mk = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
@@ -381,14 +413,16 @@
         body.append(top, mk("h3", "qz__q", Q[step][0]), box);
       } else {
         const [h, t] = FIRST[ans[0]], r = REC[ans[3]];
+        const part = PART[ans[0]], bms = mk("ul", "qz__bms"); bms.setAttribute("aria-label", `Start with ${part}`);
+        ["Body", "Mind", "Spirit"].forEach((w) => { const li = mk("li", w === part ? "is-first" : "", w); if (w === part) li.append(mk("small", "", "start here")); bms.append(li); });
         const rec = mk("div", "qz__rec"); rec.append(mk("small", "", "I'd suggest"), mk("b", "", r[0]), mk("span", "", r[1]));
         const go = mk("a", "btn btn--pay", "Send this to Agrim");
-        go.href = wa(`Hi Agrim, I did the check on your website.\n\nWhat bothers me most: ${label(0)}\nI've tried: ${label(1)}\nIt falls apart: ${label(2)}\nWhat would help: ${label(3)}\nIt suggested: ${r[0]}\n\nCan we talk?`);
+        go.href = wa(`Hi Agrim, I did the check on your website.\n\nWhat bothers me most: ${label(0)}\nI've tried: ${label(1)}\nIt falls apart: ${label(2)}\nWhat would help: ${label(3)}\nStart with: ${part}\nIt suggested: ${r[0]}\n\nCan we talk?`);
         go.target = "_blank"; go.rel = "noopener";
         const acts = mk("div", "qz__acts"); acts.append(go);
         if (r[2]) { const b = mk("button", "qz__link", r[3]); b.type = "button"; b.onclick = () => openSheet(r[2]); acts.append(b); }
         const again = mk("button", "qz__link", "Start again"); again.type = "button"; again.onclick = () => { step = 0; ans = []; draw(true); }; acts.append(again);
-        body.append(mk("p", "qz__step", "Where I'd start with you"), mk("h3", "qz__q", h), mk("p", "qz__p", t), mk("p", "qz__p", `${TRIED[ans[1]]} The first thing I'd plan for is ${PLAN[ans[2]]}.`), rec, acts, mk("p", "qz__small", "This opens WhatsApp with your answers. It's a starting point, not a medical assessment."));
+        body.append(mk("p", "qz__step", "Where I'd start with you"), bms, mk("h3", "qz__q", h), mk("p", "qz__p", t), mk("p", "qz__p", `${TRIED[ans[1]]} The first thing I'd plan for is ${PLAN[ans[2]]}.`), rec, acts, mk("p", "qz__small", "This opens WhatsApp with your answers. It's a starting point, not a medical assessment."));
       }
       if (focus) body.focus({ preventScroll: true });
     };

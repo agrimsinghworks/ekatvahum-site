@@ -29,6 +29,14 @@ window.EKAT = {
     payUrl: "https://rzp.io/rzp/ekatvahum-reset-60",
     price: "₹19,000",                // shown on the card. Empty = not shown
     waitlist: false,
+
+    // PLACES. Change "taken" after every sale, and "start" + "taken" each month.
+    // When taken reaches 5, the site offers the next month by itself.
+    // If the start date has passed and you forgot to update it, the site hides
+    // the number and only says when the next group starts, so it's never wrong.
+    start: "2027-01-01",             // the group you're filling now (year-month-day)
+    places: 5,
+    taken: 3,
   },
 
   /* 3. INTEGRATIVE HOME WORKOUTS
