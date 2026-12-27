@@ -424,6 +424,18 @@
     t.querySelectorAll(".reveal").forEach((n) => { n.style.transition = "none"; n.classList.add("is-in"); requestAnimationFrame(() => requestAnimationFrame(() => { n.style.transition = ""; })); });
   });
 
+  /* ---------- LOOPING CLIP: loads near the screen, plays only while visible ---------- */
+  document.querySelectorAll("video[data-loop]").forEach((v) => {
+    const b = v.parentElement.querySelector("[data-loop-btn]");
+    let held = matchMedia("(prefers-reduced-motion: reduce)").matches || !!(navigator.connection && navigator.connection.saveData);
+    const load = () => { if (!v.src) v.src = v.dataset.src; };
+    const paint = () => { b.classList.toggle("is-paused", v.paused); b.setAttribute("aria-label", v.paused ? "Play the video" : "Pause the video"); };
+    const play = () => { load(); v.muted = true; const p = v.play(); if (p) p.catch(paint); };
+    v.addEventListener("play", paint); v.addEventListener("pause", paint); paint();
+    b.addEventListener("click", () => { held = !v.paused; held ? v.pause() : play(); });
+    new IntersectionObserver(([e]) => { if (!e.isIntersecting) v.pause(); else if (!held) play(); }, { threshold: 0.25 }).observe(v);
+  });
+
   /* ---------- WORK WITH ME: prices, one-click payment, waitlist ---------- */
   (() => {
     const C = window.EKAT || {};
