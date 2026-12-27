@@ -63,184 +63,49 @@
   }, { threshold: 0.6 });
   document.querySelectorAll("[data-count]").forEach((n) => countIO.observe(n));
 
-  /* ---------- MERGE SCENE: four specialists become one plan ---------- */
-  const merge = document.querySelector(".merge");
-  const dial = document.querySelector(".merge__dial");
-  if (dial) {
-    for (let i = 0; i < 180; i++) {
-      const a = (i / 180) * Math.PI * 2, major = i % 15 === 0;
-      const r1 = 470, r2 = major ? 432 : 448;
-      el("line", { x1: 500 + r1 * Math.cos(a), y1: 500 + r1 * Math.sin(a), x2: 500 + r2 * Math.cos(a), y2: 500 + r2 * Math.sin(a), class: major ? "major" : "" }, dial);
-    }
-  }
-  let drawMerge = () => {};
-  let drawFeedRef = () => {};
-  var mergeOn = false;
-  if (merge) {
-    const canvas = merge.querySelector(".merge__canvas");
-    const svg = merge.querySelector(".merge__lines");
-    const core = merge.querySelector(".merge__core");
-    const you = merge.querySelector(".merge__you");
-    const orbs = [...merge.querySelectorAll(".orb")].map((o) => ({
-      node: o, w: 0, h: 0,
-      s: o.dataset.s.split(",").map(Number),
-      e: o.dataset.e.split(",").map(Number),
-    }));
-    const ring = el("circle", { class: "ring" }, svg);
-    const broken = orbs.map(() => el("line", { class: "broken" }, svg));
-    const crosses = orbs.map(() => el("path", { class: "cross" }, svg));
-    const spokes = orbs.map(() => el("line", { class: "spoke" }, svg));
-    const pulses = orbs.map(() => el("circle", { class: "pulse", r: 4 }, svg));
-    let W = 0, H = 0, mTop = 0, mH = 0;
-    const size = () => {
-      W = canvas.clientWidth; H = canvas.clientHeight;
-      svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
-      orbs.forEach((o) => { o.w = o.node.offsetWidth; o.h = o.node.firstElementChild.offsetHeight; });
-      mTop = merge.offsetTop; mH = merge.offsetHeight;
+  /* ---------- ONE THING IS NOT ENOUGH: four scenes that play like stories ---------- */
+  const one = document.querySelector("[data-one]");
+  if (one) {
+    const sec = one.closest(".one"), svg = sec.querySelector(".st");
+    const tabs = [...one.querySelectorAll('[role="tab"]')], panes = [...one.querySelectorAll('[role="tabpanel"]')];
+    const scenes = [...svg.querySelectorAll("[data-sc]")], arcs = [...svg.querySelectorAll("[data-part]")], parts = [...one.querySelectorAll(".one__parts li")];
+    const time = sec.querySelector("[data-one-time]"), pauseBtn = one.querySelector("[data-one-pause]");
+    const covers = [[0], [2], [0, 2], [0, 1, 2, 3, 4, 5]], HOLD = 6500;
+    let cur = 0, auto = !reduce, seen = false, timer = 0;
+    const plan = () => {
+      clearTimeout(timer);
+      const run = auto && seen;
+      one.classList.toggle("is-auto", run);
+      if (reduce || !seen) svg.pauseAnimations(); else svg.unpauseAnimations();
+      if (run) timer = setTimeout(() => show((cur + 1) % tabs.length), HOLD);
     };
-    size();
-    addEventListener("resize", () => { size(); drawMerge(); });
-    addEventListener("load", size);
-    const ease = (t) => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-    drawMerge = (t = 0) => {
-      const raw = reduce ? 1 : clamp((scrollY - mTop) / (mH - innerHeight) * 1.25 - 0.1);
-      const p = ease(raw);
-      merge.classList.toggle("is-joined", p > 0.55);
-      const cx = W / 2, cy = H / 2 - 12;
-      const sx = Math.min(W * 0.42, 420), sy = Math.min(H * 0.34, 210);
-      const R = Math.max(70, Math.min(W * 0.34, (H - 120) / 2, 180));
-      const pts = orbs.map(({ node, s, e, w, h }) => {
-        const x = cx + (s[0] * sx) * (1 - p) + (e[0] * R) * p;
-        const y = cy + (s[1] * sy) * (1 - p) + (e[1] * R) * p;
-        node.style.transform = `translate3d(${(x - w / 2).toFixed(1)}px, ${(y - h / 2).toFixed(1)}px, 0)`;
-        return [x, y];
-      });
-      // dashed "pull" lines from each expert to you, fading out as they join
-      pts.forEach(([x, y], i) => {
-        const o = clamp(1 - p * 1.8);
-        const dx = cx - x, dy = cy - y, d = Math.hypot(dx, dy) || 1, gap = 58;
-        const ex = cx - dx / d * gap, ey = cy - dy / d * gap;
-        broken[i].setAttribute("x1", x); broken[i].setAttribute("y1", y);
-        broken[i].setAttribute("x2", ex); broken[i].setAttribute("y2", ey);
-        broken[i].style.opacity = o * 0.8;
-        const a = Math.atan2(dy, dx), c = 9;
-        crosses[i].setAttribute("d", `M${ex - c * Math.cos(a - .5)} ${ey - c * Math.sin(a - .5)}L${ex} ${ey}L${ex - c * Math.cos(a + .5)} ${ey - c * Math.sin(a + .5)}`);
-        crosses[i].style.opacity = o;
-        // spokes to the centre draw in
-        const sp = clamp((p - 0.45) / 0.45);
-        spokes[i].setAttribute("x1", cx); spokes[i].setAttribute("y1", cy);
-        spokes[i].setAttribute("x2", cx + (x - cx) * sp); spokes[i].setAttribute("y2", cy + (y - cy) * sp);
-        spokes[i].style.opacity = sp;
-        // a dot travelling from each discipline into the centre
-        const ph = ((performance.now() / 1600) + i / 4) % 1;
-        pulses[i].setAttribute("cx", x + (cx - x) * ph); pulses[i].setAttribute("cy", y + (cy - y) * ph);
-        pulses[i].style.opacity = sp * (1 - ph);
-      });
-      ring.setAttribute("cx", cx); ring.setAttribute("cy", cy); ring.setAttribute("r", R);
-      const circ = 2 * Math.PI * R;
-      ring.style.strokeDasharray = circ;
-      ring.style.strokeDashoffset = circ * (1 - clamp((p - 0.5) / 0.5));
-      core.style.setProperty("--cs", clamp((p - 0.4) / 0.5).toFixed(3));
-      if (you) you.style.setProperty("--ys", clamp(1 - p * 2.2).toFixed(3));
-      if (dial) dial.style.transform = `rotate(${raw * 60}deg)`;
-    };
-    // keep the pulses moving while the scene is on screen
-    new IntersectionObserver((en) => {
-      mergeOn = en[0].isIntersecting;
-      if (mergeOn && !reduce) loop();
-    }).observe(merge);
-    const loop = () => { if (!mergeOn) return; drawMerge(); requestAnimationFrame(loop); };
-    drawMerge();
-  }
-
-  /* ---------- SYMPTOM WEB ---------- */
-  const web = document.querySelector(".web__svg");
-  if (web) {
-    const items = [
-      ["Sleep", "Short sleep makes you hungrier and more likely to snack the next day."],
-      ["Stress", "Stress keeps you wired at night and makes the 11pm snack feel like a reward."],
-      ["Weight", "Carrying extra weight can make sleep lighter and mornings heavier."],
-      ["Energy", "Low energy means skipped workouts and sugar to get through the afternoon."],
-      ["Cravings", "Late-night eating is often a stress habit more than a hunger one."],
-      ["Mood", "A low mood makes every healthy choice feel twice as hard."],
-    ];
-    const icons = [
-      "M15 4a7 7 0 1 0 5 12A8 8 0 0 1 15 4z", // moon
-      "M3 13l3-6 3 9 3-11 3 12 3-7 3 3", // zigzag
-      "M5 20h14l-2-10H7zM9 10a3 3 0 0 1 6 0M12 14l2-2", // scale
-      "M13 2L5 14h6l-1 8 8-12h-6z", // bolt
-      "M12 3a9 9 0 1 0 9 9 3 3 0 0 1-4-4 3 3 0 0 1-5-5zM8 11h.01M11 16h.01M15 14h.01", // cookie
-      "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01", // face
-    ];
-    const cx = 300, cy = 300, R = 220;
-    const defs = el("defs", {}, web);
-    const g1 = el("radialGradient", { id: "ndGlow" }, defs);
-    el("stop", { offset: "0", "stop-color": "#dc9850", "stop-opacity": ".55" }, g1);
-    el("stop", { offset: "1", "stop-color": "#dc9850", "stop-opacity": "0" }, g1);
-    el("circle", { class: "hub", cx, cy, r: R }, web);
-    el("circle", { class: "hub hub--in", cx, cy, r: R * 0.55 }, web);
-    const pos = items.map((_, i) => {
-      const a = -Math.PI / 2 + (i / items.length) * Math.PI * 2;
-      return [cx + R * Math.cos(a), cy + R * Math.sin(a)];
-    });
-    const spokesW = pos.map(([x, y]) => el("line", { class: "sp", x1: cx, y1: cy, x2: x, y2: y }, web));
-    const links = [];
-    for (let i = 0; i < items.length; i++) for (let j = i + 1; j < items.length; j++) {
-      const [x1, y1] = pos[i], [x2, y2] = pos[j];
-      const mx = (x1 + x2) / 2 + (cy - (y1 + y2) / 2) * 0.12, my = (y1 + y2) / 2 + ((x1 + x2) / 2 - cx) * 0.12;
-      links.push({ a: i, b: j, n: el("path", { class: "lk", d: `M${x1} ${y1} Q${mx} ${my} ${x2} ${y2}` }, web) });
-    }
-    const youG = el("g", { class: "you" }, web);
-    // A person in the middle. Set data-you-img on the svg to a photo path to show a real photo instead.
-    const YR = 104;
-    el("circle", { class: "you__glow", cx, cy, r: YR + 26 }, youG);
-    el("circle", { class: "you__c", cx, cy, r: YR }, youG);
-    const youImg = web.dataset.youImg;
-    if (youImg) {
-      const cp = el("clipPath", { id: "youClip" }, defs);
-      el("circle", { cx, cy, r: YR - 4 }, cp);
-      el("image", { href: youImg, x: cx - YR, y: cy - YR, width: YR * 2, height: YR * 2, preserveAspectRatio: "xMidYMid slice", "clip-path": "url(#youClip)" }, youG);
-    } else {
-      const bg = el("linearGradient", { id: "youBody", x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
-      el("stop", { offset: "0", "stop-color": "#f3cf9f" }, bg);
-      el("stop", { offset: "1", "stop-color": "#c7782f" }, bg);
-      const body = el("g", { class: "you__body", transform: `translate(${cx} ${cy - 6})` }, youG);
-      el("circle", { cx: 0, cy: -62, r: 13 }, body);
-      el("path", { d: "M-7 -48h14l1 7c13 2 25 6 28 14l7 34c1 5-4 7-6 2l-7-26h-3l-1 30-2 56c0 6-9 6-10 0l-9-48h-12l-9 48c-1 6-10 6-10 0l-2-56-1-30h-3l-7 26c-2 5-7 3-6-2l7-34c3-8 15-12 28-14z" }, body);
-      [[0, -62], [0, -24], [0, 4], [-24, 30], [24, 30]].forEach(([x, y], k) => el("circle", { class: "you__pt", cx: x, cy: y, r: 3.2, style: `--k:${k}` }, body));
-    }
-    const ys = el("text", { class: "you__s", x: cx, y: cy + YR + 22 }, youG); ys.textContent = "You · all of it";
-    const nodes = items.map(([name], i) => {
-      const g = el("g", { class: "nd", tabindex: 0, role: "button", "aria-label": name }, web);
-      el("circle", { class: "nd__glow", cx: pos[i][0], cy: pos[i][1], r: 86, fill: "url(#ndGlow)" }, g);
-      el("circle", { class: "nd__c", cx: pos[i][0], cy: pos[i][1], r: 56 }, g);
-      el("path", { class: "nd__ic", d: icons[i], transform: `translate(${pos[i][0] - 13} ${pos[i][1] - 34}) scale(1.08)` }, g);
-      const t = el("text", { x: pos[i][0], y: pos[i][1] + 16 }, g);
-      t.textContent = name;
-      return g;
-    });
-    const tEl = document.querySelector("[data-web-title]"), dEl = document.querySelector("[data-web-text]");
-    let current = 0, userTouched = false;
     const show = (i) => {
-      current = i;
-      nodes.forEach((n, k) => { n.classList.toggle("on", k === i); n.classList.toggle("near", k !== i); });
-      links.forEach((l) => l.n.classList.toggle("on", l.a === i || l.b === i));
-      spokesW.forEach((l, k) => l.classList.toggle("on", k === i));
-      tEl.textContent = items[i][0];
-      dEl.textContent = items[i][1];
+      cur = i;
+      tabs.forEach((t, k) => { t.setAttribute("aria-selected", String(k === i)); t.tabIndex = k === i ? 0 : -1; });
+      panes.forEach((p, k) => p.classList.toggle("is-on", k === i));
+      scenes.forEach((s, k) => s.classList.toggle("is-on", k === i));
+      let c = 0;
+      parts.forEach((li, k) => {
+        const on = covers[i].includes(k);
+        arcs[k].style.transitionDelay = on ? `${c++ * 0.12}s` : "0s";
+        arcs[k].classList.toggle("is-on", on); li.classList.toggle("is-on", on);
+      });
+      time.textContent = tabs[i].dataset.time;
+      sec.classList.toggle("is-dawn", i === 3);
+      plan();
     };
-    nodes.forEach((n, i) => {
-      const pick = () => { userTouched = true; show(i); };
-      n.addEventListener("click", pick);
-      n.addEventListener("mouseenter", pick);
-      n.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } });
+    const setAuto = (v) => { auto = v; pauseBtn.classList.toggle("is-paused", !v); pauseBtn.setAttribute("aria-label", v ? "Pause the animation" : "Play the animation"); plan(); };
+    tabs.forEach((t, i) => {
+      t.addEventListener("click", () => { setAuto(false); show(i); });
+      t.addEventListener("keydown", (e) => {
+        const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (!d) return;
+        const n = (i + d + tabs.length) % tabs.length; setAuto(false); show(n); tabs[n].focus();
+      });
     });
+    pauseBtn.addEventListener("click", () => setAuto(!auto));
+    if (reduce) pauseBtn.hidden = true;
+    new IntersectionObserver((en) => { seen = en[0].isIntersecting; plan(); }, { threshold: 0.25 }).observe(svg);
     show(0);
-    if (!reduce) {
-      let webOn = false;
-      new IntersectionObserver((en) => { webOn = en[0].isIntersecting; }).observe(web);
-      setInterval(() => { if (webOn && !userTouched) show((current + 1) % items.length); }, 2800);
-    }
   }
 
   /* ---------- STATS: flip tiles with a little tilt ---------- */
@@ -284,23 +149,6 @@
     }, 1000);
   }
 
-  /* ---------- LIFESTYLE RESET: 60-day calendar ---------- */
-  // A sample 60 days starting on a Monday: exploration on day 1, sports physio
-  // on day 4, then a session about once a week, and the review on day 60.
-  // Every other weekday is a check-in.
-  document.querySelectorAll("[data-cal]").forEach((grid) => {
-    const sessions = { 1: 1, 4: 2, 11: 3, 18: 4, 25: 5, 32: 6, 39: 7, 46: 8, 53: 9, 60: 10 };
-    for (let i = 0; i < 63; i++) {
-      const day = i + 1, cell = document.createElement("span");
-      cell.style.setProperty("--i", i);
-      if (day > 60) cell.className = "cd cd--x";
-      else if (sessions[day]) { cell.className = `cd ${sessions[day] === 2 ? "cd--physio" : "cd--me"}`; cell.textContent = sessions[day]; }
-      else if (i % 7 < 5) { cell.className = "cd cd--chk"; cell.append(document.createElement("i")); }
-      else cell.className = "cd cd--off";
-      grid.append(cell);
-    }
-  });
-
   /* ---------- PROGRAMME SHEETS ---------- */
   const openSheet = (id) => {
     const d = document.getElementById(id);
@@ -308,19 +156,6 @@
     d.showModal();
     document.documentElement.style.overflow = "hidden";
     history.replaceState(null, "", `#${id}`);
-    // Replay the journey animation every time the sheet opens
-    d.querySelectorAll("[data-journey]").forEach((j) => {
-      // The line runs from the centre of the first circle to the centre of the last
-      const ol = j.querySelector(".jr__steps"), ns = j.querySelectorAll(".jr__n");
-      const fit = () => {
-        if (!ol || ns.length < 2) return;
-        const top = ns[0].offsetTop + ns[0].offsetHeight / 2, last = ns[ns.length - 1];
-        ol.style.setProperty("--jr-top", `${top}px`);
-        ol.style.setProperty("--jr-h", `${last.offsetTop + last.offsetHeight / 2 - top}px`);
-      };
-      fit(); if (!j.dataset.fit) { j.dataset.fit = 1; addEventListener("resize", fit); }
-      j.classList.remove("is-play"); void j.offsetWidth; j.classList.add("is-play");
-    });
     return true;
   };
   document.querySelectorAll("[data-open]").forEach((b) => b.addEventListener("click", (e) => {
@@ -340,7 +175,7 @@
   }
 
   /* ---------- TABS (Lifestyle Reset levels) ---------- */
-  document.querySelectorAll('[role="tablist"]').forEach((list) => {
+  document.querySelectorAll('[role="tablist"]:not(.one__tabs)').forEach((list) => {
     const tabs = [...list.querySelectorAll('[role="tab"]')];
     const select = (i, focus) => {
       tabs.forEach((t, k) => {
@@ -369,7 +204,8 @@
   const heroSec = document.querySelector(".hero");
   const sticky = document.querySelector(".sticky-cta");
   const finalSec = document.querySelector(".final");
-  const feedSec = document.querySelector(".feed");
+  const webSec = document.getElementById("why");
+  const quizSec = document.getElementById("quiz");
   const workSec = document.querySelector(".work");
   let ticking = false;
   const onScroll = () => {
@@ -379,15 +215,13 @@
     nav.classList.toggle("is-glass", y > 40 && y <= heroEnd);
     bar.style.transform = `scaleX(${h > 0 ? y / h : 0})`;
     if (!reduce && heroImg && y < innerHeight * 1.2) heroImg.style.setProperty("--py", `${y * 0.12}px`);
-    if (!mergeOn || reduce) drawMerge();
-    drawFeedRef();
     if (sticky) {
       const nearEnd = finalSec && finalSec.getBoundingClientRect().top < innerHeight;
-      const fr = feedSec && feedSec.getBoundingClientRect();
-      const inFeed = fr && fr.top < innerHeight * 0.5 && fr.bottom > innerHeight * 0.5;
+      const qr = quizSec && quizSec.getBoundingClientRect();
+      const inQuiz = qr && qr.top < innerHeight * 0.85 && qr.bottom > innerHeight * 0.15;
       const wr = workSec && workSec.getBoundingClientRect();
       const inWork = wr && wr.top < innerHeight * 0.85 && wr.bottom > innerHeight * 0.15;
-      sticky.classList.toggle("is-shown", y > innerHeight * 0.8 && !nearEnd && !inFeed && !inWork);
+      sticky.classList.toggle("is-shown", y > innerHeight * 0.8 && !(webSec && webSec.getBoundingClientRect().bottom > innerHeight * 0.4) && !nearEnd && !inQuiz && !inWork);
     }
     ticking = false;
   };
@@ -420,6 +254,10 @@
     const card = strip.querySelector(".tf:not([hidden])");
     strip.scrollBy({ left: (card ? card.offsetWidth + 16 : 300) * +b.dataset.tf, behavior: reduce ? "auto" : "smooth" });
   }));
+  const rvRow = document.querySelector(".rv-row");
+  document.querySelectorAll("[data-rv]").forEach((b) => b.addEventListener("click", () => {
+    rvRow.scrollBy({ left: (rvRow.firstElementChild.offsetWidth + 16) * +b.dataset.rv, behavior: reduce ? "auto" : "smooth" });
+  }));
   const fBtns = [...document.querySelectorAll("[data-f]")];
   fBtns.forEach((b) => b.addEventListener("click", () => {
     fBtns.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
@@ -443,7 +281,7 @@
     const d = STORIES[k]; if (!d) return;
     storyCur = k;
     const img = storyDlg.querySelector(".story__img img");
-    img.src = `assets/img/proof/t-${k}.jpg`; img.alt = `${d.n}, before and after`;
+    img.src = `assets/img/proof/k-${k}.jpg`; img.alt = `${d.n}, before and after`;
     storyDlg.querySelector("#story-name").textContent = d.n;
     storyDlg.querySelector("[data-s-ba]").textContent = d.ba;
     storyDlg.querySelector("[data-s-t]").textContent = `in ${d.t}`;
@@ -459,58 +297,104 @@
     showStory(ks[(i + +b.dataset.sStep + ks.length) % ks.length]);
   }));
   storyDlg?.querySelector("[data-s-post]").addEventListener("click", () => {
-    proofImg.src = `assets/img/proof/p-${storyCur}.jpg`;
-    proofImg.alt = `${STORIES[storyCur].n}'s original post on FITTR`;
+    proofImg.src = `assets/img/proof/s-${storyCur}.jpg`;
+    proofImg.alt = `${STORIES[storyCur].n}'s original words`;
     proof.showModal();
   });
   storyDlg?.addEventListener("click", (e) => { if (e.target === storyDlg || e.target.closest("[data-close]")) storyDlg.close(); });
 
-  /* ---------- REVIEWS PHONE: scrolls as the page scrolls ---------- */
-  const feed = document.querySelector(".feed");
-  if (feed) {
-    const list = feed.querySelector(".phone__list");
-    const screen = feed.querySelector(".phone__screen");
-    const prog = feed.querySelector(".phone__prog span");
-    const nEl = feed.querySelector("[data-feed-n]");
-    const qTag = feed.querySelector("[data-q-tag]"), qText = feed.querySelector("[data-q-text]"), qWho = feed.querySelector("[data-q-who]");
-    const quoteBox = feed.querySelector(".feed__quote");
-    const intro = [qTag.textContent, qText.textContent, qWho.textContent];
-    const HL = {
-      5: ["Thyroid · brain fog · mood", "My TSH levels came back into range, my brain fog started lifting slowly and I felt myself getting stronger day by day.", "Isha"],
-      9: ["US shifts · travel · \u22127 kg", "He took the time to understand my complex situation, including my sedentary long hours workdays and challenging US shifts.", "Prabhat Sharma"],
-      10: ["0 \u2192 2\u00bd pull-ups", "When we started, I couldn't do a single pull-up. Now I can do two and a half.", "Priyanka K Naithani"],
-      11: ["Cholesterol 240 \u2192 137", "I'm thrilled to share that my total cholesterol has dropped from 240 to 137, and I've lost 5 kg in just four weeks of following his plan.", "Chirag Shah"],
-      12: ["Age 60 · first diet plan", "My father, who is 60 years old and has never followed a diet plan before\u2026 he lost 6kg and reduced his cholesterol levels.", "Harshit Sood"],
-      13: ["77 \u2192 63.7 kg", "Started in September\u2026 lost 13.7 kg. Following his advice will give you results.", "Rohit Payal"],
-    };
-    const imgs = [...list.querySelectorAll("img")];
-    new IntersectionObserver((en, o) => {
-      if (!en[0].isIntersecting) return;
-      o.disconnect();
-      imgs.forEach((im) => { im.src = im.dataset.src; });
-    }, { rootMargin: "1500px 0px" }).observe(feed);
-    let fTop = 0, fH = 0, listH = 0, scrH = 0, lastQ = -1, lastN = 0;
-    const fSize = () => { fTop = feed.offsetTop; fH = feed.offsetHeight; listH = list.scrollHeight; scrH = screen.clientHeight; };
-    fSize(); addEventListener("resize", fSize); addEventListener("load", fSize);
-    imgs.forEach((im) => im.addEventListener("load", fSize, { once: true }));
-    var drawFeed = () => {
-      const p = clamp((scrollY - fTop) / (fH - innerHeight));
-      const y = p * Math.max(0, listH - scrH);
-      list.style.transform = `translate3d(0, ${(-y).toFixed(1)}px, 0)`;
-      prog.style.transform = `scaleX(${p})`;
-      const n = Math.min(imgs.length, Math.floor((y + scrH * 0.5) / (listH / imgs.length)) + 1);
-      if (n !== lastN) { lastN = n; if (nEl) nEl.textContent = n; }
-      let k = 0; for (const key in HL) if (+key <= n) k = +key;
-      if (k !== lastQ) {
-        lastQ = k;
-        const [t, q, w] = k ? HL[k] : intro;
-        quoteBox.classList.remove("is-swap"); void quoteBox.offsetWidth; quoteBox.classList.add("is-swap");
-        qTag.textContent = t; qText.textContent = k ? `\u201c${q}\u201d` : q; qWho.textContent = k ? `${w} · ★★★★★ on FITTR` : w;
-      }
-    };
-    drawFeedRef = drawFeed;
-    drawFeed();
+  /* ---------- ORIGINAL REVIEWS: load the screenshots only when asked ---------- */
+  document.querySelectorAll("[data-reviews]").forEach((b) => b.addEventListener("click", () => {
+    document.querySelectorAll("#reviews img[data-src]").forEach((im) => { im.src = im.dataset.src; im.removeAttribute("data-src"); });
+    const d = document.getElementById("reviews");
+    d.showModal(); document.documentElement.style.overflow = "hidden";
+  }));
+
+  /* ---------- FOUNDER'S NOTES: side by side on a laptop, so they open together ---------- */
+  const notes = [...document.querySelectorAll(".fn")], wide = matchMedia("(min-width:1021px)");
+  notes.forEach((d) => d.addEventListener("toggle", () => { if (wide.matches) notes.forEach((o) => { if (o.open !== d.open) o.open = d.open; }); }));
+
+  /* ---------- META PIXEL: loads only when an ID is set in enrol-config.js ---------- */
+  const pixelId = String((window.EKAT || {}).metaPixelId || "");
+  if (/^\d+$/.test(pixelId)) {
+    const f = window.fbq = function () { f.callMethod ? f.callMethod(...arguments) : f.queue.push(arguments); };
+    window._fbq = f; f.push = f; f.loaded = true; f.version = "2.0"; f.queue = [];
+    const sc = document.createElement("script"); sc.async = true; sc.src = "https://connect.facebook.net/en_US/fbevents.js"; document.head.append(sc);
+    f("init", pixelId); f("track", "PageView");
   }
+  // Only event names are sent. Quiz answers never go to Meta.
+  const track = (name, custom) => { if (window.fbq) window.fbq(custom ? "trackCustom" : "track", name); };
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("a"); if (!a) return;
+    if (a.href.startsWith("https://wa.me/")) track("Contact");
+    else if (a.href.startsWith("https://rzp.io/")) track("InitiateCheckout");
+  });
+
+  /* ---------- QUIZ: four taps to a first answer ---------- */
+  const quiz = document.querySelector("[data-quiz]");
+  if (quiz) {
+    const body = quiz.querySelector("[data-quiz-body]"), qbar = quiz.querySelector(".qz__bar span");
+    const Q = [
+      ["What bothers you most right now?", [["look", "How I look in photos"], ["tired", "I'm tired by 4 pm"], ["pain", "My back, neck or knees"], ["wired", "I can't switch off at night"], ["food", "I eat well until I don't"]]],
+      ["What have you already tried?", [["gym", "The gym"], ["yoga", "Yoga"], ["diet", "A diet plan"], ["app", "An app"], ["lots", "A bit of everything"]]],
+      ["When does it usually fall apart?", [["work", "A heavy week at work"], ["evening", "Late evenings"], ["travel", "When I travel"], ["weeks", "After two or three weeks"], ["hurt", "When something hurts"]]],
+      ["What would help you most?", [["reset", "My own plan, and one coach"], ["hw", "Live classes with other people"], ["consult", "Someone to tell me where to start"]]],
+    ];
+    const FIRST = {
+      look: ["Start with your evenings, not your workouts.", "Weight is the part you can see. The extra eating usually happens late, when you're tired. I'd look at your sleep and your dinners before I made you run anywhere."],
+      tired: ["Your afternoons are paying for your nights.", "I'd look at when you sleep, then what you eat before noon, then how hard you train. In that order."],
+      pain: ["Get checked before you train.", "I wouldn't give you one exercise until a sports physio had seen how you move. If the pain is new, severe or getting worse, please see a doctor first."],
+      wired: ["Work ends. Your body doesn't know that yet.", "I'd start with ten minutes of slow breathing before bed, and training that doesn't leave you more wound up than you came."],
+      food: ["You already know what to eat.", "So another meal chart won't fix it. I'd find out what happens in the hour before you eat the thing you didn't plan to."],
+    };
+    const TRIED = {
+      gym: "The gym made you stronger. It didn't teach you to slow down.",
+      yoga: "Yoga helped you move and breathe. You still need some strength work next to it.",
+      diet: "The diet had no plan for a bad day.",
+      app: "An app can remind you. It can't notice that you've gone silent.",
+      lots: "You've tried a lot of things, one at a time. I'd do fewer, together.",
+    };
+    const PLAN = {
+      work: "a smaller plan for heavy weeks", evening: "what you do between dinner and bed", travel: "a version that works in a hotel room",
+      weeks: "week three, before it arrives", hurt: "what you can still do on a sore day",
+    };
+    const REC = {
+      reset: ["Lifestyle Reset", "60 days, one to one", "lifestyle-reset", "See your 60 days"],
+      hw: ["Integrative Home Workouts", "8 weeks, live, 5 people. The waitlist is open", "home-workouts", "See your week"],
+      consult: ["Clarity Session", "45 minutes with me on video, ₹1,000", "", ""],
+    };
+    const mk = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+    let step = 0, ans = [], started = false;
+    const label = (i) => Q[i][1].find((o) => o[0] === ans[i])[1];
+    const draw = (focus) => {
+      body.replaceChildren(); body.classList.remove("is-new"); void body.offsetWidth; body.classList.add("is-new");
+      qbar.style.transform = `scaleX(${step / Q.length})`;
+      if (step < Q.length) {
+        const top = mk("p", "qz__step", `${step + 1} of ${Q.length}`);
+        if (step) { const b = mk("button", "qz__back", "← Back"); b.type = "button"; b.onclick = () => { step--; ans.length = step; draw(true); }; top.append(b); }
+        const box = mk("div", "qz__opts");
+        Q[step][1].forEach(([k, t]) => {
+          const b = mk("button", "qz__o", t); b.type = "button";
+          b.onclick = () => { if (!started) { started = true; track("QuizStart", true); } ans[step] = k; step++; if (step === Q.length) track("QuizComplete", true); draw(true); };
+          box.append(b);
+        });
+        body.append(top, mk("h3", "qz__q", Q[step][0]), box);
+      } else {
+        const [h, t] = FIRST[ans[0]], r = REC[ans[3]];
+        const rec = mk("div", "qz__rec"); rec.append(mk("small", "", "I'd suggest"), mk("b", "", r[0]), mk("span", "", r[1]));
+        const go = mk("a", "btn btn--pay", "Send this to Agrim");
+        go.href = wa(`Hi Agrim, I did the check on your website.\n\nWhat bothers me most: ${label(0)}\nI've tried: ${label(1)}\nIt falls apart: ${label(2)}\nWhat would help: ${label(3)}\nIt suggested: ${r[0]}\n\nCan we talk?`);
+        go.target = "_blank"; go.rel = "noopener";
+        const acts = mk("div", "qz__acts"); acts.append(go);
+        if (r[2]) { const b = mk("button", "qz__link", r[3]); b.type = "button"; b.onclick = () => openSheet(r[2]); acts.append(b); }
+        const again = mk("button", "qz__link", "Start again"); again.type = "button"; again.onclick = () => { step = 0; ans = []; draw(true); }; acts.append(again);
+        body.append(mk("p", "qz__step", "Where I'd start with you"), mk("h3", "qz__q", h), mk("p", "qz__p", t), mk("p", "qz__p", `${TRIED[ans[1]]} The first thing I'd plan for is ${PLAN[ans[2]]}.`), rec, acts, mk("p", "qz__small", "This opens WhatsApp with your answers. It's a starting point, not a medical assessment."));
+      }
+      if (focus) body.focus({ preventScroll: true });
+    };
+    draw();
+  }
+
   // Make saving the client photos harder: no right-click menu, no drag, no long-press save
   const guarded = (t) => t.closest && t.closest(".protect, .results, .proof, .story, .feed");
   document.addEventListener("contextmenu", (e) => { if (guarded(e.target)) e.preventDefault(); });

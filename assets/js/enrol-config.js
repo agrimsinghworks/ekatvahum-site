@@ -4,6 +4,10 @@
    ============================================================ */
 window.EKAT = {
 
+  /* 0. META PIXEL (for Instagram and Facebook ads)
+     Paste the Pixel ID here, numbers only. Empty = no tracking at all. */
+  metaPixelId: "",
+
   /* 1. FREE 30-MINUTE CALL (no longer shown on the site)
      Paste your Google Calendar booking page link here, for example
      "https://calendar.app.google/AbC123xyz".
@@ -22,8 +26,8 @@ window.EKAT = {
      The button goes straight to this Razorpay page.
      Set waitlist: true to switch it to a "Join the waitlist" form instead. */
   reset: {
-    payUrl: "https://rzp.io/rzp/ekatvahum-lifestyle-reset",
-    price: "₹16,000",                // shown on the card. Empty = not shown
+    payUrl: "https://rzp.io/rzp/ekatvahum-reset-60",
+    price: "₹19,000",                // shown on the card. Empty = not shown
     waitlist: false,
   },
 
@@ -32,8 +36,8 @@ window.EKAT = {
      details to you on WhatsApp. When a batch is ready, set waitlist: false
      and change the button text in index.html back to "Reserve my seat". */
   hw: {
-    payUrl: "https://rzp.io/rzp/ekatvahum-home-workouts",
-    price: "₹16,000",
+    payUrl: "https://rzp.io/rzp/ekatvahum-home-40",
+    price: "₹18,000",
     waitlist: true,
   },
 
