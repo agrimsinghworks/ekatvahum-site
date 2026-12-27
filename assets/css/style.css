@@ -1446,9 +1446,9 @@ mark,.is-in mark,.is-on mark,.rv mark,.wcard mark{background-position:0 90%}
 
 /* Programme cards: every row (title, list, price, button, note) lines up across both cards */
 @media (min-width:1021px){
-  .work-grid--two{align-items:stretch; grid-template-rows:auto repeat(7,auto)}
-  .work-grid--two .wcard{display:grid; grid-template-rows:subgrid; grid-row:span 8; row-gap:0}
-  .work-grid--two .wcard__body{display:grid; grid-template-rows:subgrid; grid-row:span 7; row-gap:0; align-content:start}
+  .work-grid--two{align-items:stretch; grid-template-rows:auto repeat(8,auto)}
+  .work-grid--two .wcard{display:grid; grid-template-rows:subgrid; grid-row:span 9; row-gap:0}
+  .work-grid--two .wcard__body{display:grid; grid-template-rows:subgrid; grid-row:span 8; row-gap:0; align-content:start}
   .work-grid--two .wcard__buy{margin-top:0; align-self:end}
   .work-grid--two .wcard__more{justify-self:center}
 }
@@ -1551,3 +1551,51 @@ mark,.is-in mark,.is-on mark,.rv mark,.wcard mark{background-position:0 90%}
 .legal__in th,.legal__in td{text-align:left; vertical-align:top; padding:14px 14px 14px 0; border-bottom:1px solid var(--line)}
 .legal__in th{font-weight:600; color:var(--brown-800)}
 @media (max-width:640px){.legal{padding:44px 0 70px} .legal__short{padding:22px 20px}}
+
+/* Story, three weights (27 Dec) */
+.tale{background:radial-gradient(90% 70% at 12% 0,#5a2a12 0,transparent 70%),var(--brown-900)}
+.tale__head{margin-bottom:38px} .tale__head mark{white-space:nowrap} .tale .tale__head .h2{font-size:clamp(42px,5.4vw,72px); line-height:1; letter-spacing:-.045em; max-width:none; margin:16px 0 0}
+.tri{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3,1fr); gap:20px}
+.tri__p{position:relative; aspect-ratio:4/4.7; border-radius:var(--r-lg); overflow:hidden; background:var(--brown-800)}
+.tri__p img{width:100%; height:100%; object-fit:cover; object-position:50% 12%}
+.tri__p--sun{background:linear-gradient(170deg,var(--sun-300),var(--sun-500))}
+.tri__svg{position:absolute; inset:0; width:100%; height:100%}
+.tri__hook{fill:none; stroke:var(--brown-900); stroke-width:5; stroke-linecap:round}
+.sh path{stroke:rgba(34,16,10,.22); stroke-width:.7}
+.tri__n{font:700 clamp(58px,7vw,96px)/.9 var(--display); letter-spacing:-.055em; color:var(--cream-50); margin:-.5em 0 14px 18px; position:relative; text-shadow:0 2px 22px rgba(34,16,10,.55)}
+.tri__n small{font-size:.28em; font-weight:600; letter-spacing:-.01em; margin-left:.25em; color:var(--sun-400)}
+.tri__t>p:last-child{margin:0; padding:0 18px; font-size:17px; line-height:1.5; color:rgba(250,240,225,.9)}
+.tale__end{display:flex; justify-content:space-between; align-items:center; gap:30px 60px; margin-top:52px; padding-top:34px; border-top:1px solid rgba(255,236,214,.16)}
+.tale__say{font:600 clamp(24px,2.7vw,36px)/1.15 var(--display); letter-spacing:-.025em; margin:0; max-width:20ch; color:var(--cream-50)}
+.tale__end .tale__creds{margin:16px 0 0}
+.tri__c.is-in .sh{animation:shirt .5s var(--ease) backwards; animation-delay:calc(var(--i)*.13s + .25s)}
+@keyframes shirt{from{opacity:0; transform:translateY(-26px)}}
+@media (max-width:860px){
+  .tri{grid-template-columns:1fr; gap:16px}
+  .tri__c{display:grid; grid-template-columns:42% 1fr; align-items:center; gap:18px}
+  .tri__p{aspect-ratio:3/4; border-radius:var(--r-md)}
+  .tri__n{margin:0 0 10px; font-size:60px; text-shadow:none} .tri__t>p:last-child{padding:0; font-size:16px}
+  .tale__head{margin-bottom:28px} .tale__end{flex-direction:column; align-items:flex-start; margin-top:34px; padding-top:28px}
+}
+/* Clarity Session card */
+.clar{display:grid; grid-template-columns:1.05fr 1fr; gap:0; padding:0; align-items:stretch; overflow:hidden; background:var(--cream-50); color:var(--ink); border:0; scroll-margin-top:90px}
+.clar__a{padding:34px 32px; display:flex; flex-direction:column} .clar__b{padding:34px 32px; background:var(--cream-200)}
+.clar__k{font-weight:600; color:var(--amber-600)!important; font-size:14px!important; margin-bottom:8px!important}
+.clar h3{font-size:clamp(29px,3vw,36px); line-height:1.05; color:var(--brown-800); margin-bottom:12px}
+.clar p{color:var(--ink); font-size:16px; line-height:1.55}
+.clar__buy{display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-top:auto; padding-top:26px}
+.clar__buy b{display:block; font:700 32px/1 var(--display); letter-spacing:-.03em; color:var(--brown-800)} .clar__buy span{font-size:13.5px} .clar__buy p span{color:var(--muted)}
+.clar__h{font-weight:600; color:var(--brown-800)!important; margin-bottom:12px!important}
+.clar__l{list-style:none; margin:0 0 20px; padding:0; display:flex; flex-wrap:wrap; gap:8px}
+.clar__l li{background:var(--cream-50); border-radius:999px; padding:9px 15px; font-size:15px; font-weight:500; color:var(--brown-800)}
+.clar .clar__p{font-size:15px; margin-bottom:14px} .clar .clar__s{font-size:13px; color:var(--muted)} .clar__b a{color:var(--amber-600); font-weight:600; text-underline-offset:3px}
+@media (max-width:1020px){.clar{grid-template-columns:1fr} .clar__a,.clar__b{padding:28px 22px}}
+.wcard__when{display:flex; align-items:center; gap:9px; margin:14px 0 0; font-size:14.5px; color:var(--brown-800)} .wcard__when svg,.when svg{width:18px!important; height:18px!important; flex:none; color:var(--amber-600)}
+.when{display:flex; gap:12px; align-items:flex-start; margin:0 0 18px; padding:15px 17px; border-radius:var(--r-sm); background:var(--cream-200); font-size:15.5px; line-height:1.45} .when svg{margin-top:2px}
+.enrol label[hidden]{display:none}
+/* Welcome page */
+.wel{list-style:none; counter-reset:w; margin:0; padding:0; display:grid; gap:34px}
+.wel li{counter-increment:w; position:relative; padding-left:64px} .wel li::before{content:counter(w); position:absolute; left:0; top:-4px; width:42px; height:42px; border-radius:50%; display:grid; place-items:center; background:var(--sun-500); color:var(--brown-950); font:700 18px var(--display)}
+.wel b{font:600 24px/1.3 var(--display); letter-spacing:-.02em; color:var(--brown-800)} .wel p{margin:4px 0 14px}
+.legal__in .wel .btn{color:var(--cream-50)} .wel__help{margin-top:40px!important; padding-top:24px; border-top:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){.sh{animation:none!important}}
