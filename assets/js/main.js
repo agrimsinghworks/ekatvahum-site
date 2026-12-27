@@ -360,8 +360,8 @@
     };
     const REC = {
       reset: ["Lifestyle Reset", "60 days, one to one", "lifestyle-reset", "See your 60 days"],
-      hw: ["Integrative Home Workouts", "8 weeks, live, 5 people. The waitlist is open", "home-workouts", "See your week"],
-      consult: ["Clarity Session", "45 minutes with me on video, ₹1,000", "", ""],
+      hw: ["Integrative Home Workouts", "8 weeks, live, 5 people. Opens on the 1st", "home-workouts", "See your week"],
+      consult: ["Clarity Session", "45 to 55 minutes with me on video, ₹1,500", "", ""],
     };
     const mk = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
     let step = 0, ans = [], started = false;
@@ -456,12 +456,13 @@
       $("[data-enrol-kicker]", enrol).textContent = ctx.name;
       $("[data-enrol-title]", enrol).textContent = ctx.wait ? "Join the waitlist" : "Reserve your spot";
       $("[data-enrol-lead]", enrol).textContent = ctx.wait
-        ? "The next batch is being planned. Leave your details and you'll be the first to hear when it opens."
+        ? "Enrolment opens on the 1st of every month. Leave your details and I'll message you when it does."
         : "Leave your details and I'll send you a secure payment link.";
       $("[data-enrol-submit]", enrol).textContent = ctx.wait ? "Join on WhatsApp" : "Reserve on WhatsApp";
       $("[data-enrol-small]", enrol).textContent = ctx.wait
         ? "This opens WhatsApp with your details filled in. No payment needed for the waitlist."
         : "This opens WhatsApp with your details filled in.";
+      $("[data-enrol-batch]", enrol).hidden = k !== "hw";
       document.querySelectorAll("dialog[open]").forEach((o) => o.close());
       enrol.showModal(); document.documentElement.style.overflow = "hidden";
       return true;
@@ -480,7 +481,7 @@
       $("[data-enrol-form]", enrol)?.addEventListener("submit", (e) => {
         e.preventDefault();
         const f = new FormData(e.target);
-        const msg = `Hi Agrim, I'd like to ${ctx.wait ? "join the waitlist for" : "reserve a spot in"} ${ctx.name}.\n\nName: ${f.get("name")}\nWhatsApp: ${f.get("phone")}\nMain goal: ${f.get("goal")}`;
+        const msg = `Hi Agrim, I'd like to ${ctx.wait ? "join the waitlist for" : "reserve a spot in"} ${ctx.name}.\n\nName: ${f.get("name")}\nWhatsApp: ${f.get("phone")}${ctx.k === "hw" ? `\nBatch: ${f.get("batch")}` : ""}\nMain goal: ${f.get("goal")}`;
         window.open(wa(msg), "_blank", "noopener");
         enrol.close();
       });

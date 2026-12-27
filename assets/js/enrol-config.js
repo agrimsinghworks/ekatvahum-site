@@ -41,10 +41,10 @@ window.EKAT = {
     waitlist: true,
   },
 
-  /* 4. PAID 45-MINUTE WELLBEING CONSULTATION
+  /* 4. CLARITY SESSION (one to one, 45 to 55 minutes)
      Used by every "Book" button and the sticky bar at the bottom. */
   consult: {
     payUrl: "https://rzp.io/rzp/ekatvahum-consultation",
-    price: "₹1,000",
+    price: "₹1,500",
   },
 };
