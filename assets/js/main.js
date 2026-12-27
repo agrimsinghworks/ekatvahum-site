@@ -68,7 +68,7 @@
   if (one) {
     const sec = one.closest(".one"), svg = sec.querySelector(".st");
     const tabs = [...one.querySelectorAll('[role="tab"]')], panes = [...one.querySelectorAll('[role="tabpanel"]')];
-    const scenes = [...svg.querySelectorAll("[data-sc]")], arcs = [...svg.querySelectorAll("[data-part]")], parts = [...one.querySelectorAll(".one__parts li")];
+    const scenes = [...svg.querySelectorAll("[data-sc]")], arcs = [...svg.querySelectorAll("[data-part]")];
     const labels = [...svg.querySelectorAll(".rt")];
     const time = sec.querySelector("[data-one-time]"), pauseBtn = one.querySelector("[data-one-pause]");
     const covers = [[0], [0], [0], [0, 1, 2]], HOLD = 6500;
@@ -86,10 +86,10 @@
       panes.forEach((p, k) => p.classList.toggle("is-on", k === i));
       scenes.forEach((s, k) => s.classList.toggle("is-on", k === i));
       let c = 0;
-      parts.forEach((li, k) => {
+      arcs.forEach((arc, k) => {
         const on = covers[i].includes(k);
-        arcs[k].style.transitionDelay = on ? `${c++ * 0.12}s` : "0s";
-        arcs[k].classList.toggle("is-on", on); labels[k].classList.toggle("is-on", on); li.classList.toggle("is-on", on);
+        arc.style.transitionDelay = on ? `${c++ * 0.12}s` : "0s";
+        arc.classList.toggle("is-on", on); labels[k].classList.toggle("is-on", on);
       });
       time.textContent = tabs[i].dataset.time;
       sec.classList.toggle("is-dawn", i === 3);
@@ -206,7 +206,6 @@
   const sticky = document.querySelector(".sticky-cta");
   const finalSec = document.querySelector(".final");
   const webSec = document.getElementById("why");
-  const quizSec = document.getElementById("quiz");
   const workSec = document.querySelector(".work");
   let ticking = false;
   const onScroll = () => {
@@ -218,11 +217,9 @@
     if (!reduce && heroImg && y < innerHeight * 1.2) heroImg.style.setProperty("--py", `${y * 0.12}px`);
     if (sticky) {
       const nearEnd = finalSec && finalSec.getBoundingClientRect().top < innerHeight;
-      const qr = quizSec && quizSec.getBoundingClientRect();
-      const inQuiz = qr && qr.top < innerHeight * 0.85 && qr.bottom > innerHeight * 0.15;
       const wr = workSec && workSec.getBoundingClientRect();
       const inWork = wr && wr.top < innerHeight * 0.85 && wr.bottom > innerHeight * 0.15;
-      sticky.classList.toggle("is-shown", y > innerHeight * 0.8 && !(webSec && webSec.getBoundingClientRect().bottom > innerHeight * 0.4) && !nearEnd && !inQuiz && !inWork);
+      sticky.classList.toggle("is-shown", y > innerHeight * 0.8 && !(webSec && webSec.getBoundingClientRect().bottom > innerHeight * 0.4) && !nearEnd && !inWork);
     }
     ticking = false;
   };
@@ -323,7 +320,7 @@
     const sc = document.createElement("script"); sc.async = true; sc.src = "https://connect.facebook.net/en_US/fbevents.js"; document.head.append(sc);
     f("init", pixelId); f("track", "PageView");
   }
-  // Only event names are sent. Quiz answers never go to Meta.
+  // Only event names are sent.
   const track = (name, custom) => { if (window.fbq) window.fbq(custom ? "trackCustom" : "track", name); };
   document.addEventListener("click", (e) => {
     const a = e.target.closest("a"); if (!a) return;
@@ -359,75 +356,6 @@
       n.replaceChildren(...Array.from({ length: total }, (_, i) => { const d = document.createElement("i"); if (i < slot.taken) d.className = "is-taken"; return d; }));
     });
   })();
-
-  /* ---------- QUIZ: four taps to a first answer ---------- */
-  const quiz = document.querySelector("[data-quiz]");
-  if (quiz) {
-    const body = quiz.querySelector("[data-quiz-body]"), qbar = quiz.querySelector(".qz__bar span");
-    const Q = [
-      ["What bothers you most right now?", [["look", "How I look in photos"], ["tired", "I'm tired by 4 pm"], ["pain", "My back, neck or knees"], ["wired", "I can't switch off at night"], ["food", "I eat well until I don't"], ["flat", "Life looks fine. Something's missing"]]],
-      ["What have you already tried?", [["gym", "The gym"], ["yoga", "Yoga"], ["diet", "A diet plan"], ["app", "An app"], ["lots", "A bit of everything"]]],
-      ["When does it usually fall apart?", [["work", "A heavy week at work"], ["evening", "Late evenings"], ["travel", "When I travel"], ["weeks", "After two or three weeks"], ["hurt", "When something hurts"]]],
-      ["What would help you most?", [["reset", "My own plan, and one coach"], ["hw", "Live classes with other people"], ["consult", "Someone to tell me where to start"]]],
-    ];
-    const FIRST = {
-      look: ["Start with your evenings, not your workouts.", "Weight is the part you can see. The extra eating usually happens late, when you're tired. I'd look at your sleep and your dinners before I made you run anywhere."],
-      tired: ["Your afternoons are paying for your nights.", "I'd look at when you sleep, then what you eat before noon, then how hard you train. In that order."],
-      pain: ["Get checked before you train.", "I wouldn't give you one exercise until a sports physio had seen how you move. If the pain is new, severe or getting worse, please see a doctor first."],
-      wired: ["Work ends. Your body doesn't know that yet.", "I'd start with ten minutes of slow breathing before bed, and training that doesn't leave you more wound up than you came."],
-      food: ["You already know what to eat.", "So another meal chart won't fix it. I'd find out what happens in the hour before you eat the thing you didn't plan to."],
-      flat: ["You've made time for everything except yourself.", "I'd start with ten quiet minutes a day, and ask what you've stopped making time for. If you've felt low most days for two weeks or more, please talk to a doctor too."],
-    };
-    const PART = { look: "Body", tired: "Body", pain: "Body", wired: "Mind", food: "Mind", flat: "Spirit" };
-    const TRIED = {
-      gym: "The gym made you stronger. It didn't teach you to slow down.",
-      yoga: "Yoga helped you move and breathe. You still need some strength work next to it.",
-      diet: "The diet had no plan for a bad day.",
-      app: "An app can remind you. It can't notice that you've gone silent.",
-      lots: "You've tried a lot of things, one at a time. I'd do fewer, together.",
-    };
-    const PLAN = {
-      work: "a smaller plan for heavy weeks", evening: "what you do between dinner and bed", travel: "a version that works in a hotel room",
-      weeks: "week three, before it arrives", hurt: "what you can still do on a sore day",
-    };
-    const REC = {
-      reset: ["Lifestyle Reset", slot.left ? `60 days, one to one. ${slot.places} left for ${slot.date}` : `60 days, one to one. Next start: ${slot.date}`, "lifestyle-reset", "See your 60 days"],
-      hw: ["Integrative Home Workouts", `8 weeks, live, 5 people. Opens on ${slot.hw}`, "home-workouts", "See your week"],
-      consult: ["Clarity Session", "45 to 55 minutes with me on video, ₹1,500", "", ""],
-    };
-    const mk = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
-    let step = 0, ans = [], started = false;
-    const label = (i) => Q[i][1].find((o) => o[0] === ans[i])[1];
-    const draw = (focus) => {
-      body.replaceChildren(); body.classList.remove("is-new"); void body.offsetWidth; body.classList.add("is-new");
-      qbar.style.transform = `scaleX(${step / Q.length})`;
-      if (step < Q.length) {
-        const top = mk("p", "qz__step", `${step + 1} of ${Q.length}`);
-        if (step) { const b = mk("button", "qz__back", "← Back"); b.type = "button"; b.onclick = () => { step--; ans.length = step; draw(true); }; top.append(b); }
-        const box = mk("div", "qz__opts");
-        Q[step][1].forEach(([k, t]) => {
-          const b = mk("button", "qz__o", t); b.type = "button";
-          b.onclick = () => { if (!started) { started = true; track("QuizStart", true); } ans[step] = k; step++; if (step === Q.length) track("QuizComplete", true); draw(true); };
-          box.append(b);
-        });
-        body.append(top, mk("h3", "qz__q", Q[step][0]), box);
-      } else {
-        const [h, t] = FIRST[ans[0]], r = REC[ans[3]];
-        const part = PART[ans[0]], bms = mk("ul", "qz__bms"); bms.setAttribute("aria-label", `Start with ${part}`);
-        ["Body", "Mind", "Spirit"].forEach((w) => { const li = mk("li", w === part ? "is-first" : "", w); if (w === part) li.append(mk("small", "", "start here")); bms.append(li); });
-        const rec = mk("div", "qz__rec"); rec.append(mk("small", "", "I'd suggest"), mk("b", "", r[0]), mk("span", "", r[1]));
-        const go = mk("a", "btn btn--pay", "Send this to Agrim");
-        go.href = wa(`Hi Agrim, I did the check on your website.\n\nWhat bothers me most: ${label(0)}\nI've tried: ${label(1)}\nIt falls apart: ${label(2)}\nWhat would help: ${label(3)}\nStart with: ${part}\nIt suggested: ${r[0]}\n\nCan we talk?`);
-        go.target = "_blank"; go.rel = "noopener";
-        const acts = mk("div", "qz__acts"); acts.append(go);
-        if (r[2]) { const b = mk("button", "qz__link", r[3]); b.type = "button"; b.onclick = () => openSheet(r[2]); acts.append(b); }
-        const again = mk("button", "qz__link", "Start again"); again.type = "button"; again.onclick = () => { step = 0; ans = []; draw(true); }; acts.append(again);
-        body.append(mk("p", "qz__step", "Where I'd start with you"), bms, mk("h3", "qz__q", h), mk("p", "qz__p", t), mk("p", "qz__p", `${TRIED[ans[1]]} The first thing I'd plan for is ${PLAN[ans[2]]}.`), rec, acts, mk("p", "qz__small", "This opens WhatsApp with your answers. It's a starting point, not a medical assessment."));
-      }
-      if (focus) body.focus({ preventScroll: true });
-    };
-    draw();
-  }
 
   // Make saving the client photos harder: no right-click menu, no drag, no long-press save
   const guarded = (t) => t.closest && t.closest(".protect, .results, .proof, .story, .feed");

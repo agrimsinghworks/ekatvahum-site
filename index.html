@@ -34,7 +34,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Caveat:wght@600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Caveat:wght@600&display=swap" rel="stylesheet"></noscript>
 <link rel="preload" as="image" href="assets/img/agrim-hero.jpg" fetchpriority="high">
-<link rel="stylesheet" href="assets/css/style.css?v=20261227p">
+<link rel="stylesheet" href="assets/css/style.css?v=20261227q">
 
 <script type="application/ld+json">
 {
@@ -133,7 +133,7 @@
     <span>ekatvahum</span>
   </a>
   <div class="nav__cta">
-    <a class="btn btn--pay btn--sm nav__pay" href="#quiz">Where do I start?</a>
+    <a class="btn btn--pay btn--sm nav__pay" href="#programmes">See programmes</a>
     <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
   </div>
 </header>
@@ -162,7 +162,7 @@
     <p class="hero__lead reveal">We work on how you look, how you feel, and how you <mark>handle stress at work and at home.</mark></p>
     <div class="hero__actions reveal">
       <a class="btn btn--pay" href="#programmes">See how we'd work <span class="btn__icon" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></a>
-      <a class="hero__alt" href="#quiz">Not sure? Take four taps</a>
+      <a class="hero__alt" href="#" data-wa="Hi Agrim, I'm on your website and not sure where to start.">Not sure? Ask me on WhatsApp</a>
     </div>
     <p class="hero__proof reveal"><span class="hero__stars" aria-hidden="true">★★★★★</span> <b>5.0</b> from <button class="hero__rev" type="button" data-reviews>115 reviews</button> <i></i> <b>1,048</b> people coached</p>
   </div>
@@ -230,7 +230,6 @@
     <div class="one__body reveal" data-one>
       <div class="one__bar"><div class="one__tabs" role="tablist" aria-label="What are you doing now?"><button type="button" role="tab" id="t-gym" aria-controls="p-gym" aria-selected="true" data-time="1 of 3 cared for">The gym</button><button type="button" role="tab" id="t-diet" aria-controls="p-diet" aria-selected="false" data-time="1 of 3 cared for">The diet</button><button type="button" role="tab" id="t-fit" aria-controls="p-fit" aria-selected="false" data-time="1 of 3 cared for">Looking fit</button><button type="button" role="tab" id="t-all" aria-controls="p-all" aria-selected="false" data-time="All 3, together">All three</button></div><button class="one__pause" type="button" data-one-pause aria-label="Pause the animation"><i></i></button></div>
       <div class="one__panes"><div class="one__p is-on" role="tabpanel" id="p-gym" aria-labelledby="t-gym"><h3>You go to the gym. Your back still hurts.</h3><p>You train hard, but <mark>nobody has checked how you move,</mark> how you sleep, or what stress is doing to your body.</p></div><div class="one__p" role="tabpanel" id="p-diet" aria-labelledby="t-diet"><h3>You have a diet plan. You can't follow it.</h3><p>It works until there's a deadline, a wedding or a bad day. It counts your calories. <mark>It never asks why you're eating.</mark></p></div><div class="one__p" role="tabpanel" id="p-fit" aria-labelledby="t-fit"><h3>You look fit. You don't feel it.</h3><p>People say you look great. Then you lie awake, snap at home and lose focus at work. <mark>Abs don't switch off a busy mind.</mark></p></div><div class="one__p" role="tabpanel" id="p-all" aria-labelledby="t-all"><h3>Look after all three, and they help each other.</h3><p>You eat better when you're calm. You sleep better when you train. You handle a hard day better when you've slept. <mark>That's what we build together.</mark></p></div></div>
-      <ul class="one__parts" aria-label="What we look after"><li><b>Body</b>Food, strength, movement</li><li><b>Mind</b>Stress, sleep, focus</li><li><b>Spirit</b>Breath, stillness, what matters to you</li></ul>
     </div>
   </div>
 </section>
@@ -385,17 +384,6 @@
       </article>
     </div>
 
-    <div class="aft reveal" aria-labelledby="aft-h">
-      <h3 class="aft__h" id="aft-h">What happens after you join the Lifestyle Reset</h3>
-      <ol class="aft__l">
-        <li><b>You pay on Razorpay</b><span>UPI, card or net banking.</span></li>
-        <li><b>You take your assessment</b><span>In my app, right after you pay.</span></li>
-        <li><b>I message you</b><span>On WhatsApp, within 24 hours.</span></li>
-        <li><b>We start on <span data-slot-date>the 1st</span></b><span>With your first session.</span></li>
-      </ol>
-      <p class="aft__n">If the 5 places are gone when you pay, your place is kept for the next month. Full refund if you cancel 48 hours before you start.</p>
-    </div>
-
     <div class="clar reveal" id="clarity-session" data-card="consult">
       <div class="clar__a">
         <p class="clar__k">One session · just you and me</p>
@@ -439,21 +427,6 @@
 
     <p class="work__safe reveal"><svg aria-hidden="true"><use href="#i-lock"/></svg>Secure payment by Razorpay · UPI, cards, net banking · Full refund if you cancel 48 hours before you start</p>
     <p class="work__help reveal">Question first? <a href="#" data-wa="Hi Agrim, I have a question about your programmes.">Ask me on WhatsApp</a></p>
-  </div>
-</section>
-
-<!-- QUIZ -->
-<section class="quiz section" id="quiz" aria-labelledby="quiz-title">
-  <div class="wrap quiz__grid">
-    <div class="quiz__text">
-      <p class="tag reveal"><span class="tag__dot"></span>Four taps</p>
-      <h2 class="h2 reveal" id="quiz-title">Still not sure? <mark>Tell me about you.</mark></h2>
-      <p class="lead reveal">You'll get an honest first answer and the programme I'd suggest. No email, nothing to fill in.</p>
-    </div>
-    <div class="qz reveal" data-quiz>
-      <div class="qz__bar" aria-hidden="true"><span></span></div>
-      <div class="qz__body" data-quiz-body tabindex="-1" aria-live="polite"></div>
-    </div>
   </div>
 </section>
 
@@ -641,12 +614,12 @@
   </div>
 </dialog>
 
-<div class="sticky-cta" role="complementary" aria-label="Find where to start">
-  <p class="sticky-cta__t"><b>Not sure yet?</b><span>Four taps, one honest answer</span></p>
-  <a class="btn btn--pay btn--sm" href="#quiz">Start here</a>
+<div class="sticky-cta" role="complementary" aria-label="See the programmes">
+  <p class="sticky-cta__t"><b>Lifestyle Reset</b><span data-slot-badge>Starts on the 1st</span></p>
+  <a class="btn btn--pay btn--sm" href="#programmes">See programmes</a>
 </div>
 
-<script src="assets/js/enrol-config.js?v=20261227p" defer></script>
-<script src="assets/js/main.js?v=20261227p" defer></script>
+<script src="assets/js/enrol-config.js?v=20261227q" defer></script>
+<script src="assets/js/main.js?v=20261227q" defer></script>
 </body>
 </html>
