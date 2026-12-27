@@ -1535,3 +1535,19 @@ mark,.is-in mark,.is-on mark,.rv mark,.wcard mark{background-position:0 90%}
   .d60::before{left:94px} .d60__s{grid-template-columns:74px 40px 1fr; padding-bottom:22px} .d60__d{font-size:15px} .d60__s b{font-size:18px; line-height:24px; padding-top:2px} .d60__s p{font-size:15px}
 }
 @media (prefers-reduced-motion:reduce){ .d60::before,.d60__s{animation:none!important} }
+
+/* Privacy and refund pages */
+.footer__legal{display:flex; gap:18px} .footer__legal a{text-decoration:underline; text-underline-offset:3px; padding:6px 0; margin:-6px 0}
+.legal{padding:70px 0 100px}
+.legal__in{max-width:720px; margin:0 auto; font-size:17px; line-height:1.65}
+.legal__short{background:var(--cream-100); border:1px solid var(--line); border-radius:var(--r-md); padding:26px 28px; margin-bottom:46px}
+.legal__in .legal__short h2{margin-top:0}
+.legal__in h2{font-size:clamp(23px,2.4vw,28px); line-height:1.2; color:var(--brown-800); margin:44px 0 12px}
+.legal__in p{margin:0 0 14px} .legal__in ul{margin:0 0 14px; padding-left:20px; display:grid; gap:8px}
+.legal__in li::marker{color:var(--amber-500)}
+.legal__in a{color:var(--amber-600); text-underline-offset:3px; overflow-wrap:anywhere}
+.legal__date{color:var(--muted); font-size:14.5px; margin-top:44px!important}
+.legal__in table{width:100%; border-collapse:collapse; margin:0 0 18px; font-size:16px}
+.legal__in th,.legal__in td{text-align:left; vertical-align:top; padding:14px 14px 14px 0; border-bottom:1px solid var(--line)}
+.legal__in th{font-weight:600; color:var(--brown-800)}
+@media (max-width:640px){.legal{padding:44px 0 70px} .legal__short{padding:22px 20px}}
