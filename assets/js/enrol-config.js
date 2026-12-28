@@ -46,7 +46,7 @@ window.EKAT = {
     // WITHOUT THE PHYSIO SESSION. The payment step has a tick box for the physio.
     // Unticked, the person pays this price on its own Razorpay page, and coupon codes are off.
     // To remove the choice: noPhysio: null.
-    noPhysio: { payUrl: "https://rzp.io/rzp/ekatvahum-reset-no-physio", price: "₹17,100", off: "₹1,900" },
+    noPhysio: { payUrl: "https://rzp.io/rzp/ekatvahum-reset-no-physio", price: "₹17,999", off: "₹1,001" },
   },
 
   /* 3. INTEGRATIVE HOME WORKOUTS
