@@ -20,7 +20,7 @@ After changing the CSS or JS, change the `?v=` number in every HTML file so visi
 
 In `enrol-config.js`, set `reset.start` to the new date and `reset.taken` to 0. After each sale, add 1 to `taken`. At 5 the site offers the next month by itself.
 
-When Home Workouts opens for payment, set `hw.waitlist: false` and change the "Join the waitlist" button text in `index.html` and `programmes.html`.
+Home Workouts is open for payment. To close it, set `hw.waitlist: true` and change the "Join Home Workouts" and "Open now" text in `index.html` and `programmes.html`.
 
 ## Measuring the funnel
 

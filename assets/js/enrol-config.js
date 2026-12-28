@@ -45,13 +45,13 @@ window.EKAT = {
   },
 
   /* 3. INTEGRATIVE HOME WORKOUTS
-     Waitlist for now: the button opens a short form that sends the person's
-     details to you on WhatsApp. When a batch is ready, set waitlist: false
-     and change the button text in index.html back to "Reserve my seat". */
+     Open: the button goes to payment. The start date shown is always the next 1st.
+     To close it, set waitlist: true (the button then opens a short form instead)
+     and change the "Join Home Workouts" and "Open now" text in index.html and programmes.html. */
   hw: {
     payUrl: "https://rzp.io/rzp/ekatvahum-home-40",
     price: "₹18,000",
-    waitlist: true,
+    waitlist: false,
 
     // COUPON. The code itself isn't written here because this file is public.
     // To stop it: change this to coupon: null, and deactivate the discounted page in Razorpay.
