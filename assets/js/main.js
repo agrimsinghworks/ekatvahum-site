@@ -415,7 +415,7 @@
     const C = window.EKAT || {}, K = C.consult || {}, R = C.reset || {}, H = C.hw || {};
     const $ = (q, r = document) => r.querySelector(q), $$ = (q, r = document) => [...r.querySelectorAll(q)];
     const plan = {
-      reset: { name: "Lifestyle Reset", price: R.price, pay: R.payUrl, wait: !!R.waitlist, coupon: R.coupon },
+      reset: { name: "Lifestyle Reset", price: R.price, pay: R.payUrl, wait: !!R.waitlist, coupon: R.coupon, bare: R.noPhysio },
       hw: { name: "Integrative Home Workouts", price: H.price, pay: H.payUrl, wait: !!H.waitlist, coupon: H.coupon },
       consult: { name: "Clarity Session", price: K.price, pay: K.payUrl, wait: !!K.waitlist },
       unsure: { name: "Not sure yet" },
@@ -423,6 +423,7 @@
     };
     ["reset", "hw", "consult"].forEach((k) => plan[k].price && $$(`[data-price="${k}"]`).forEach((n) => (n.textContent = plan[k].price)));
 
+    if (plan.reset.bare) $$("[data-price-bare]").forEach((n) => (n.textContent = plan.reset.bare.price));
     const x = '<button class="sheet__close" type="button" data-close aria-label="Close"><svg aria-hidden="true"><use href="#i-x"/></svg></button>';
     const arrow = '<span class="btn__icon" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span>';
     const coupon = (id) => `<div class="cpn" data-cpn="${id}" hidden>
@@ -437,6 +438,8 @@
 <dialog class="sheet" id="before-you-pay" aria-labelledby="pay-title"><div class="sheet__inner">${x}
   <p class="pcard__kicker" data-p-name></p>
   <h2 class="sheet__title" id="pay-title">Before you pay</h2>
+  <div class="opt" data-p-opt hidden><label class="opt__l"><input type="checkbox" data-p-phy checked aria-describedby="phy-say"><span><b>I want my first assessment with a sports physio</b><small>One to one, before I make your plan. Keep this if you have pain or an old injury.</small></span></label>
+    <p class="opt__say" id="phy-say" role="status" data-p-say></p></div>
   <dl class="terms" data-p-terms></dl>
   ${coupon("cp-pay")}
   <p class="sheet__small">This is wellbeing coaching. It doesn't replace a doctor, a psychologist or emergency care. If you have a medical condition, new pain, or you're pregnant, ask me first.</p>
@@ -509,6 +512,7 @@
       if (box.dataset.k !== k || !box.closest("dialog").open) return;
       if (!hit) return fail("This code doesn't work. Check the spelling, or ask me for a new one.");
       if (hit !== k) return fail(`This code is for ${plan[hit].name}.`);
+      if (k === "reset" && !physio) return;
       used[k] = { code, price: plan[k].coupon.price, off: plan[k].coupon.off, pay: `https://rzp.io/rzp/ekatvahum-${h.slice(0, 12)}` };
       track("CouponApplied", k);
       box === cpEnq ? openPay(k) : fillPay(k);
@@ -526,9 +530,11 @@
     });
 
     /* Before you pay */
-    let payKey = null;
+    let payKey = null, physio = true;
     const fillPay = (k) => {
-      const p = plan[k], c = used[k]; payKey = k;
+      const p = plan[k], bare = !physio && p.bare, c = bare ? null : used[k]; payKey = k;
+      $("[data-p-opt]", payDlg).hidden = !p.bare; $("[data-p-phy]", payDlg).checked = physio;
+      if (p.bare) $("[data-p-say]", payDlg).textContent = bare ? `Without the physio session you pay ${bare.price}. Coupon codes don't work with this price.` : c ? `Your code is on, so you pay ${c.price} with the physio session included.` : `Included in ${p.price}. Untick it and you pay ${p.bare.price}.`;
       $("[data-p-name]", payDlg).textContent = p.name;
       const when = {
         reset: `${slot.date}.${slot.full ? ` ${slot.was} is full, so this pays for the next group.` : ""} If the last place goes just before you pay, yours is kept for the next month, or you can have your money back.`,
@@ -536,21 +542,22 @@
         consult: "We choose a time together. I message you on WhatsApp within 24 hours of your payment.",
       }[k];
       const get = {
-        reset: "10 one-to-one video sessions of 45 minutes over 60 days: 9 with me and 1 with a sports physio. Your own food and workout plans, and a check-in every weekday.",
-        hw: "40 live classes over 8 weeks in a group of up to 5, and 1 one-to-one movement check with a sports physio.",
+        reset: bare ? "9 one-to-one video sessions of 45 minutes over 60 days, all with me. Your own food and workout plans, and a check-in every weekday. No physio session." : "10 one-to-one video sessions of 45 minutes over 60 days: 9 with me and 1 with a sports physio. Your own food and workout plans, and a check-in every weekday.",
+        hw: c && p.coupon.noPhysio ? "40 live classes over 8 weeks in a group of up to 5. This price doesn't include the physio check." : "40 live classes over 8 weeks in a group of up to 5, and 1 one-to-one movement check with a sports physio.",
         consult: "One video call with me, 45 to 55 minutes.",
       }[k];
-      const rows = [["You get", get], [k === "consult" ? "When" : "You start on", when], ["Price", c ? `${c.price}, one payment. The full price is ${p.price}, and your code takes off ${c.off}.` : `${p.price}, one payment`], ["If you cancel", ""]];
+      const rows = [["You get", get], [k === "consult" ? "When" : "You start on", when], ["Price", bare ? `${bare.price}, one payment. That's ${bare.off} less than with the physio session.` : c ? `${c.price}, one payment. The full price is ${p.price}, and your code takes off ${c.off}.` : `${p.price}, one payment`], ["If you cancel", ""]];
       $("[data-p-terms]", payDlg).replaceChildren(...rows.flatMap(([t, v]) => {
         const a = document.createElement("dt"), b = document.createElement("dd"); a.textContent = t; b.textContent = v;
         if (t === "If you cancel") b.innerHTML = 'Full refund up to 48 hours before you start. After that, no refund. <a href="refunds.html">Read the refund terms</a>';
         return [a, b];
       }));
-      $("[data-p-label]", payDlg).textContent = `Pay ${c ? c.price : p.price} on Razorpay`;
-      $("[data-p-go]", payDlg).href = c ? c.pay : p.pay;
-      setCpn(cpPay, k);
+      $("[data-p-label]", payDlg).textContent = `Pay ${(bare || c || p).price} on Razorpay`;
+      $("[data-p-go]", payDlg).href = bare ? bare.payUrl : c ? c.pay : p.pay;
+      setCpn(cpPay, k); if (bare) cpPay.hidden = true;
     };
     const openPay = (k) => { fillPay(k); swap(payDlg); track("BeforeYouPay", k); };
+    $("[data-p-phy]", payDlg).addEventListener("change", (e) => { physio = e.target.checked; if (!physio) delete used[payKey]; fillPay(payKey); });
     $("[data-p-go]", payDlg).addEventListener("click", () => track("InitiateCheckout", payKey));
     $("[data-p-ask]", payDlg).addEventListener("click", () => openEnq(payKey));
 

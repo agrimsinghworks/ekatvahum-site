@@ -42,6 +42,11 @@ window.EKAT = {
     // To stop it: change this to coupon: null, and deactivate the discounted page in Razorpay.
     // If the full price changes, change the discounted page and these two amounts too.
     coupon: { check: "fe96752a11bc9643", price: "₹17,100", off: "₹1,900" },
+
+    // WITHOUT THE PHYSIO SESSION. The payment step has a tick box for the physio.
+    // Unticked, the person pays this price on its own Razorpay page, and coupon codes are off.
+    // To remove the choice: noPhysio: null.
+    noPhysio: { payUrl: "https://rzp.io/rzp/ekatvahum-reset-no-physio", price: "₹17,100", off: "₹1,900" },
   },
 
   /* 3. INTEGRATIVE HOME WORKOUTS
@@ -56,8 +61,7 @@ window.EKAT = {
     // COUPON. The code itself isn't written here because this file is public.
     // To stop it: change this to coupon: null, and deactivate the discounted page in Razorpay.
     // If the full price changes, change the discounted page and these two amounts too.
-    // Someone with a valid code can pay straight away, even while the waitlist is on.
-    coupon: { check: "1098dd73eaa0587d", price: "₹16,800", off: "₹1,200" },
+    coupon: { check: "1098dd73eaa0587d", price: "₹16,800", off: "₹1,200", noPhysio: true },   // this code is for people who don't want the physio check
   },
 
   /* 4. CLARITY SESSION (one to one, 45 to 55 minutes)

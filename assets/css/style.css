@@ -1688,6 +1688,10 @@ mark,.is-in mark,.is-on mark,.rv mark,.wcard mark{background-position:0 90%}
 .fld{display:grid; gap:6px} .fld[hidden]{display:none} .fld label{font-size:15px; color:var(--brown-800)} .hint,.err{margin:0; font-size:14px; line-height:1.4} .hint{color:var(--muted)} .err{color:#a3260f; font-weight:500} .err:empty{display:none}
 .enrol [aria-invalid="true"]{border-color:#a3260f} .enrol .sheet__small{margin:0}
 .terms{margin:0 0 22px} .terms dt{font-weight:600; color:var(--brown-800); margin-top:16px} .terms dd{margin:2px 0 0; padding-bottom:16px; border-bottom:1px solid var(--line)}
+.opt{margin:20px 0 6px; padding:18px 20px; border-radius:var(--r-md); background:var(--cream-200)} .opt[hidden]{display:none}
+.opt__l{display:grid; grid-template-columns:26px 1fr; gap:14px; align-items:start; cursor:pointer} .opt__l input{width:26px; height:26px; margin:0; accent-color:var(--brown-800); cursor:pointer}
+.opt__l input:focus-visible{outline:3px solid var(--amber-500); outline-offset:2px} .opt b{display:block; font-weight:600; line-height:1.35; color:var(--brown-800)} .opt small{display:block; margin-top:4px; font-size:15px; line-height:1.45; color:#5f4c3d}
+.opt__say{margin:12px 0 0; padding-top:12px; border-top:1px solid var(--cream-300); font-size:15px; font-weight:600; line-height:1.45; color:var(--brown-800)}
 .cpn{margin:-6px 0 20px} .cpn[hidden],.cpn [hidden]{display:none} .cpn__box{display:grid; grid-template-columns:minmax(0,1fr); gap:6px; max-width:380px} .cpn__box label{font-size:15px; font-weight:600; color:var(--brown-800)}
 .cpn__row{display:flex; gap:8px} .cpn__row input{flex:1; width:100%; min-width:0; font:inherit; font-size:16px; text-transform:uppercase; color:var(--ink); padding:12px 15px; border-radius:var(--r-sm); border:1.5px solid var(--line); background:#fff}
 .cpn__row input:focus{outline:none; border-color:var(--amber-500); box-shadow:0 0 0 3px rgba(199,120,47,.16)} .cpn__row input[aria-invalid="true"]{border-color:#a3260f}
