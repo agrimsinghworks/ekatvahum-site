@@ -415,8 +415,8 @@
     const C = window.EKAT || {}, K = C.consult || {}, R = C.reset || {}, H = C.hw || {};
     const $ = (q, r = document) => r.querySelector(q), $$ = (q, r = document) => [...r.querySelectorAll(q)];
     const plan = {
-      reset: { name: "Lifestyle Reset", price: R.price, pay: R.payUrl, wait: !!R.waitlist },
-      hw: { name: "Integrative Home Workouts", price: H.price, pay: H.payUrl, wait: !!H.waitlist },
+      reset: { name: "Lifestyle Reset", price: R.price, pay: R.payUrl, wait: !!R.waitlist, coupon: R.coupon },
+      hw: { name: "Integrative Home Workouts", price: H.price, pay: H.payUrl, wait: !!H.waitlist, coupon: H.coupon },
       consult: { name: "Clarity Session", price: K.price, pay: K.payUrl, wait: !!K.waitlist },
       unsure: { name: "Not sure yet" },
       team: { name: "A session for my team" },
@@ -425,12 +425,20 @@
 
     const x = '<button class="sheet__close" type="button" data-close aria-label="Close"><svg aria-hidden="true"><use href="#i-x"/></svg></button>';
     const arrow = '<span class="btn__icon" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span>';
+    const coupon = (id) => `<div class="cpn" data-cpn="${id}" hidden>
+    <button class="textlink" type="button" data-c-open aria-expanded="false" aria-controls="${id}-box">Have a coupon code?</button>
+    <div class="cpn__box" id="${id}-box" hidden><label for="${id}-in">Coupon code</label>
+      <div class="cpn__row"><input id="${id}-in" type="text" maxlength="30" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go" aria-describedby="${id}-err"><button class="cpn__btn" type="button" data-c-apply>Apply</button></div>
+      <p class="err" id="${id}-err" role="alert"></p></div>
+    <p class="cpn__ok" data-c-ok tabindex="-1" hidden><span></span> <button class="textlink" type="button" data-c-remove>Remove</button></p>
+  </div>`;
     const opts = (a) => a.map((t) => `<option>${t}</option>`).join("");
     document.body.insertAdjacentHTML("beforeend", `
 <dialog class="sheet" id="before-you-pay" aria-labelledby="pay-title"><div class="sheet__inner">${x}
   <p class="pcard__kicker" data-p-name></p>
   <h2 class="sheet__title" id="pay-title">Before you pay</h2>
   <dl class="terms" data-p-terms></dl>
+  ${coupon("cp-pay")}
   <p class="sheet__small">This is wellbeing coaching. It doesn't replace a doctor, a psychologist or emergency care. If you have a medical condition, new pain, or you're pregnant, ask me first.</p>
   <div class="terms__go"><a class="btn btn--pay" data-p-go target="_blank" rel="noopener"><span data-p-label></span> ${arrow}</a>
   <button class="textlink" type="button" data-p-ask>Ask me a question first</button></div>
@@ -440,6 +448,7 @@
     <p class="pcard__kicker" data-e-kicker></p>
     <h2 class="sheet__title" id="enq-title" data-e-title tabindex="-1"></h2>
     <p class="sheet__lead" data-e-lead></p>
+    ${coupon("cp-enq")}
     <form class="enrol" data-e-form novalidate>
       <div class="fld"><label for="e-name">Your name</label><input id="e-name" name="name" autocomplete="name" required maxlength="80" aria-describedby="e-name-err"><p class="err" id="e-name-err"></p></div>
       <div class="fld" data-e-team><label for="e-org">Company</label><input id="e-org" name="company" autocomplete="organization" maxlength="100" aria-describedby="e-org-err"><p class="err" id="e-org-err"></p></div>
@@ -473,10 +482,53 @@
       d.addEventListener("click", (e) => { if (e.target === d || e.target.closest("[data-close]")) d.close(); });
     });
 
+    /* Coupon codes. The code's fingerprint is checked against enrol-config.js, and the first part of
+       the fingerprint is the address of the discounted Razorpay page, so neither is readable in this site's code. */
+    const used = {}, cpPay = $('[data-cpn="cp-pay"]'), cpEnq = $('[data-cpn="cp-enq"]');
+    const print = async (k, code) => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`ekatvahum:${k}:${code}`)))].map((n) => n.toString(16).padStart(2, "0")).join("");
+    const setCpn = (box, k) => {
+      const c = used[k], show = !!(plan[k] && plan[k].coupon);
+      box.hidden = !show; box.dataset.k = k;
+      $("[data-c-open]", box).hidden = !!c; $("[data-c-open]", box).setAttribute("aria-expanded", "false");
+      $(".cpn__box", box).hidden = true; $("input", box).value = ""; cpnErr(box, "");
+      $("[data-c-ok]", box).hidden = !c;
+      if (c) $("[data-c-ok] span", box).textContent = `${c.code} applied. You save ${c.off}.`;
+    };
+    const cpnErr = (box, msg) => { $(".err", box).textContent = msg; $("input", box).setAttribute("aria-invalid", String(!!msg)); };
+    const tryCode = async (box) => {
+      const k = box.dataset.k, code = $("input", box).value.toUpperCase().replace(/\s+/g, ""), fail = (m) => { cpnErr(box, m); $("input", box).focus(); };
+      if (!code) return fail("Please type your code.");
+      let hit = null, h = "";
+      try {
+        for (const n of ["reset", "hw", "consult"]) {
+          if (!plan[n].coupon) continue;
+          const t = await print(n, code);
+          if (t.endsWith(plan[n].coupon.check)) { hit = n; h = t; break; }
+        }
+      } catch (e) { return fail("I couldn't check the code in this browser. Message me on WhatsApp and I'll send you the right link."); }
+      if (box.dataset.k !== k || !box.closest("dialog").open) return;
+      if (!hit) return fail("This code doesn't work. Check the spelling, or ask me for a new one.");
+      if (hit !== k) return fail(`This code is for ${plan[hit].name}.`);
+      used[k] = { code, price: plan[k].coupon.price, off: plan[k].coupon.off, pay: `https://rzp.io/rzp/ekatvahum-${h.slice(0, 12)}` };
+      track("CouponApplied", k);
+      box === cpEnq ? openPay(k) : fillPay(k);
+      $("[data-c-ok]", cpPay).focus({ preventScroll: true });
+    };
+    [cpPay, cpEnq].forEach((box) => {
+      $("[data-c-open]", box).addEventListener("click", (e) => { const b = $(".cpn__box", box); b.hidden = !b.hidden; e.currentTarget.setAttribute("aria-expanded", String(!b.hidden)); if (!b.hidden) $("input", box).focus(); });
+      $("[data-c-apply]", box).addEventListener("click", () => tryCode(box));
+      $("input", box).addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); tryCode(box); } });
+      $("input", box).addEventListener("input", () => cpnErr(box, ""));
+      $("[data-c-remove]", box).addEventListener("click", () => {
+        const k = box.dataset.k; delete used[k];
+        if (plan[k].wait) openEnq(k); else { fillPay(k); $("[data-c-open]", box).focus(); }
+      });
+    });
+
     /* Before you pay */
     let payKey = null;
-    const openPay = (k) => {
-      const p = plan[k]; payKey = k;
+    const fillPay = (k) => {
+      const p = plan[k], c = used[k]; payKey = k;
       $("[data-p-name]", payDlg).textContent = p.name;
       const when = {
         reset: `${slot.date}.${slot.full ? ` ${slot.was} is full, so this pays for the next group.` : ""} If the last place goes just before you pay, yours is kept for the next month, or you can have your money back.`,
@@ -488,16 +540,17 @@
         hw: "40 live classes over 8 weeks in a group of up to 5, and 1 one-to-one movement check with a sports physio.",
         consult: "One video call with me, 45 to 55 minutes.",
       }[k];
-      const rows = [["You get", get], [k === "consult" ? "When" : "You start on", when], ["Price", `${p.price}, one payment`], ["If you cancel", ""]];
+      const rows = [["You get", get], [k === "consult" ? "When" : "You start on", when], ["Price", c ? `${c.price}, one payment. The full price is ${p.price}, and your code takes off ${c.off}.` : `${p.price}, one payment`], ["If you cancel", ""]];
       $("[data-p-terms]", payDlg).replaceChildren(...rows.flatMap(([t, v]) => {
         const a = document.createElement("dt"), b = document.createElement("dd"); a.textContent = t; b.textContent = v;
         if (t === "If you cancel") b.innerHTML = 'Full refund up to 48 hours before you start. After that, no refund. <a href="refunds.html">Read the refund terms</a>';
         return [a, b];
       }));
-      $("[data-p-label]", payDlg).textContent = `Pay ${p.price} on Razorpay`;
-      $("[data-p-go]", payDlg).href = p.pay;
-      swap(payDlg); track("BeforeYouPay", k);
+      $("[data-p-label]", payDlg).textContent = `Pay ${c ? c.price : p.price} on Razorpay`;
+      $("[data-p-go]", payDlg).href = c ? c.pay : p.pay;
+      setCpn(cpPay, k);
     };
+    const openPay = (k) => { fillPay(k); swap(payDlg); track("BeforeYouPay", k); };
     $("[data-p-go]", payDlg).addEventListener("click", () => track("InitiateCheckout", payKey));
     $("[data-p-ask]", payDlg).addEventListener("click", () => openEnq(payKey));
 
@@ -514,6 +567,7 @@
       $("[data-e-lead]", enq).textContent = team ? "Tell me who you are and what your people need. I'll reply with ideas and dates."
         : wait ? `The next group opens on ${slot.hw}. I'll message you when it does. There's nothing to pay now.`
         : "I'll tell you which programme fits, or if none of them do. There's nothing to pay now.";
+      setCpn(cpEnq, wait ? k : "");
       $("[data-e-submit]", enq).textContent = wait ? "Join on WhatsApp" : "Continue on WhatsApp";
       $("[data-e-note]", enq).innerHTML = `${team ? "" : "Please leave out medical details here. We can talk about those privately. "}This website doesn't save your answers. <a href="privacy.html">How I handle your details</a>`;
     };
@@ -573,7 +627,7 @@
     $$("[data-enquire]").forEach((b) => b.addEventListener("click", (e) => { e.preventDefault(); openEnq(b.dataset.enquire); }));
     $$("[data-pay]").forEach((a) => {
       const k = a.dataset.pay, p = plan[k]; if (!p) return;
-      a.addEventListener("click", (e) => { e.preventDefault(); track("SelectProgramme", k); p.wait || !p.pay ? openEnq(k) : openPay(k); });
+      a.addEventListener("click", (e) => { e.preventDefault(); track("SelectProgramme", k); (p.wait && !used[k]) || !p.pay ? openEnq(k) : openPay(k); });
     });
   })();
 

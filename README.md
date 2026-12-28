@@ -35,6 +35,7 @@ Nothing is tracked until `metaPixelId` is filled in. Every step also fires a bro
 | Opens the enquiry form | `EnquiryStart` | programme, team or unsure |
 | Sends it to WhatsApp | `Lead` | same |
 | Taps a WhatsApp link | `Contact` | none |
+| Uses a coupon code | `CouponApplied` | programme |
 | Lands on the thank-you page | `PaymentReturn` | none |
 
 The funnel to watch: ViewHome → SelectProgramme → BeforeYouPay → InitiateCheckout → PaymentReturn.

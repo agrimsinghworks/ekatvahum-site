@@ -37,6 +37,11 @@ window.EKAT = {
     start: "2027-01-01",             // the group you're filling now (year-month-day)
     places: 5,
     taken: 3,
+
+    // COUPON. The code itself isn't written here because this file is public.
+    // To stop it: change this to coupon: null, and deactivate the discounted page in Razorpay.
+    // If the full price changes, change the discounted page and these two amounts too.
+    coupon: { check: "fe96752a11bc9643", price: "₹17,100", off: "₹1,900" },
   },
 
   /* 3. INTEGRATIVE HOME WORKOUTS
@@ -47,6 +52,12 @@ window.EKAT = {
     payUrl: "https://rzp.io/rzp/ekatvahum-home-40",
     price: "₹18,000",
     waitlist: true,
+
+    // COUPON. The code itself isn't written here because this file is public.
+    // To stop it: change this to coupon: null, and deactivate the discounted page in Razorpay.
+    // If the full price changes, change the discounted page and these two amounts too.
+    // Someone with a valid code can pay straight away, even while the waitlist is on.
+    coupon: { check: "1098dd73eaa0587d", price: "₹16,800", off: "₹1,200" },
   },
 
   /* 4. CLARITY SESSION (one to one, 45 to 55 minutes)
