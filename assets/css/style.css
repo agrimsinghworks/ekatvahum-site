@@ -1736,8 +1736,8 @@ mark,.is-in mark,.is-on mark,.rv mark,.wcard mark{background-position:0 90%}
 .is-in .pt,.is-in .why__l li,.is-in .why__end{transition:opacity .7s} .is-in :is(.pt--m,.why__l li:nth-child(1)){transition-delay:.5s} .is-in :is(.pt--b,.why__l li:nth-child(2)){transition-delay:1.8s} .is-in :is(.pt--s,.why__l li:nth-child(3)){transition-delay:3s} .is-in .why__end{transition-delay:4.2s}
 @media (max-width:860px){ .why__g{grid-template-columns:minmax(0,1fr)} .why .h2{font-size:clamp(32px,9vw,44px)} .why__l li{grid-template-columns:70px 1fr} .why__l p{font-size:17px} }
 @media (prefers-reduced-motion:reduce){ .why *{transition:none!important} }
-.wcard--hl .wcard__badge{left:auto; right:14px} .wcard__img img[src*=portrait]{object-position:50% 0}
-@media (max-width:860px){ .why .pt::after{font-size:13px; line-height:28px; padding:0 10px; left:26px} .why .pt--s::after{right:26px} .why .pt::before{width:14px; height:14px} }
+.wcard--hl .wcard__badge{top:auto; bottom:14px} .wcard__img img[src*=portrait]{object-position:50% 0}
+@media (max-width:860px){ .why .pt::after{font-size:13px; line-height:28px; padding:0 10px; left:26px} .why .pt--s::after{left:auto; right:26px} .why .pt::before{width:14px; height:14px} }
 .nojs .reveal{opacity:1; transform:none}
 .rv--big{background:linear-gradient(165deg,var(--sun-300),var(--sun-400)); border:0; justify-content:center} .rv--big blockquote{font-size:clamp(25px,2.9vw,40px)!important; line-height:1.18!important; letter-spacing:-.03em} .rv--big mark{background:none; box-shadow:none; color:inherit} .rv--big .rv__tag{background:var(--brown-900); color:var(--cream-50)} .rv--big small{color:var(--brown-800)!important}
 .rv-row--3 .rv:not(.rv--big) blockquote{font-size:21px}
