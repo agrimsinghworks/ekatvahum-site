@@ -2,7 +2,9 @@
 
 A static website with no build step, hosted on GitHub Pages. Push to `main` and it updates in about a minute. `CNAME` holds the domain.
 
-- `index.html`: home page
+- `index.html`: home page, four sections: hero, the five-part figure, client stories, the two programmes
+- `results.html`: all client reviews and stories
+- `organisations.html`: sessions for companies
 - `programmes.html`: which programme fits, comparison table, the five parts, the steps, Clarity Session, who does what
 - `about.html`: Agrim's story and training
 - `privacy.html`, `refunds.html`: policies
@@ -28,7 +30,7 @@ Nothing is tracked until `metaPixelId` is filled in. Every step also fires a bro
 
 | Step | Event | Extra detail |
 |---|---|---|
-| Opens a page | `ViewHome`, `ViewProgrammes`, `ViewAbout` | none |
+| Opens a page | `ViewHome`, `ViewProgrammes`, `ViewAbout`, `ViewResults`, `ViewOrganisations` | none |
 | Picks a programme | `SelectProgramme` | reset, hw or consult |
 | Reads the terms | `BeforeYouPay` | programme |
 | Goes to Razorpay | `InitiateCheckout` | programme |

@@ -65,50 +65,38 @@
   }, { threshold: 0.6 });
   document.querySelectorAll("[data-count]").forEach((n) => countIO.observe(n));
 
-  /* ---------- BODY, MIND, SPIRIT: four scenes that play like stories ---------- */
-  const one = document.querySelector("[data-one]");
-  if (one) {
-    const sec = one.closest(".one"), svg = sec.querySelector(".st");
-    const tabs = [...one.querySelectorAll('[role="tab"]')], panes = [...one.querySelectorAll('[role="tabpanel"]')];
-    const scenes = [...svg.querySelectorAll("[data-sc]")], arcs = [...svg.querySelectorAll("[data-part]")];
-    const labels = [...svg.querySelectorAll(".rt")];
-    const time = sec.querySelector("[data-one-time]"), pauseBtn = one.querySelector("[data-one-pause]");
-    const covers = [[0], [0], [0], [0, 1, 2]], HOLD = 6500;
-    let cur = 0, auto = !reduce, seen = false, timer = 0;
-    const plan = () => {
-      clearTimeout(timer);
-      const run = auto && seen;
-      one.classList.toggle("is-auto", run);
-      if (reduce || !seen) svg.pauseAnimations(); else svg.unpauseAnimations();
-      if (run) timer = setTimeout(() => show((cur + 1) % tabs.length), HOLD);
-    };
-    const show = (i) => {
-      cur = i;
-      tabs.forEach((t, k) => { t.setAttribute("aria-selected", String(k === i)); t.tabIndex = k === i ? 0 : -1; });
-      panes.forEach((p, k) => p.classList.toggle("is-on", k === i));
-      scenes.forEach((s, k) => s.classList.toggle("is-on", k === i));
-      let c = 0;
-      arcs.forEach((arc, k) => {
-        const on = covers[i].includes(k);
-        arc.style.transitionDelay = on ? `${c++ * 0.12}s` : "0s";
-        arc.classList.toggle("is-on", on); labels[k].classList.toggle("is-on", on);
+  /* ---------- ONE PERSON, FIVE PARTS ----------
+     Plays once on arrival: the body draws in, the five parts connect, each lights up, then all five together. */
+  const sys = document.querySelector("[data-sys]");
+  if (sys) {
+    const KEYS = ["food", "strength", "yoga", "mind", "habits"];
+    const li = (k) => sys.querySelector(`.sys__li[data-k="${k}"]`), btn = (k) => li(k).querySelector("button");
+    const say = sys.querySelector("[data-sys-say]"), h = say.querySelector("h3"), p = say.querySelector("p"), rest = [h.textContent, p.textContent];
+    let timers = [];
+    const set = (k, open = true) => {
+      sys.dataset.on = k;
+      sys.querySelectorAll("[data-z]").forEach((n) => n.classList.toggle("is-on", n.dataset.z === k));
+      sys.querySelectorAll(".ln").forEach((n) => {
+        const on = n.dataset.a === k || n.dataset.b === k;
+        n.classList.remove("is-run"); n.classList.toggle("is-on", on);
+        if (on) { n.style.setProperty("--from", n.dataset.a === k ? 1 : -1); void n.getBoundingClientRect(); n.classList.add("is-run"); }
       });
-      time.textContent = tabs[i].dataset.time;
-      sec.classList.toggle("is-dawn", i === 3);
-      plan();
+      KEYS.forEach((o) => { const on = open && o === k; btn(o).setAttribute("aria-pressed", String(on)); li(o).classList.toggle("is-open", on); });
+      h.textContent = k === "all" ? rest[0] : btn(k).textContent; p.textContent = k === "all" ? rest[1] : li(k).querySelector("p").textContent;
+      say.classList.remove("is-new"); void say.offsetWidth; say.classList.add("is-new");
     };
-    const setAuto = (v) => { auto = v; pauseBtn.classList.toggle("is-paused", !v); pauseBtn.setAttribute("aria-label", v ? "Pause the animation" : "Play the animation"); plan(); };
-    tabs.forEach((t, i) => {
-      t.addEventListener("click", () => { setAuto(false); show(i); });
-      t.addEventListener("keydown", (e) => {
-        const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (!d) return;
-        const n = (i + d + tabs.length) % tabs.length; setAuto(false); show(n); tabs[n].focus();
-      });
-    });
-    pauseBtn.addEventListener("click", () => setAuto(!auto));
-    if (reduce) pauseBtn.hidden = true;
-    new IntersectionObserver((en) => { seen = en[0].isIntersecting; plan(); }, { threshold: 0.25 }).observe(svg);
-    show(0);
+    const stop = () => { timers.forEach(clearTimeout); timers = []; sys.classList.add("is-in", "is-set"); say.setAttribute("aria-live", "polite"); };
+    KEYS.forEach((k) => btn(k).addEventListener("click", () => { const again = btn(k).getAttribute("aria-pressed") === "true"; stop(); set(again ? "all" : k); }));
+    if (reduce) stop();
+    else new IntersectionObserver((en, o) => {
+      if (!en[0].isIntersecting) return;
+      o.disconnect(); if (sys.classList.contains("is-set")) return;
+      sys.classList.add("is-in");
+      const wide = matchMedia("(min-width:961px)").matches, each = wide ? 1900 : 1000, at = 3000;   // on a phone the list stays still while the figure plays
+      timers.push(setTimeout(() => sys.classList.add("is-set"), at));
+      KEYS.forEach((k, i) => timers.push(setTimeout(() => set(k, wide), at + i * each)));
+      timers.push(setTimeout(() => { set("all"); say.setAttribute("aria-live", "polite"); }, at + KEYS.length * each));
+    }, { threshold: 0.3 }).observe(sys.querySelector(".sys__stage"));
   }
 
   /* ---------- STATS: flip tiles with a little tilt ---------- */
@@ -173,12 +161,12 @@
     d.querySelectorAll("[data-close]").forEach((c) => c.addEventListener("click", () => d.close()));
   });
   if (/^#(lifestyle-reset|home-workouts)$/.test(location.hash)) {
-    document.getElementById("programmes")?.scrollIntoView();
+    (document.getElementById("programmes") || document.getElementById("compare"))?.scrollIntoView();
     openSheet(location.hash.slice(1));
   }
 
   /* ---------- TABS (question groups). Without JS every group simply shows ---------- */
-  document.querySelectorAll('[role="tablist"]:not(.one__tabs)').forEach((list) => {
+  document.querySelectorAll('[role="tablist"]').forEach((list) => {
     list.hidden = false;
     const tabs = [...list.querySelectorAll('[role="tab"]')];
     const select = (i, focus) => {
@@ -569,7 +557,7 @@
       $$("[data-e-team]", form).forEach((n) => (n.hidden = !team));
       $$("[data-e-solo]", form).forEach((n) => (n.hidden = team));
       $("[data-e-batch]", form).hidden = k !== "hw";
-      $("[data-e-kicker]", enq).textContent = team ? "For companies" : wait ? plan[k].name : "Ask me first";
+      $("[data-e-kicker]", enq).textContent = team ? "For organisations" : wait ? plan[k].name : "Ask me first";
       $("[data-e-title]", enq).textContent = team ? "Plan a session for your team" : wait ? "Join the waitlist" : "Tell me what you need";
       $("[data-e-lead]", enq).textContent = team ? "Tell me who you are and what your people need. I'll reply with ideas and dates."
         : wait ? `The next group opens on ${slot.hw}. I'll message you when it does. There's nothing to pay now.`
