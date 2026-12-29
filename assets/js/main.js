@@ -65,6 +65,27 @@
   }, { threshold: 0.6 });
   document.querySelectorAll("[data-count]").forEach((n) => countIO.observe(n));
 
+  /* ---------- WHY INTEGRATE ----------
+     The photo dims, light moves to the mind, the body, the spirit, then the whole person. Plays once; a tap takes over. */
+  const why = document.querySelector("[data-why]");
+  if (why) {
+    const ORDER = ["mind", "body", "spirit"], btns = [...why.querySelectorAll("[data-w]")];
+    let timers = [];
+    const set = (k) => { why.dataset.on = k; btns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.w === k))); };
+    btns.forEach((b) => b.addEventListener("click", () => { timers.forEach(clearTimeout); why.classList.add("is-seen"); set(why.dataset.on === b.dataset.w ? "all" : b.dataset.w); }));
+    if (reduce) why.classList.add("is-seen");
+    else {
+      set("start");
+      new IntersectionObserver((en, o) => {
+        if (!en[0].isIntersecting) return;
+        o.disconnect(); if (why.classList.contains("is-seen")) return;
+        why.classList.add("is-seen");
+        ORDER.forEach((k, i) => timers.push(setTimeout(() => set(k), 700 + i * 3400)));
+        timers.push(setTimeout(() => set("all"), 700 + 3 * 3400));
+      }, { threshold: 0.45 }).observe(why.querySelector(".why__p"));
+    }
+  }
+
   /* ---------- STATS: flip tiles with a little tilt ---------- */
   const flips = [...document.querySelectorAll(".flip")];
   flips.forEach((f) => {
