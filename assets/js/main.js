@@ -71,9 +71,13 @@
   if (why) {
     const ORDER = ["mind", "body", "spirit"], btns = [...why.querySelectorAll("[data-w]")];
     let timers = [];
-    const set = (k) => { why.dataset.on = k; btns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.w === k))); };
-    btns.forEach((b) => b.addEventListener("click", () => { timers.forEach(clearTimeout); why.classList.add("is-seen"); set(why.dataset.on === b.dataset.w ? "all" : b.dataset.w); }));
-    if (reduce) why.classList.add("is-seen");
+    // Split into words so they can arrive one after another; the sentence still reads as one for screen readers
+    const split = (el) => { let w = 0; (function walk(n) { [...n.childNodes].forEach((c) => { if (c.nodeType === 3) { const f = document.createDocumentFragment(); c.data.split(/(\s+)/).forEach((t) => { if (!t.trim()) return f.append(t); const i = document.createElement("i"); i.textContent = t; i.style.setProperty("--w", w++); f.append(i); }); c.replaceWith(f); } else walk(c); }); })(el); };
+    if (!reduce) why.querySelectorAll(".why__l span, .why__end").forEach(split);
+    const showAll = () => { why.classList.add("is-done"); btns.forEach((b) => b.parentNode.classList.add("is-shown")); };
+    const set = (k) => { if (k === "all") showAll(); btns.forEach((b) => { if (b.dataset.w === k) b.parentNode.classList.add("is-shown"); }); why.dataset.on = k; btns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.w === k))); };
+    btns.forEach((b) => b.addEventListener("click", () => { timers.forEach(clearTimeout); why.classList.add("is-seen"); showAll(); set(why.dataset.on === b.dataset.w ? "all" : b.dataset.w); }));
+    if (reduce) { why.classList.add("is-seen"); showAll(); }
     else {
       set("start");
       new IntersectionObserver((en, o) => {
