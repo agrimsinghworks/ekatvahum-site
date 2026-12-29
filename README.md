@@ -2,7 +2,7 @@
 
 A static website with no build step, hosted on GitHub Pages. Push to `main` and it updates in about a minute. `CNAME` holds the domain.
 
-- `index.html`: home page, four sections: hero, the five-part figure, client stories, the two programmes
+- `index.html`: home page, hero, my transformation, client words and results, the two programmes, why integrate
 - `results.html`: all client reviews and stories
 - `organisations.html`: sessions for companies
 - `programmes.html`: which programme fits, comparison table, the five parts, the steps, Clarity Session, who does what

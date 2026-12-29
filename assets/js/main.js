@@ -65,40 +65,6 @@
   }, { threshold: 0.6 });
   document.querySelectorAll("[data-count]").forEach((n) => countIO.observe(n));
 
-  /* ---------- ONE PERSON, FIVE PARTS ----------
-     Plays once on arrival: the body draws in, the five parts connect, each lights up, then all five together. */
-  const sys = document.querySelector("[data-sys]");
-  if (sys) {
-    const KEYS = ["food", "strength", "yoga", "mind", "habits"];
-    const li = (k) => sys.querySelector(`.sys__li[data-k="${k}"]`), btn = (k) => li(k).querySelector("button");
-    const say = sys.querySelector("[data-sys-say]"), h = say.querySelector("h3"), p = say.querySelector("p"), rest = [h.textContent, p.textContent];
-    let timers = [];
-    const set = (k, open = true) => {
-      sys.dataset.on = k;
-      sys.querySelectorAll("[data-z]").forEach((n) => n.classList.toggle("is-on", n.dataset.z === k));
-      sys.querySelectorAll(".ln").forEach((n) => {
-        const on = n.dataset.a === k || n.dataset.b === k;
-        n.classList.remove("is-run"); n.classList.toggle("is-on", on);
-        if (on) { n.style.setProperty("--from", n.dataset.a === k ? 1 : -1); void n.getBoundingClientRect(); n.classList.add("is-run"); }
-      });
-      KEYS.forEach((o) => { const on = open && o === k; btn(o).setAttribute("aria-pressed", String(on)); li(o).classList.toggle("is-open", on); });
-      h.textContent = k === "all" ? rest[0] : btn(k).textContent; p.textContent = k === "all" ? rest[1] : li(k).querySelector("p").textContent;
-      say.classList.remove("is-new"); void say.offsetWidth; say.classList.add("is-new");
-    };
-    const stop = () => { timers.forEach(clearTimeout); timers = []; sys.classList.add("is-in", "is-set"); say.setAttribute("aria-live", "polite"); };
-    KEYS.forEach((k) => btn(k).addEventListener("click", () => { const again = btn(k).getAttribute("aria-pressed") === "true"; stop(); set(again ? "all" : k); }));
-    if (reduce) stop();
-    else new IntersectionObserver((en, o) => {
-      if (!en[0].isIntersecting) return;
-      o.disconnect(); if (sys.classList.contains("is-set")) return;
-      sys.classList.add("is-in");
-      const wide = matchMedia("(min-width:961px)").matches, each = wide ? 1900 : 1000, at = 3000;   // on a phone the list stays still while the figure plays
-      timers.push(setTimeout(() => sys.classList.add("is-set"), at));
-      KEYS.forEach((k, i) => timers.push(setTimeout(() => set(k, wide), at + i * each)));
-      timers.push(setTimeout(() => { set("all"); say.setAttribute("aria-live", "polite"); }, at + KEYS.length * each));
-    }, { threshold: 0.3 }).observe(sys.querySelector(".sys__stage"));
-  }
-
   /* ---------- STATS: flip tiles with a little tilt ---------- */
   const flips = [...document.querySelectorAll(".flip")];
   flips.forEach((f) => {
