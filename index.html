@@ -36,7 +36,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Caveat:wght@600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Caveat:wght@600&display=swap" rel="stylesheet"></noscript>
 <link rel="preload" as="image" href="assets/img/agrim-hero.webp" fetchpriority="high">
-<link rel="stylesheet" href="assets/css/style.css?v=20261229g">
+<link rel="stylesheet" href="assets/css/style.css?v=20261230c">
 
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://ekatvahum.com/#org","name":"Ekatvahum","url":"https://ekatvahum.com/","logo":"https://ekatvahum.com/assets/img/logo-mark.png","email":"agrimsinghworks@gmail.com","telephone":"+91-98213-77085","founder":{"@id":"https://ekatvahum.com/#agrim"},"areaServed":"Worldwide (online)","description":"Integrative wellbeing coaching that combines nutrition, strength training, yoga and psychology in one plan."},{"@type":"Person","@id":"https://ekatvahum.com/#agrim","name":"Agrim Singh","jobTitle":"Integrative wellbeing coach","worksFor":{"@id":"https://ekatvahum.com/#org"},"image":"https://ekatvahum.com/assets/img/agrim-portrait.jpg","knowsAbout":["Nutrition","Strength training","Yoga therapy","Psychology","Stress management","Sleep","Fat loss","Menopause fitness","Healthy ageing"]},{"@type":"WebSite","@id":"https://ekatvahum.com/#site","url":"https://ekatvahum.com/","name":"Ekatvahum","publisher":{"@id":"https://ekatvahum.com/#org"},"inLanguage":"en-IN"},{"@type":"Service","name":"Lifestyle Reset","provider":{"@id":"https://ekatvahum.com/#org"},"serviceType":"One-to-one integrative health coaching","description":"60 days of one-to-one online coaching: 10 video sessions of 45 minutes, 9 with Agrim Singh and 1 optional session with a sports physio, with food and workout plans reviewed every 30 days and a check-in every weekday.","url":"https://ekatvahum.com/programmes.html","offers":{"@type":"Offer","price":"19000","priceCurrency":"INR","url":"https://ekatvahum.com/programmes.html"}},{"@type":"Service","name":"Integrative Home Workouts","provider":{"@id":"https://ekatvahum.com/#org"},"serviceType":"Live online small-group training, yoga and stress management","description":"8 weeks, 5 live classes a week: strength, yoga for mobility and flexibility, and a day of breathwork and pranayama. A maximum of 5 people per batch, and a one-to-one check with a sports physio.","url":"https://ekatvahum.com/programmes.html","offers":{"@type":"Offer","price":"18000","priceCurrency":"INR","url":"https://ekatvahum.com/programmes.html"}},{"@type":"Service","name":"Clarity Session","provider":{"@id":"https://ekatvahum.com/#org"},"serviceType":"One-to-one wellbeing coaching call","description":"One video call with Agrim Singh, 45 to 55 minutes. Wellbeing coaching, not therapy or medical care.","url":"https://ekatvahum.com/programmes.html#clarity","offers":{"@type":"Offer","price":"1500","priceCurrency":"INR"}}]}</script>
 </head>
@@ -68,13 +68,13 @@
 </svg>
 
 <div class="announce">
-  <p><b>Lifestyle Reset</b> · <span data-slot-bar>5 people a month, starting on the 1st</span> <a href="#programmes">See how it works <span aria-hidden="true">»</span></a></p>
+  <p><b>Lifestyle Reset</b> · A plan that starts with you <a href="#lifestyle-reset" data-open="lifestyle-reset">See how it works <span aria-hidden="true">»</span></a></p>
 </div>
 
 <div class="frame">
 <header class="nav" id="top">
   <nav class="nav__links" aria-label="Primary">
-    <a href="#why">Approach</a>
+    <a href="approach.html">Approach</a>
     <a href="results.html">Results</a>
     <a href="programmes.html">Programmes</a>
     <a href="about.html">About</a>
@@ -90,7 +90,7 @@
   </div>
 </header>
 <nav class="mobile-menu" id="mobile-menu" aria-label="Menu" hidden>
-    <a href="#why">Approach</a>
+    <a href="approach.html">Approach</a>
     <a href="results.html">Results</a>
     <a href="programmes.html">Programmes</a>
     <a href="about.html">About</a>
@@ -160,26 +160,14 @@
   </div>
 </section>
 
-<!-- RESULTS: real reviews and transformations (watermarked) -->
-<section class="results section" id="results">
+<!-- CLIENT TRANSFORMATIONS (watermarked), then their testimonials -->
+<section class="results section" id="results" aria-labelledby="res-title">
   <div class="wrap">
-    <div class="results__top">
+    <div class="tf-head tf-head--big tf-head--first">
       <div>
-        <p class="tag reveal"><span class="tag__dot"></span>What clients wrote</p>
-        <h2 class="h2 reveal">They had <mark>jobs, kids and night shifts</mark> too.</h2>
-        <p class="hero__proof res__proof reveal"><span class="hero__stars" aria-hidden="true">★★★★★</span> <b>5.0</b> from <button class="hero__rev" type="button" data-reviews>115 reviews</button> <i></i> <b>1,048</b> people coached</p>
+        <h2 class="h2 reveal" id="res-title">Client <mark>transformations</mark></h2>
+        <p class="lead reveal">They had jobs, kids and night shifts too. Tap a photo to read their story.</p>
       </div>
-    </div>
-
-    <div class="rv-row rv-row--3" tabindex="0" aria-label="Client reviews">
-      <article class="rv rv--big"><span class="rv__tag">Wanted to quit</span><blockquote>“There were so many times I wanted to quit, <mark>but Agrim was always there,</mark> pushing me, motivating me, and reminding me of my “why.””</blockquote><p class="rv__foot"><span class="rv__av" aria-hidden="true">A</span><span><b>Ashutosh Kumar</b><small>68 → 60.5 kg in 40 weeks</small></span></p></article>
-      <article class="rv"><span class="rv__tag">US shifts, long hours</span><blockquote>“He took the time to understand my complex situation, <mark>including my sedentary long hours workdays and challenging US shifts.</mark>”</blockquote><p class="rv__foot"><span class="rv__av" aria-hidden="true">P</span><span><b>Prabhat Sharma</b><small>★★★★★</small></span></p></article>
-      <article class="rv"><span class="rv__tag">Got stronger</span><blockquote>“When we started, I couldn’t do a single pull-up. <mark>Now I can do two and a half.</mark>”</blockquote><p class="rv__foot"><span class="rv__av" aria-hidden="true">P</span><span><b>Priyanka K Naithani</b><small>★★★★★</small></span></p></article>
-    </div>
-    <div class="rv-foot"><button class="rv-all" type="button" data-reviews>Read their original words <span aria-hidden="true">→</span></button></div>
-
-    <div class="tf-head tf-head--big">
-      <h2 class="h2 reveal">How they <mark>changed.</mark></h2>
       <a class="rv-all" href="results.html">See all their stories <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -189,9 +177,22 @@
         <figure class="tf" data-g=""><button class="tf__open protect" type="button" data-story="rachana" aria-label="Read Rachana's story"><img src="assets/img/proof/k-rachana.webp" alt="Rachana, before and after: 80+ to 68 kg in 8 months" width="760" height="760" loading="lazy" draggable="false"><span class="shield" aria-hidden="true"></span><span class="tf__read">Read Rachana's story</span></button><figcaption><span>Rachana</span></figcaption></figure>
         <figure class="tf" data-g="food strong"><button class="tf__open protect" type="button" data-story="kasturi" aria-label="Read Kasturi's story"><img src="assets/img/proof/k-kasturi.webp" alt="Kasturi, before and after: 75 to 61 kg in 24 weeks" width="760" height="760" loading="lazy" draggable="false"><span class="shield" aria-hidden="true"></span><span class="tf__read">Read Kasturi's story</span></button><figcaption><span>Kasturi</span></figcaption></figure>
   </div>
+  <p class="results__note">Shared with each client's permission. Results vary from person to person.</p>
 </section>
 
-<p class="results__note">Shared with each client's permission. Results vary from person to person.</p>
+<section class="tm section" id="testimonials" aria-labelledby="tm-title">
+  <div class="wrap">
+    <h2 class="h2 tm__h reveal" id="tm-title"><mark>Testimonials</mark></h2>
+    <p class="hero__proof res__proof reveal"><span class="hero__stars" aria-hidden="true">★★★★★</span> <b>5.0</b> from <button class="hero__rev" type="button" data-reviews>115 reviews</button> <i></i> <b>1,048</b> people coached</p>
+    <div class="rv-row rv-row--3" tabindex="0" aria-label="Client reviews">
+      <article class="rv rv--big"><span class="rv__tag">Wanted to quit</span><blockquote>“There were so many times I wanted to quit, <mark>but Agrim was always there,</mark> pushing me, motivating me, and reminding me of my “why.””</blockquote><p class="rv__foot"><span class="rv__av" aria-hidden="true">A</span><span><b>Ashutosh Kumar</b><small>68 → 60.5 kg in 40 weeks</small></span></p></article>
+      <article class="rv"><span class="rv__tag">US shifts, long hours</span><blockquote>“He took the time to understand my complex situation, <mark>including my sedentary long hours workdays and challenging US shifts.</mark>”</blockquote><p class="rv__foot"><span class="rv__av" aria-hidden="true">P</span><span><b>Prabhat Sharma</b><small>★★★★★</small></span></p></article>
+      <article class="rv"><span class="rv__tag">Got stronger</span><blockquote>“When we started, I couldn’t do a single pull-up. <mark>Now I can do two and a half.</mark>”</blockquote><p class="rv__foot"><span class="rv__av" aria-hidden="true">P</span><span><b>Priyanka K Naithani</b><small>★★★★★</small></span></p></article>
+    </div>
+    <div class="rv-foot"><button class="rv-all" type="button" data-reviews>Read their original words <span aria-hidden="true">→</span></button></div>
+
+  </div>
+</section>
 
 <dialog class="sheet" id="reviews" aria-labelledby="rv-title">
   <div class="sheet__inner">
@@ -233,46 +234,45 @@
     <div class="work-grid work-grid--two">
       <!-- 1 · Lifestyle Reset -->
       <article class="wcard wcard--hl reveal" data-card="reset">
-        <div class="wcard__img"><img src="assets/img/yoga-river.webp" alt="Agrim holding a side-angle yoga pose beside a river, one arm reaching up" width="800" height="827" loading="lazy"><span class="wcard__badge" data-slot-badge>One to one</span></div>
+        <a class="wcard__img" href="#lifestyle-reset" data-open="lifestyle-reset" aria-label="See how the Lifestyle Reset works"><img src="assets/img/yoga-river.webp" alt="Agrim holding a side-angle yoga pose beside a river, one arm reaching up" width="800" height="827" loading="lazy"><span class="wcard__badge">One to one</span></a>
         <div class="wcard__body">
-          <p class="wcard__kicker">60 days · food, training and stress</p>
+          <p class="wcard__kicker">60 days · 10 sessions of 45 min</p>
           <h3>Lifestyle Reset</h3>
-          <p class="wcard__pick"><b>Choose this if</b> work runs your day, and you want to look good, think clearly and have <mark>someone in your corner.</mark></p>
+          <p class="wcard__pick">You've had a good diet and a good workout plan, and you still couldn't stick to them. <mark>The plan never understood you.</mark></p>
           <ul class="wcard__facts">
-            <li><svg><use href="#i-live"/></svg><span><b>10 personal sessions, 45 minutes each,</b> on your relationship with food, your workout form, stress and your nervous system</span></li>
-            <li><svg><use href="#i-physio"/></svg><span><b><mark>A sports physio session</mark></b> is one of the ten, before your plan is made. <b>Don't need it? Untick it when you pay</b> and it's <span data-price-bare>₹17,999</span></span></li>
-            <li><svg><use href="#i-food"/></svg><span><b>Your own diet and workout plans,</b> reviewed every 30 days</span></li>
-            <li><svg><use href="#i-chat"/></svg><span><b>Coach support every weekday.</b> An accountability partner <mark>who walks with you</mark></span></li>
+            <li><svg><use href="#i-chat"/></svg><span><b>First, we understand you.</b> How you think, how you eat, what has worked for you and what hasn't</span></li>
+            <li><svg><use href="#i-physio"/></svg><span><b>Then, your body.</b> A sports physio checks where it hurts and how you move. <b>Don't need it? Untick it when you pay</b> and it's <span data-price-bare>₹17,999</span></span></li>
+            <li><svg><use href="#i-check"/></svg><span><b>Then we make your plan, and work on it together.</b> Food, strength, flexibility and stress</span></li>
+            <li><svg><use href="#i-people"/></svg><span><b>You're not alone in it.</b> I check in with you <mark>every weekday</mark></span></li>
           </ul>
           <div class="wcard__buy">
             <p class="wcard__price"><b data-price="reset">₹19,000</b><span>for 60 days</span></p>
             <a class="btn btn--pay" href="#programmes" data-pay="reset"><span data-pay-label>Start my Reset</span> <span class="btn__icon" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></a>
           </div>
-          <div class="wcard__when slot"><span class="slot__d" data-slot-dots aria-hidden="true"></span><span><b data-slot-line>New groups start on the 1st.</b> I look after each person myself, so I stop at 5 a month.</span></div>
-          <a class="wcard__more" href="#lifestyle-reset" data-open="lifestyle-reset">See your 60 days, session by session <span aria-hidden="true">→</span></a>
+          <a class="wcard__more" href="#lifestyle-reset" data-open="lifestyle-reset">See how it works <span aria-hidden="true">→</span></a>
         </div>
       </article>
 
       <!-- 2 · Home Workouts -->
       <article class="wcard reveal" data-card="hw">
-        <div class="wcard__img"><img src="assets/img/agrim-strength.webp" alt="Agrim Singh during a strength workout" width="760" height="992" loading="lazy" decoding="async"><span class="wcard__badge">Open now</span></div>
+        <a class="wcard__img" href="#home-workouts" data-open="home-workouts" aria-label="See how Integrative Home Workouts work"><img src="assets/img/agrim-strength.webp" alt="Agrim Singh during a strength workout" width="760" height="992" loading="lazy" decoding="async"><span class="wcard__badge">Open now</span></a>
         <div class="wcard__body">
           <p class="wcard__kicker">8 weeks · live classes · 5 people</p>
           <h3>Integrative Home Workouts</h3>
-          <p class="wcard__pick"><b>Choose this if</b> you want to train from home, and you show up when <mark>someone is waiting for you.</mark></p>
+          <p class="wcard__pick">You start working out at home, alone. A busy week comes, you skip a few days, and it stops. <mark>Nobody noticed.</mark></p>
           <ul class="wcard__facts">
-            <li><svg><use href="#i-physio"/></svg><span><b><mark>1 check with a sports physio,</mark></b> so we know your body and your pain first</span></li>
-            <li><svg><use href="#i-train"/></svg><span><b>2 strength classes a week,</b> to build muscle</span></li>
-            <li><svg><use href="#i-yoga"/></svg><span><b>2 yoga classes a week,</b> for mobility, taught by a trained yoga therapist</span></li>
-            <li><svg><use href="#i-wave"/></svg><span><b>1 class of relaxation breathing,</b> pranayama and meditation</span></li>
-            <li><svg><use href="#i-people"/></svg><span><b><mark>A team of 5.</mark></b> Two batches a day, and you pick yours</span></li>
+            <li><svg><use href="#i-physio"/></svg><span><b>Know your body first.</b> 1 check with a sports physio, so we train around your pain</span></li>
+            <li><svg><use href="#i-train"/></svg><span><b>Get stronger.</b> 2 strength classes a week, to build muscle</span></li>
+            <li><svg><use href="#i-yoga"/></svg><span><b>Stop feeling stiff.</b> 2 yoga classes a week, so you move with ease</span></li>
+            <li><svg><use href="#i-wave"/></svg><span><b>Switch off.</b> 1 class a week of slow breathing, pranayama and meditation</span></li>
+            <li><svg><use href="#i-people"/></svg><span><b>Keep showing up.</b> You train live in <mark>a team of 5</mark> who notice when you're missing</span></li>
           </ul>
           <div class="wcard__buy">
             <p class="wcard__price"><b data-price="hw">₹18,000</b><span>for 40 live classes, ₹450 each</span></p>
             <a class="btn btn--pay" href="#programmes" data-pay="hw"><span data-pay-label>Join Home Workouts</span> <span class="btn__icon" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></a>
           </div>
           <p class="wcard__when"><svg aria-hidden="true"><use href="#i-cal"/></svg><span><b>Open now. We start on <span data-hw-date>the 1st</span>.</b> Two batches a day, 5 people in each.</span></p>
-          <a class="wcard__more" href="#home-workouts" data-open="home-workouts">See your week, class by class <span aria-hidden="true">→</span></a>
+          <a class="wcard__more" href="#home-workouts" data-open="home-workouts">See how it works <span aria-hidden="true">→</span></a>
         </div>
       </article>
     </div>
@@ -318,7 +318,7 @@
   </div>
   <div class="wrap footer__base">
     <p>© <span data-year></span> Ekatvahum · Integrative wellbeing coaching, online.</p>
-    <p class="footer__care">Ekatvahum is wellbeing coaching. It supports, and does not replace, medical care or therapy. <a href="programmes.html#care">Who does what</a></p>
+    <p class="footer__care">Ekatvahum is wellbeing coaching. It supports, and does not replace, medical care or therapy. <a href="approach.html#care">Who does what</a></p>
     <p class="footer__legal"><a href="privacy.html">Privacy</a><a href="refunds.html">Refunds</a></p>
   </div>
 </footer>
@@ -328,20 +328,37 @@
 <dialog class="sheet sheet--dark" id="lifestyle-reset" aria-labelledby="lr-title">
   <div class="sheet__inner">
     <button class="sheet__close" type="button" data-close aria-label="Close"><svg><use href="#i-x"/></svg></button>
-    <p class="pcard__kicker">One to one · 60 days</p>
-    <h2 class="sheet__title" id="lr-title">Your 60 days with me</h2>
-    <p class="sheet__lead">10 one-to-one sessions, 45 minutes each. The physio session is your choice.</p>
+    <p class="pcard__kicker">Lifestyle Reset · one to one · 60 days</p>
+    <h2 class="sheet__title" id="lr-title">You had a good plan. Why didn't it last?</h2>
+    <p class="sheet__lead">Because nobody asked about you. A good diet and a good workout still fail if they don't fit how you think, eat and live. So we start there.</p>
+    <img class="sheet__pic sheet__pic--bal" src="assets/img/agrim-balance.webp" alt="Agrim balancing on one leg by the river, arms and back leg stretched out" width="960" height="720" loading="lazy" decoding="async">
 
+    <p class="four__h">Your 10 sessions</p>
     <ol class="d60" data-d60>
-      <li class="d60__s " style="--i:0"><span class="d60__d">Day 1</span><span class="d60__o" aria-hidden="true"></span><div><b>We talk</b><p>You and I agree on one goal.</p></div></li>
-      <li class="d60__s " style="--i:1"><span class="d60__d">Week 1</span><span class="d60__o" aria-hidden="true"></span><div><b>A sports physio checks you</b><p>Then I make your food and workout plans.</p></div></li>
-      <li class="d60__s d60__s--long" style="--i:2"><span class="d60__d">Weeks 2–8</span><span class="d60__o" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><div><b>7 sessions, one a week</b><p>On food, workout form, stress or your nervous system. On day 30, we review your plans.</p></div></li>
-      <li class="d60__s d60__s--end" style="--i:3"><span class="d60__d">Day 60</span><span class="d60__o" aria-hidden="true"></span><div><b>We look back, and ahead</b><p>You leave with a plan you can run yourself.</p></div></li>
+      <li class="d60__s" style="--i:0"><span class="d60__d">Session 1</span><span class="d60__o" aria-hidden="true"></span><div><b>We understand you</b><p>One call about your whole life. How you think, how you eat, what has worked for you and what hasn't.</p></div></li>
+      <li class="d60__s" style="--i:1"><span class="d60__d">Session 2</span><span class="d60__o" aria-hidden="true"></span><div><b>We understand your body</b><p>A sports physio checks where it hurts, how you move, and the habits your body has picked up. Then I make your plan.</p></div></li>
+      <li class="d60__s d60__s--long" style="--i:2"><span class="d60__d">Sessions 3–10</span><span class="d60__o" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><div><b>We work on it together</b><p>One a week, on the four things below. On day 30 we change whatever isn't working.</p></div></li>
+      <li class="d60__s d60__s--end" style="--i:3"><span class="d60__d">Day 60</span><span class="d60__o" aria-hidden="true"></span><div><b>The plan is yours</b><p>You know what works for you, and you can run it yourself.</p></div></li>
     </ol>
-    <p class="d60__chk"><svg aria-hidden="true"><use href="#i-chat"/></svg><span><b>Every weekday in between,</b> I check in with you on WhatsApp.</span></p>
+    <p class="d60__chk"><svg aria-hidden="true"><use href="#i-chat"/></svg><span><b>You're not doing it alone.</b> I check in with you every weekday on WhatsApp.</span></p>
+
+    <p class="four__h">What you'll work on</p>
+    <ul class="w4">
+      <li><svg><use href="#i-food"/></svg><b>Food</b><span>Eat well in your own kitchen, without guilt.</span></li>
+      <li><svg><use href="#i-train"/></svg><b>Strength</b><span>Build muscle, with someone correcting your form.</span></li>
+      <li><svg><use href="#i-yoga"/></svg><b>Flexibility</b><span>Bend, turn and lift with ease. Muscle alone won't give you that, and you need it more as you get older.</span></li>
+      <li><svg><use href="#i-mind"/></svg><b>Stress</b><span>Yoga to calm your body, and small habit changes from psychology. So you do well at work too, not only in the gym.</span></li>
+    </ul>
+
+    <p class="four__h">It has three levels</p>
+    <ol class="lv">
+      <li class="is-on"><b>Level 1</b><span>2 months</span><small>You start here</small></li>
+      <li><b>Level 2</b><span>4 months</span><small>After Level 1</small></li>
+      <li><b>Level 3</b><span>6 months</span><small>After Level 2</small></li>
+    </ol>
 
     <div class="lvl__buy lvl__buy--dark">
-      <p class="price__meta"><b>Starts on <span data-slot-date>the 1st</span>.</b> After you pay, you get a link to my app to take your assessment. I message you within 24 hours to plan your start.</p>
+      <p class="price__meta"><b>You're joining Level 1. It starts on <span data-slot-date>the 1st</span>.</b> Don't need the physio? Untick it when you pay. You then get 9 sessions for <span data-price-bare>₹17,999</span>. I message you within 24 hours.</p>
       <a class="btn btn--pay" href="#programmes" data-pay="reset"><span data-pay-label>Start my Reset</span> · <span data-price="reset">₹19,000</span></a>
     </div>
   </div>
@@ -352,7 +369,7 @@
     <button class="sheet__close" type="button" data-close aria-label="Close"><svg><use href="#i-x"/></svg></button>
     <p class="pcard__kicker">Small group · live</p>
     <h2 class="sheet__title" id="hw-title">Integrative Home Workouts</h2>
-    <p class="sheet__lead">You train live, from home, with four other people. Some days build muscle, some days loosen you up, and one day is only for breathing.</p>
+    <p class="sheet__lead">Training alone at home, it's easy to skip a day, and then a week. Here you train live with four other people who notice when you're missing.</p>
     <img class="sheet__pic" src="assets/img/yoga-crow.jpg" alt="Agrim balancing on his hands in crow pose on the sand" width="720" height="440" loading="lazy" decoding="async">
 
     <ul class="perks">
@@ -360,6 +377,13 @@
       <li><svg><use href="#i-people"/></svg><b>Max 5</b><span>A small group that shows up for each other</span></li>
       <li><svg><use href="#i-physio"/></svg><b>Personal</b><span>1 one-to-one movement check with a sports physio</span></li>
       <li><svg><use href="#i-rupee"/></svg><b data-price="hw">₹18,000</b><span>For all 8 weeks. That's ₹450 a class</span></li>
+    </ul>
+
+    <p class="four__h">What each class does for you</p>
+    <ul class="why3">
+      <li><b>Strength</b><span>2 classes a week. You build muscle, so stairs, bags and long days feel easier.</span></li>
+      <li><b>Yoga</b><span>2 classes a week. You sit all day and get stiff. This gives your hips, back and shoulders their movement back.</span></li>
+      <li><b>Breathing</b><span>1 class a week. You learn to slow down and relax, so a bad day doesn't stay with you all night.</span></li>
     </ul>
 
     <p class="four__h">Your week</p>
@@ -375,14 +399,6 @@
     <p class="when"><svg aria-hidden="true"><use href="#i-cal"/></svg><span><b>Open now. We start on <span data-hw-date>the 1st</span>.</b> There are two batches a day. You pick yours when you pay.</span></p>
     <p class="sheet__small">Yoga days work on mobility and flexibility. Saturday is an introduction to relaxation breathing, pranayama and meditation.</p>
 
-    <p class="four__h tl__h">Why train this way</p>
-    <ul class="why3">
-      <li><b>Strength</b><span>Builds muscle and burns fat, so you look and feel stronger.</span></li>
-      <li><b>Yoga</b><span>Gives your hips, back and shoulders their movement back, so you train without feeling stiff.</span></li>
-      <li><b>Breathwork</b><span>Slow breathing and pranayama, so you know how to calm yourself down on a bad day.</span></li>
-    </ul>
-    <p class="sheet__small">Most people only get the first one. If you're already stressed, hard training with no rest is how you end up quitting in week three.</p>
-
     <div class="lvl__buy lvl__buy--light">
       <div><p class="price__meta">8 weeks · 40 live sessions · two batches a day.<br>After you pay, I'll message you on WhatsApp within 24 hours.</p></div>
       <a class="btn btn--pay" href="#programmes" data-pay="hw"><span data-pay-label>Join Home Workouts</span></a>
@@ -391,11 +407,11 @@
 </dialog>
 
 <div class="sticky-cta" role="complementary" aria-label="See the programmes">
-  <p class="sticky-cta__t"><b>Lifestyle Reset</b><span data-slot-badge>Starts on the 1st</span></p>
+  <p class="sticky-cta__t"><b>Lifestyle Reset</b><span>60 days, one to one</span></p>
   <a class="btn btn--pay btn--sm" href="#programmes">See programmes</a>
 </div>
 
-<script src="assets/js/enrol-config.js?v=20261229g" defer></script>
-<script src="assets/js/main.js?v=20261229g" defer></script>
+<script src="assets/js/enrol-config.js?v=20261230c" defer></script>
+<script src="assets/js/main.js?v=20261230c" defer></script>
 </body>
 </html>

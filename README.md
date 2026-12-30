@@ -2,10 +2,11 @@
 
 A static website with no build step, hosted on GitHub Pages. Push to `main` and it updates in about a minute. `CNAME` holds the domain.
 
-- `index.html`: home page, hero, why integrate, my transformation, client words and results, the two programmes
+- `index.html`: home page, hero, why integrate, my transformation, client transformations, testimonials, the two programmes
 - `results.html`: all client reviews and stories
 - `organisations.html`: sessions for companies
-- `programmes.html`: which programme fits, comparison table, the five parts, the steps, Clarity Session, who does what
+- `programmes.html`: the three offers, then toggles: comparison, Clarity Session, my notes, questions
+- `approach.html`: how we work, the four things, then toggles: why not just a gym, who does what
 - `about.html`: Agrim's story and training
 - `privacy.html`, `refunds.html`: policies
 - `welcome.html`: where Razorpay sends people after they pay (hidden from Google)
@@ -20,7 +21,7 @@ After changing the CSS or JS, change the `?v=` number in every HTML file so visi
 
 ## Each month
 
-In `enrol-config.js`, set `reset.start` to the new date and `reset.taken` to 0. After each sale, add 1 to `taken`. At 5 the site offers the next month by itself.
+In `enrol-config.js`, set `reset.start` to the new date and `reset.taken` to 0. After each sale, add 1 to `taken`. The site never shows the number. At 5 it offers the next month by itself.
 
 Home Workouts is open for payment. To close it, set `hw.waitlist: true` and change the "Join Home Workouts" and "Open now" text in `index.html` and `programmes.html`.
 
@@ -30,7 +31,7 @@ Nothing is tracked until `metaPixelId` is filled in. Every step also fires a bro
 
 | Step | Event | Extra detail |
 |---|---|---|
-| Opens a page | `ViewHome`, `ViewProgrammes`, `ViewAbout`, `ViewResults`, `ViewOrganisations` | none |
+| Opens a page | `ViewHome`, `ViewApproach`, `ViewProgrammes`, `ViewAbout`, `ViewResults`, `ViewOrganisations` | none |
 | Picks a programme | `SelectProgramme` | reset, hw or consult |
 | Reads the terms | `BeforeYouPay` | programme |
 | Goes to Razorpay | `InitiateCheckout` | programme |

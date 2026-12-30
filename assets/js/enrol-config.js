@@ -30,10 +30,8 @@ window.EKAT = {
     price: "₹19,000",                // shown on the card. Empty = not shown
     waitlist: false,
 
-    // PLACES. Change "taken" after every sale, and "start" + "taken" each month.
-    // When taken reaches 5, the site offers the next month by itself.
-    // If the start date has passed and you forgot to update it, the site hides
-    // the number and only says when the next group starts, so it's never wrong.
+    // PLACES. The site doesn't show how many are left. Still change "taken" after every sale,
+    // and "start" + "taken" each month: when taken reaches 5, the site offers the next month by itself.
     start: "2027-01-01",             // the group you're filling now (year-month-day)
     places: 5,
     taken: 3,

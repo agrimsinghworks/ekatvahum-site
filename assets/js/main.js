@@ -156,6 +156,12 @@
     openSheet(location.hash.slice(1));
   }
 
+  /* ---------- TOGGLES: a link to something inside a closed toggle opens it first ---------- */
+  const openTog = (hash) => { const t = hash.length > 1 && document.getElementById(hash.slice(1)), d = t && t.closest("details.tog"); if (d) d.open = true; return d && t; };
+  document.addEventListener("click", (e) => { const a = e.target.closest('a[href^="#"]'); if (a) openTog(a.getAttribute("href")); }, true);
+  addEventListener("hashchange", () => openTog(location.hash)?.scrollIntoView());
+  if (openTog(location.hash)) addEventListener("load", () => document.getElementById(location.hash.slice(1))?.scrollIntoView());
+
   /* ---------- TABS (question groups). Without JS every group simply shows ---------- */
   document.querySelectorAll('[role="tablist"]').forEach((list) => {
     list.hidden = false;
@@ -316,7 +322,7 @@
   });
   if (document.body.dataset.page) track(document.body.dataset.page);
 
-  /* ---------- PLACES: real numbers from enrol-config.js, never a made-up count ---------- */
+  /* ---------- START DATES: from enrol-config.js. The number of places left isn't shown; a full month moves to the next ---------- */
   const slot = (() => {
     const R = (window.EKAT || {}).reset || {}, total = +R.places || 5, taken = Math.max(0, +R.taken || 0);
     const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
@@ -328,21 +334,14 @@
     const left = fresh ? Math.max(0, total - taken) : null, full = left === 0;
     let start = next, was = "";
     if (fresh) { const [y, m] = R.start.split("-").map(Number); start = at(y, full ? m : m - 1); was = say(at(y, m - 1)).slice(2); }
-    const date = say(start), places = left === 1 ? "1 place" : `${left} places`;
-    return { total, taken, left, full, date, month: date.slice(2), hw: say(next), places, was };
+    const date = say(start);
+    return { full, date, month: date.slice(2), hw: say(next), was };
   })();
   (() => {
     const put = (q, t) => document.querySelectorAll(q).forEach((n) => (n.textContent = t));
-    const { total, left, full, date, month, places } = slot, known = left !== null && !full;
-    put("[data-slot-bar]", known ? `${left} of ${total} places left for ${date}` : full ? `${slot.was} is full. Reserve your place for ${date}` : `The next group starts on ${date}`);
-    put("[data-slot-badge]", known ? `${left} of ${total} left for ${month}` : `Starts ${date}`);
-    put("[data-slot-line]", known ? `${places} left for ${date}.` : full ? `${slot.was} is full. You can reserve your place for ${date}.` : `The next group starts on ${date}.`);
+    const { full, date, month } = slot;
     put("[data-slot-date]", date); put("[data-hw-date]", slot.hw);
     if (full) document.querySelectorAll('[data-pay="reset"] [data-pay-label]').forEach((n) => (n.textContent = `Reserve my ${month} place`));
-    document.querySelectorAll("[data-slot-dots]").forEach((n) => {
-      if (!known) { n.remove(); return; }
-      n.replaceChildren(...Array.from({ length: total }, (_, i) => { const d = document.createElement("i"); if (i < slot.taken) d.className = "is-taken"; return d; }));
-    });
   })();
 
   // Make saving the client photos harder: no right-click menu, no drag, no long-press save
