@@ -66,27 +66,58 @@
   document.querySelectorAll("[data-count]").forEach((n) => countIO.observe(n));
 
   /* ---------- WHY INTEGRATE ----------
-     The photo dims, light moves to the mind, the body, the spirit, then the whole person. Plays once; a tap takes over. */
+     The scroll position is the timeline: 0 when the section comes in, 1 when it lets go. Scroll back and it plays back.
+     Without JS, or with reduced motion, everything simply shows. */
   const why = document.querySelector("[data-why]");
   if (why) {
-    const ORDER = ["mind", "body", "spirit"], btns = [...why.querySelectorAll("[data-w]")];
-    let timers = [];
-    // Split into words so they can arrive one after another; the sentence still reads as one for screen readers
-    const split = (el) => { let w = 0; (function walk(n) { [...n.childNodes].forEach((c) => { if (c.nodeType === 3) { const f = document.createDocumentFragment(); c.data.split(/(\s+)/).forEach((t) => { if (!t.trim()) return f.append(t); const i = document.createElement("i"); i.textContent = t; i.style.setProperty("--w", w++); f.append(i); }); c.replaceWith(f); } else walk(c); }); })(el); };
-    if (!reduce) why.querySelectorAll(".why__l span, .why__end").forEach(split);
-    const showAll = () => { why.classList.add("is-done"); btns.forEach((b) => b.parentNode.classList.add("is-shown")); };
-    const set = (k) => { if (k === "all") showAll(); btns.forEach((b) => { if (b.dataset.w === k) b.parentNode.classList.add("is-shown"); }); why.dataset.on = k; btns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.w === k))); };
-    btns.forEach((b) => b.addEventListener("click", () => { timers.forEach(clearTimeout); why.classList.add("is-seen"); showAll(); set(why.dataset.on === b.dataset.w ? "all" : b.dataset.w); }));
-    if (reduce) { why.classList.add("is-seen"); showAll(); }
+    const $w = (q) => why.querySelector(q), stage = $w(".why__stage"), grid = $w(".why__g"), pic = $w(".why__p"), inn = $w(".why__in");
+    const btns = [...why.querySelectorAll("[data-w]")], lis = btns.map((b) => b.parentNode), end = $w(".why__end"), lead = $w(".lead");
+    // [progress, light x, light y, light size, darkness, zoom, part of the photo to centre when a phone crops it]: mind, body, spirit, then the whole person
+    const LIGHT = [[0, 52, 30, 60, 0, 1, 34], [.09, 52, 30, 25, 1, 1.1, 34], [.27, 52, 30, 25, 1, 1.12, 34], [.36, 53, 72, 33, 1, 1.06, 66], [.51, 53, 72, 33, 1, 1.08, 66], [.6, 53, 47, 27, 1, 1.1, 43], [.75, 53, 47, 27, 1, 1.12, 43], [.85, 53, 55, 110, 0, 1, 42]];
+    const TEXT = [[.09, .25], [.34, .49], [.58, .73]], END = [.8, .92], REST = [.27, .51, .75];
+    const seg = (p, a, b) => clamp((p - a) / (b - a)), ease = (t) => t * t * (3 - 2 * t);
+    const light = (p) => { let i = 1; while (i < LIGHT.length - 1 && p > LIGHT[i][0]) i++; const a = LIGHT[i - 1], b = LIGHT[i], t = ease(seg(p, a[0], b[0])); return a.map((v, k) => v + (b[k] - v) * t); };
+    let slack = 0, H = 0;
+    const draw = (p) => {
+      const [, x, y, r, dark, zoom, mid] = light(p), set = (n, o) => { for (const k in o) n.style.setProperty(k, o[k]); };
+      set(pic, { "--lx": `${x}%`, "--ly": `${y}%`, "--lr": `${r}%`, "--dark": dark, "--z": slack ? 1 + (zoom - 1) * .35 : zoom, "--y": `${-clamp((mid / 100) * H - (H - slack) / 2, 0, slack)}px`,
+        "--l1": ease(seg(p, .27, .36)), "--l2": ease(seg(p, .51, .6)), "--l3": ease(seg(p, .75, .85)), "--d1": seg(p, .05, .1), "--d2": seg(p, .33, .37), "--d3": seg(p, .57, .61) });
+      lis.forEach((li, i) => set(li, { "--p": seg(p, ...TEXT[i]), "--x": seg(p, REST[i], REST[i] + .05) }));
+      set(end, { "--p": seg(p, ...END) }); set(lead, { "--x": seg(p, .04, .09) });
+      const on = p < .06 ? "start" : p < .31 ? "mind" : p < .55 ? "body" : p < .78 ? "spirit" : "all";
+      if (why.dataset.on !== on) { why.dataset.on = on; btns.forEach((b) => b.dataset.w === on ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current")); }
+    };
+    if (reduce) btns.forEach((b, i) => b.addEventListener("click", () => draw(why.dataset.on === b.dataset.w ? 1 : REST[i])));
     else {
-      set("start");
-      new IntersectionObserver((en, o) => {
-        if (!en[0].isIntersecting) return;
-        o.disconnect(); if (why.classList.contains("is-seen")) return;
-        why.classList.add("is-seen");
-        ORDER.forEach((k, i) => timers.push(setTimeout(() => set(k), 700 + i * 3400)));
-        timers.push(setTimeout(() => set("all"), 700 + 3 * 3400));
-      }, { threshold: 0.45 }).observe(why.querySelector(".why__p"));
+      // Words arrive one after another; the sentence still reads as one for screen readers
+      const split = (el, host) => { let w = 0; (function walk(n) { [...n.childNodes].forEach((c) => { if (c.nodeType === 3) { const f = document.createDocumentFragment(); c.data.split(/(\s+)/).forEach((t) => { if (!t.trim()) return f.append(t); const i = document.createElement("i"); i.textContent = t; i.style.setProperty("--w", w++); f.append(i); }); c.replaceWith(f); } else walk(c); }); })(el); host.style.setProperty("--n", w); };
+      lis.forEach((li) => split(li.querySelector("span"), li)); split(end.querySelector("p"), end);
+      let cur = 0, last = 0, raf = 0, pinned = false, near = true;
+      const lead0 = () => innerHeight * .45;                                                  // starts just before the section locks in place
+      const target = () => { const r = why.getBoundingClientRect(); return clamp(pinned ? (lead0() - r.top) / (r.height - stage.offsetHeight + lead0()) : (innerHeight * .6 - r.top) / (r.height * .7)); };
+      const tick = (now) => {
+        const t = target(), dt = Math.min(64, now - last || 16); last = now;
+        cur += (t - cur) * (1 - Math.exp(-dt / 80)); if (Math.abs(t - cur) < .0008) cur = t;   // a short glide, so a notchy mouse wheel still looks smooth
+        draw(cur); raf = cur === t ? 0 : requestAnimationFrame(tick);
+      };
+      const kick = () => { if (!raf && near) { last = 0; raf = requestAnimationFrame(tick); } };
+      const measure = () => {
+        why.classList.add("is-live", "is-pin");
+        const cs = getComputedStyle(stage);
+        pinned = grid.scrollHeight <= stage.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) + 1 && pic.offsetHeight > 170;        // too short a screen: don't hold, just follow the scroll
+        why.classList.toggle("is-pin", pinned);
+        H = inn.offsetHeight; slack = Math.max(0, H - pic.offsetHeight); kick();
+      };
+      const goTo = (p) => { if (pinned) scrollTo({ top: scrollY + why.getBoundingClientRect().top - lead0() + p * (why.offsetHeight - stage.offsetHeight + lead0()), behavior: "smooth" }); };
+      btns.forEach((b, i) => b.addEventListener("click", () => goTo(REST[i])));
+      why.addEventListener("focusin", (e) => { if (!e.target.matches(":focus-visible")) return; const i = btns.indexOf(e.target); goTo(i < 0 ? .96 : REST[i]); });
+      measure(); cur = target(); draw(cur);
+      let vw = innerWidth, vh = innerHeight;
+      addEventListener("resize", () => { if (innerWidth === vw && Math.abs(innerHeight - vh) < 120) return kick(); vw = innerWidth; vh = innerHeight; measure(); });   // ignore a phone's address bar sliding away
+      if (document.fonts) document.fonts.ready.then(measure);
+      addEventListener("load", measure);
+      new IntersectionObserver(([e]) => { near = e.isIntersecting; if (near) kick(); else { cur = target(); draw(cur); } }, { rootMargin: "30%" }).observe(why);
+      addEventListener("scroll", kick, { passive: true });
     }
   }
 
