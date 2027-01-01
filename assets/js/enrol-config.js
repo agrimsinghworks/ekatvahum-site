@@ -4,6 +4,8 @@
    ============================================================ */
 window.EKAT = {
 
+  /* The sports physio assessment is free and optional in both programmes. The payment step asks yes or no; the price never changes. */
+
   /* 0. META PIXEL (for Instagram and Facebook ads)
      Paste the Pixel ID here, numbers only. Empty = no tracking at all. */
   metaPixelId: "",
@@ -41,14 +43,9 @@ window.EKAT = {
     // If the full price changes, change the discounted page and these two amounts too.
     coupon: { check: "fe96752a11bc9643", price: "₹17,100", off: "₹1,900" },
 
-    // WITHOUT THE PHYSIO SESSION. The payment step has a tick box for the physio.
-    // Unticked, the person pays this price on its own Razorpay page, and coupon codes are off.
-    // To remove the choice: noPhysio: null.
-    noPhysio: { payUrl: "https://rzp.io/rzp/ekatvahum-reset-no-physio", price: "₹17,999", off: "₹1,001" },
-
     // LONGER PLANS: Levels 1 and 2 together (4 months), or all three (6 months).
     // While payUrl is empty, the button asks for the payment link on WhatsApp. Paste the Razorpay link to take payment directly.
-    // Coupon codes and the no-physio price work only with the 2-month plan.
+    // Coupon codes work only with the 2-month plan.
     longer: {
       4: { payUrl: "", price: "₹35,000", month: "₹8,750", off: "₹3,000", levels: "Levels 1 and 2" },
       6: { payUrl: "", price: "₹48,000", month: "₹8,000", off: "₹9,000", levels: "All 3 levels" },
