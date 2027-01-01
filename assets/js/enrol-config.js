@@ -4,7 +4,7 @@
    ============================================================ */
 window.EKAT = {
 
-  /* The sports physio assessment is free and optional in both programmes. The payment step asks yes or no; the price never changes. */
+  /* The sports physio assessment is free and optional in both programmes. The Razorpay form asks yes or no, so the answer is saved with the payment. The price never changes. */
 
   /* 0. META PIXEL (for Instagram and Facebook ads)
      Paste the Pixel ID here, numbers only. Empty = no tracking at all. */
@@ -47,8 +47,8 @@ window.EKAT = {
     // While payUrl is empty, the button asks for the payment link on WhatsApp. Paste the Razorpay link to take payment directly.
     // Coupon codes work only with the 2-month plan.
     longer: {
-      4: { payUrl: "", price: "₹35,000", month: "₹8,750", off: "₹3,000", levels: "Levels 1 and 2", covers: "food, movement and your nervous system" },
-      6: { payUrl: "", price: "₹48,000", month: "₹8,000", off: "₹9,000", levels: "All 3 levels", covers: "food, movement, your nervous system and stress" },
+      4: { payUrl: "https://rzp.io/rzp/ekatvahum-reset-4-months", price: "₹35,000", month: "₹8,750", off: "₹3,000", levels: "Levels 1 and 2", covers: "food, movement and your nervous system" },
+      6: { payUrl: "https://rzp.io/rzp/ekatvahum-reset-6-months", price: "₹48,000", month: "₹8,000", off: "₹9,000", levels: "All 3 levels", covers: "food, movement, your nervous system and stress" },
     },
   },
 
