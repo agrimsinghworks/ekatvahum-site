@@ -1813,3 +1813,10 @@ a.wcard__img{display:block; color:inherit} .wcard__pick{font-size:17px; line-hei
 .free{display:flex; gap:12px; align-items:flex-start; margin:0 0 18px; padding:13px 15px; border-radius:14px; background:#fff1cc; font-size:15.5px; line-height:1.42; color:var(--brown-900)} .free>b{flex:none; margin:0} .free strong{font-weight:600} .free--box{margin:24px 0 0; padding:18px 20px; font-size:16.5px}
 @media (min-width:861px){ .work-grid--two .wcard{grid-row:span 8} .work-grid--two .wcard__body{grid-row:span 7} .work-grid--two .free{align-self:start} }
 .four4 b em{display:inline-block; font:600 13px/1 var(--sans); letter-spacing:0; padding:5px 10px; margin-right:6px; white-space:nowrap; border-radius:99px; background:rgba(255,236,214,.14); color:var(--cream-50); vertical-align:3px} .lv strong{font-weight:600; color:var(--sun-400)}
+
+/* Main page: every transformation, two rows to swipe */
+.tf-strip--wall{display:grid; grid-auto-flow:column; grid-template-rows:auto auto; grid-auto-columns:clamp(232px,23vw,290px); gap:16px; scroll-snap-type:x proximity; padding-top:0; padding-bottom:30px}
+.tf-strip--wall .tf{min-width:0}
+.tf-side{display:flex; align-items:center; gap:18px}
+@media (max-width:860px){ .tf-strip--wall{grid-auto-columns:min(62vw,270px); gap:12px} .tf-side{justify-content:space-between} }
+[data-s-post][hidden]{display:none}
