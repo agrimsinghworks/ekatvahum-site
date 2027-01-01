@@ -61,10 +61,8 @@ window.EKAT = {
     price: "₹18,000",
     waitlist: false,
 
-    // COUPON. The code itself isn't written here because this file is public.
-    // To stop it: change this to coupon: null, and deactivate the discounted page in Razorpay.
-    // If the full price changes, change the discounted page and these two amounts too.
-    coupon: { check: "1098dd73eaa0587d", price: "₹16,800", off: "₹1,200", noPhysio: true },   // this code is for people who don't want the physio check
+    // COUPON. None at the moment. The Lifestyle Reset above shows how one is written.
+    coupon: null,
   },
 
   /* 4. CLARITY SESSION (one to one, 45 to 55 minutes)
