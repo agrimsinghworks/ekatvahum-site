@@ -560,7 +560,7 @@
       $("[data-p-name]", payDlg).textContent = p.name;
       const when = {
         reset: `${slot.date}.${slot.full ? ` ${slot.was} is full, so this pays for the next group.` : ""} If the last place goes just before you pay, yours is kept for the next month, or you can have your money back.`,
-        hw: "Any day you like. Classes are live at 8 am IST, Monday, Tuesday, Thursday, Friday and Saturday. Your 8 weeks begin with your first class.",
+        hw: "Any day you like. Classes are live at 8 am IST, Monday to Friday. Your 8 weeks begin with your first class.",
         consult: "We choose a time together. I message you on WhatsApp within 24 hours of your payment.",
       }[k];
       const get = {
