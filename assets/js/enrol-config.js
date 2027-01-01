@@ -45,12 +45,20 @@ window.EKAT = {
     // Unticked, the person pays this price on its own Razorpay page, and coupon codes are off.
     // To remove the choice: noPhysio: null.
     noPhysio: { payUrl: "https://rzp.io/rzp/ekatvahum-reset-no-physio", price: "₹17,999", off: "₹1,001" },
+
+    // LONGER PLANS: Levels 1 and 2 together (4 months), or all three (6 months).
+    // While payUrl is empty, the button asks for the payment link on WhatsApp. Paste the Razorpay link to take payment directly.
+    // Coupon codes and the no-physio price work only with the 2-month plan.
+    longer: {
+      4: { payUrl: "", price: "₹35,000", month: "₹8,750", off: "₹3,000", levels: "Levels 1 and 2" },
+      6: { payUrl: "", price: "₹48,000", month: "₹8,000", off: "₹9,000", levels: "All 3 levels" },
+    },
   },
 
   /* 3. INTEGRATIVE HOME WORKOUTS
-     Open: the button goes to payment. The start date shown is always the next 1st.
-     To close it, set waitlist: true (the button then opens a short form instead)
-     and change the "Join Home Workouts" and "Open now" text in index.html and programmes.html. */
+     Open: the button goes to payment. One batch, 8 am IST, up to 5 people, and people can join any day.
+     When all 5 places are taken, set waitlist: true.
+     The button then opens a short form instead. Also change the "Join any day" text in index.html and programmes.html. */
   hw: {
     payUrl: "https://rzp.io/rzp/ekatvahum-home-40",
     price: "₹18,000",
