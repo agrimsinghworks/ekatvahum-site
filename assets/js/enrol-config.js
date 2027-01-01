@@ -4,7 +4,7 @@
    ============================================================ */
 window.EKAT = {
 
-  /* The sports physio assessment is free and optional in both programmes. The Razorpay form asks yes or no, so the answer is saved with the payment. The price never changes. */
+  /* The sports physio assessment is free and optional in the Lifestyle Reset and Home Workouts. The Razorpay form asks yes or no, so the answer is saved with the payment. The price never changes. */
 
   /* 0. META PIXEL (for Instagram and Facebook ads)
      Paste the Pixel ID here, numbers only. Empty = no tracking at all. */
@@ -62,6 +62,14 @@ window.EKAT = {
     waitlist: false,
 
     // COUPON. None at the moment. The Lifestyle Reset above shows how one is written.
+    coupon: null,
+  },
+
+  /* 3b. TRANSFORMATION SPECIAL (one to one, 3 months)
+     While payUrl is empty, the button asks for the payment link on WhatsApp. Paste the Razorpay link to take payment directly. */
+  bt: {
+    payUrl: "",
+    price: "₹17,000",
     coupon: null,
   },
 

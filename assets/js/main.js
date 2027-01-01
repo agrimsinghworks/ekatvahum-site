@@ -174,6 +174,7 @@
   document.querySelectorAll("[data-open]").forEach((b) => b.addEventListener("click", (e) => {
     if (openSheet(b.dataset.open)) e.preventDefault();
   }));
+  document.querySelectorAll("[data-swap]").forEach((b) => b.addEventListener("click", (e) => { e.preventDefault(); b.closest("dialog").close(); openSheet(b.dataset.swap); }));
   /* Programme panels: each part comes in, one after another, as you scroll the panel. Plays again every time it opens */
   if (!reduce) document.querySelectorAll(".sheet--cuts").forEach((d) => {
     d.classList.add("is-live");
@@ -190,7 +191,7 @@
     d.addEventListener("click", (e) => { if (e.target === d) d.close(); });
     d.querySelectorAll("[data-close]").forEach((c) => c.addEventListener("click", () => d.close()));
   });
-  if (/^#(lifestyle-reset|home-workouts)$/.test(location.hash)) {
+  if (/^#(lifestyle-reset|transformation-special|home-workouts)$/.test(location.hash)) {
     (document.getElementById("programmes") || document.getElementById("compare"))?.scrollIntoView();
     openSheet(location.hash.slice(1));
   }
@@ -427,20 +428,21 @@
   });
 
   /* ---------- ENQUIRY + BEFORE YOU PAY: the same two panels on every page ----------
-     [data-enquire="reset|hw|consult|team|unsure"] opens the enquiry form.
-     [data-pay="reset|hw|consult"] shows the start date, price and refund terms first, then Razorpay.
+     [data-enquire="reset|bt|hw|consult|team|unsure"] opens the enquiry form.
+     [data-pay="reset|bt|hw|consult"] shows the start date, price and refund terms first, then Razorpay.
      Nothing is stored or sent by the website: the visitor sends the message from WhatsApp or email. */
   (() => {
-    const C = window.EKAT || {}, K = C.consult || {}, R = C.reset || {}, H = C.hw || {};
+    const C = window.EKAT || {}, K = C.consult || {}, R = C.reset || {}, H = C.hw || {}, B = C.bt || {};
     const $ = (q, r = document) => r.querySelector(q), $$ = (q, r = document) => [...r.querySelectorAll(q)];
     const plan = {
       reset: { name: "Lifestyle Reset", price: R.price, pay: R.payUrl, wait: !!R.waitlist, coupon: R.coupon, longer: R.longer || {} },
       hw: { name: "Integrative Home Workouts", price: H.price, pay: H.payUrl, wait: !!H.waitlist, coupon: H.coupon },
+      bt: { name: "Transformation Special", price: B.price, pay: B.payUrl || wa(`Hi Agrim, I'd like to join Transformation Special (3 months, ${B.price}). Please send me the payment link.`), ask: !B.payUrl, wait: !!B.waitlist, coupon: B.coupon },
       consult: { name: "Clarity Session", price: K.price, pay: K.payUrl, wait: !!K.waitlist },
       unsure: { name: "Not sure yet" },
       team: { name: "A session for my team" },
     };
-    ["reset", "hw", "consult"].forEach((k) => plan[k].price && $$(`[data-price="${k}"]`).forEach((n) => (n.textContent = plan[k].price)));
+    ["reset", "bt", "hw", "consult"].forEach((k) => plan[k].price && $$(`[data-price="${k}"]`).forEach((n) => (n.textContent = plan[k].price)));
 
     [["price", "price"], ["month", "month"], ["off", "off"]].forEach(([d, v]) => $$(`[data-${d}-m]`).forEach((n) => { const l = plan.reset.longer[n.getAttribute(`data-${d}-m`)]; if (l) n.textContent = l[v]; }));
     const x = '<button class="sheet__close" type="button" data-close aria-label="Close"><svg aria-hidden="true"><use href="#i-x"/></svg></button>';
@@ -480,7 +482,7 @@
       <div class="fld" data-e-team><label for="e-org">Company</label><input id="e-org" name="company" autocomplete="organization" maxlength="100" aria-describedby="e-org-err"><p class="err" id="e-org-err"></p></div>
       <div class="fld"><label for="e-phone">WhatsApp number</label><input id="e-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="24" aria-describedby="e-phone-hint e-phone-err"><p class="hint" id="e-phone-hint">Outside India? Start with your country code, like +44.</p><p class="err" id="e-phone-err"></p></div>
       <div class="fld"><label for="e-email">Email</label><input id="e-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="120" aria-describedby="e-email-err"><p class="err" id="e-email-err"></p></div>
-      <div class="fld" data-e-solo><label for="e-prog">Programme</label><select id="e-prog" name="programme"><option value="unsure">I'm not sure yet</option><option value="reset">Lifestyle Reset</option><option value="hw">Integrative Home Workouts</option><option value="consult">Clarity Session</option></select></div>
+      <div class="fld" data-e-solo><label for="e-prog">Programme</label><select id="e-prog" name="programme"><option value="unsure">I'm not sure yet</option><option value="reset">Lifestyle Reset</option><option value="bt">Transformation Special</option><option value="hw">Integrative Home Workouts</option><option value="consult">Clarity Session</option></select></div>
       <div class="fld" data-e-solo><label for="e-goal">What do you want to change most?</label><select id="e-goal" name="goal" required aria-describedby="e-goal-err"><option value="">Choose one</option>${opts(["Less stress", "Lose fat", "Sleep better", "More energy", "Get stronger", "Move without stiffness", "Something else"])}</select><p class="err" id="e-goal-err"></p></div>
       <div class="fld" data-e-team><label for="e-need">What does your team need?</label><select id="e-need" name="need">${opts(["Not sure yet", "Stress management workshop", "Leadership wellness session", "Movement and exercise sessions", "Health education talk", "A programme over several weeks"])}</select></div>
       <div class="fld"><label for="e-how">How should I reply?</label><select id="e-how" name="how">${opts(["WhatsApp message", "Phone call", "Email"])}</select></div>
@@ -525,7 +527,7 @@
       if (!code) return fail("Please type your code.");
       let hit = null, h = "";
       try {
-        for (const n of ["reset", "hw", "consult"]) {
+        for (const n of ["reset", "bt", "hw", "consult"]) {
           if (!plan[n].coupon) continue;
           const t = await print(n, code);
           if (t.endsWith(plan[n].coupon.check)) { hit = n; h = t; break; }
@@ -555,7 +557,7 @@
     let payKey = null, months = 2;
     const fillPay = (k) => {
       const p = plan[k], long = k === "reset" && months !== 2 ? p.longer[months] : null, c = long ? null : used[k]; payKey = k;
-      const lens = Object.keys(p.longer || {}).length > 0, n = (months / 2) * 9, offer = k !== "consult" && !(c && p.coupon.noPhysio);
+      const lens = Object.keys(p.longer || {}).length > 0, n = (months / 2) * 9, offer = (k === "reset" || k === "hw") && !(c && p.coupon.noPhysio);
       $("[data-p-len]", payDlg).hidden = !lens;
       if (lens) $$("input[name=p-months]", payDlg).forEach((r) => { r.checked = +r.value === months; $(`[data-l="${r.value}"]`, payDlg).textContent = r.value === "2" ? p.price : p.longer[r.value].price; });
       $("[data-p-opt]", payDlg).hidden = !offer;
@@ -563,20 +565,22 @@
       const when = {
         reset: `${slot.date}.${slot.full ? ` ${slot.was} is full, so this pays for the next group.` : ""} If the last place goes just before you pay, yours is kept for the next month, or you can have your money back.`,
         hw: "Any day you like. Classes are live at 8 am IST, Monday to Friday. Your 8 weeks begin with your first class.",
+        bt: "We fix your start date together. I message you on WhatsApp within 24 hours of your payment.",
         consult: "We choose a time together. I message you on WhatsApp within 24 hours of your payment.",
       }[k];
       const get = {
         reset: `${long ? `${long.levels}, ${long.covers}: ` : "One level. If you're new, that's Level 1, food and movement: "}${n} one-to-one video sessions of 45 minutes over ${months} months, all with me. Your own food and workout plans, changed as you go, and a check-in every weekday.`,
         hw: `40 live classes over 8 weeks in a group of up to 5.${offer ? "" : " This price doesn't include the physio assessment."}`,
+        bt: "3 months, one to one with me, to lose weight and gain muscle. Your own food and workout plans, a 20-minute progress call every week, and a check-in Monday to Friday. Best if you're intermediate or advanced and have transformed yourself before.",
         consult: "One video call with me, 45 to 55 minutes.",
       }[k];
-      const rows = [["You get", get], [k === "consult" ? "When" : "You start on", when], ["Price", long ? `${long.price}, one payment. That's ${long.month} a month, and ${long.off} less than paying for each level separately.` : c ? `${c.price}, one payment. The full price is ${p.price}, and your code takes off ${c.off}.` : `${p.price}, one payment`], ["If you cancel", ""]];
+      const rows = [["You get", get], [k === "consult" ? "When" : k === "bt" ? "You start" : "You start on", when], ["Price", long ? `${long.price}, one payment. That's ${long.month} a month, and ${long.off} less than paying for each level separately.` : c ? `${c.price}, one payment. The full price is ${p.price}, and your code takes off ${c.off}.` : `${p.price}, one payment`], ["If you cancel", ""]];
       $("[data-p-terms]", payDlg).replaceChildren(...rows.flatMap(([t, v]) => {
         const a = document.createElement("dt"), b = document.createElement("dd"); a.textContent = t; b.textContent = v;
         if (t === "If you cancel") b.innerHTML = 'Full refund within 24 hours of your payment. After that, no refund. <a href="refunds.html">Read the refund terms</a>';
         return [a, b];
       }));
-      $("[data-p-label]", payDlg).textContent = long && !long.payUrl ? "Get the payment link on WhatsApp" : `Pay ${(long || c || p).price} on Razorpay`;
+      $("[data-p-label]", payDlg).textContent = (long && !long.payUrl) || p.ask ? "Get the payment link on WhatsApp" : `Pay ${(long || c || p).price} on Razorpay`;
       $("[data-p-go]", payDlg).href = long ? long.payUrl || wa(`Hi Agrim, I'd like to join the Lifestyle Reset for ${months} months (${long.levels}, ${long.price}). Please send me the payment link.`) : c ? c.pay : p.pay;
       setCpn(cpPay, k); if (long) cpPay.hidden = true;
     };
