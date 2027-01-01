@@ -566,7 +566,7 @@
         consult: "We choose a time together. I message you on WhatsApp within 24 hours of your payment.",
       }[k];
       const get = {
-        reset: `${long ? `${long.levels}: ` : ""}${n} one-to-one video sessions of 45 minutes over ${months} months, all with me. Your own food and workout plans, changed as you go, and a check-in every weekday.${free}`,
+        reset: `${long ? `${long.levels}, ${long.covers}: ` : "One level. If you're new, that's Level 1, food and movement: "}${n} one-to-one video sessions of 45 minutes over ${months} months, all with me. Your own food and workout plans, changed as you go, and a check-in every weekday.${free}`,
         hw: `40 live classes over 8 weeks in a group of up to 5.${free}${offer ? "" : " This price doesn't include the physio assessment."}`,
         consult: "One video call with me, 45 to 55 minutes.",
       }[k];

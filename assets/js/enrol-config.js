@@ -47,8 +47,8 @@ window.EKAT = {
     // While payUrl is empty, the button asks for the payment link on WhatsApp. Paste the Razorpay link to take payment directly.
     // Coupon codes work only with the 2-month plan.
     longer: {
-      4: { payUrl: "", price: "₹35,000", month: "₹8,750", off: "₹3,000", levels: "Levels 1 and 2" },
-      6: { payUrl: "", price: "₹48,000", month: "₹8,000", off: "₹9,000", levels: "All 3 levels" },
+      4: { payUrl: "", price: "₹35,000", month: "₹8,750", off: "₹3,000", levels: "Levels 1 and 2", covers: "food, movement and your nervous system" },
+      6: { payUrl: "", price: "₹48,000", month: "₹8,000", off: "₹9,000", levels: "All 3 levels", covers: "food, movement, your nervous system and stress" },
     },
   },
 
