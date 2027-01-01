@@ -66,9 +66,9 @@ window.EKAT = {
   },
 
   /* 3b. TRANSFORMATION SPECIAL (one to one, 3 months)
-     While payUrl is empty, the button asks for the payment link on WhatsApp. Paste the Razorpay link to take payment directly. */
+     The button goes to this Razorpay page. If payUrl is empty, it asks for the payment link on WhatsApp instead. */
   bt: {
-    payUrl: "",
+    payUrl: "https://rzp.io/rzp/ekatvahum-transformation",
     price: "₹17,000",
     coupon: null,
   },
