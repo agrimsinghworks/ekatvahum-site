@@ -571,7 +571,7 @@
       const rows = [["You get", get], [k === "consult" ? "When" : "You start on", when], ["Price", long ? `${long.price}, one payment. That's ${long.month} a month, and ${long.off} less than paying for each level separately.` : c ? `${c.price}, one payment. The full price is ${p.price}, and your code takes off ${c.off}.` : `${p.price}, one payment`], ["If you cancel", ""]];
       $("[data-p-terms]", payDlg).replaceChildren(...rows.flatMap(([t, v]) => {
         const a = document.createElement("dt"), b = document.createElement("dd"); a.textContent = t; b.textContent = v;
-        if (t === "If you cancel") b.innerHTML = 'Full refund up to 48 hours before you start. After that, no refund. <a href="refunds.html">Read the refund terms</a>';
+        if (t === "If you cancel") b.innerHTML = 'Full refund within 24 hours of your payment. After that, no refund. <a href="refunds.html">Read the refund terms</a>';
         return [a, b];
       }));
       $("[data-p-label]", payDlg).textContent = long && !long.payUrl ? "Get the payment link on WhatsApp" : `Pay ${(long || c || p).price} on Razorpay`;
