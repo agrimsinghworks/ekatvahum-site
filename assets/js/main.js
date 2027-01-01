@@ -307,7 +307,7 @@
     const d = STORIES[k]; if (!d) return;
     storyCur = k;
     const img = storyDlg.querySelector(".story__img img");
-    img.src = `assets/img/proof/k-${k}.webp?v=2`; img.alt = `${d.n}, before and after`;
+    img.src = `assets/img/proof/k-${k}.webp?v=3`; img.alt = `${d.n}, before and after`;
     storyDlg.querySelector("#story-name").textContent = d.n;
     storyDlg.querySelector("[data-s-ba]").textContent = d.ba;
     storyDlg.querySelector("[data-s-t]").textContent = d.t ? (d.ba.includes("→ after") ? d.t : `in ${d.t}`) : "";
