@@ -513,10 +513,11 @@
 
     /* Coupon codes. The code's fingerprint is checked against enrol-config.js, and the first part of
        the fingerprint is the address of the discounted Razorpay page, so neither is readable in this site's code. */
+    const cid = (k) => (k === "reset" && level > 1 ? `reset${level}` : k), owner = (id) => (/^reset[23]$/.test(id) ? { ...(plan.reset.levels[id.slice(-1)] || {}), name: `Level ${id.slice(-1)} of the Lifestyle Reset` } : plan[id] || {});
     const used = {}, cpPay = $('[data-cpn="cp-pay"]'), cpEnq = $('[data-cpn="cp-enq"]');
     const print = async (k, code) => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`ekatvahum:${k}:${code}`)))].map((n) => n.toString(16).padStart(2, "0")).join("");
     const setCpn = (box, k) => {
-      const c = used[k], show = !!(plan[k] && plan[k].coupon);
+      const c = used[k], show = !!owner(k).coupon;
       box.hidden = !show; box.dataset.k = k;
       $("[data-c-open]", box).hidden = !!c; $("[data-c-open]", box).setAttribute("aria-expanded", "false");
       $(".cpn__box", box).hidden = true; $("input", box).value = ""; cpnErr(box, "");
@@ -529,19 +530,18 @@
       if (!code) return fail("Please type your code.");
       let hit = null, h = "";
       try {
-        for (const n of ["reset", "bt", "hw", "consult"]) {
-          if (!plan[n].coupon) continue;
+        for (const n of ["reset", "reset2", "reset3", "bt", "hw", "consult"]) {
+          if (!owner(n).coupon) continue;
           const t = await print(n, code);
-          if (t.endsWith(plan[n].coupon.check)) { hit = n; h = t; break; }
+          if (t.endsWith(owner(n).coupon.check)) { hit = n; h = t; break; }
         }
       } catch (e) { return fail("I couldn't check the code in this browser. Message me on WhatsApp and I'll send you the right link."); }
       if (box.dataset.k !== k || !box.closest("dialog").open) return;
       if (!hit) return fail("This code doesn't work. Check the spelling, or ask me for a new one.");
-      if (hit !== k) return fail(`This code is for ${plan[hit].name}.`);
-      if (k === "reset" && level !== 1) return;
-      used[k] = { code, price: plan[k].coupon.price, off: plan[k].coupon.off, pay: `https://rzp.io/rzp/ekatvahum-${h.slice(0, 12)}` };
+      if (hit !== k) return fail(`This code is for ${owner(hit).name}.`);
+      used[k] = { code, price: owner(k).coupon.price, off: owner(k).coupon.off, pay: `https://rzp.io/rzp/ekatvahum-${h.slice(0, 12)}` };
       track("CouponApplied", k);
-      box === cpEnq ? openPay(k) : fillPay(k);
+      box === cpEnq ? openPay(k) : fillPay(payKey);
       $("[data-c-ok]", cpPay).focus({ preventScroll: true });
     };
     [cpPay, cpEnq].forEach((box) => {
@@ -551,7 +551,7 @@
       $("input", box).addEventListener("input", () => cpnErr(box, ""));
       $("[data-c-remove]", box).addEventListener("click", () => {
         const k = box.dataset.k; delete used[k];
-        if (plan[k].wait) openEnq(k); else { fillPay(k); $("[data-c-open]", box).focus(); }
+        if (owner(k).wait) openEnq(k); else { fillPay(payKey); $("[data-c-open]", box).focus(); }
       });
     });
 
@@ -559,11 +559,11 @@
     let payKey = null, level = 1;
     const done = $("#p-done", payDlg), doneErr = (t) => { $("#p-done-err", payDlg).textContent = t; done.setAttribute("aria-invalid", String(!!t)); };
     const fillPay = (k) => {
-      const p = plan[k], next = k === "reset" && level > 1 ? p.levels[level] : null, c = next ? null : used[k]; payKey = k;
+      const p = plan[k], next = k === "reset" && level > 1 ? p.levels[level] : null, c = used[cid(k)]; payKey = k;
       const lens = Object.keys(p.levels || {}).length > 0, offer = ((k === "reset" && !next) || k === "hw") && !(c && p.coupon.noPhysio);
       $("[data-p-len]", payDlg).hidden = !lens;
       if (lens) $$("input[name=p-level]", payDlg).forEach((r) => { r.checked = +r.value === level; $(`[data-l="${r.value}"]`, payDlg).textContent = r.value === "1" ? p.price : p.levels[r.value].price; });
-      $("[data-p-new]", payDlg).hidden = !!next; $("[data-p-gate]", payDlg).hidden = !next; done.checked = false; doneErr("");
+      $("[data-p-new]", payDlg).hidden = !!next; $("[data-p-gate]", payDlg).hidden = !next; if (+done.dataset.l !== level) done.checked = false; done.dataset.l = level; doneErr("");
       if (next) $("[data-p-done]", payDlg).textContent = `I've finished Level ${level - 1} with Agrim, and we've done the review.`;
       $("[data-p-opt]", payDlg).hidden = !offer;
       $("[data-p-name]", payDlg).textContent = p.name;
@@ -579,15 +579,15 @@
         bt: "3 months, one to one with me, to lose weight and gain muscle. Your own food and workout plans, a 20-minute progress call every week, and a check-in Monday to Friday. Best if you're intermediate or advanced and have transformed yourself before.",
         consult: "One video call with me, 45 to 55 minutes.",
       }[k];
-      const rows = [["You get", get], [k === "consult" ? "When" : k === "bt" ? "You start" : "You start on", when], ["Price", next ? `${next.price}, one payment for Level ${level}` : c ? `${c.price}, one payment. The full price is ${p.price}, and your code takes off ${c.off}.` : `${p.price}, one payment${k === "reset" ? " for Level 1. Nothing more to pay unless you choose Level 2 later." : ""}`], ["If you cancel", ""]];
+      const rows = [["You get", get], [k === "consult" ? "When" : k === "bt" ? "You start" : "You start on", when], ["Price", next && !c ? `${next.price}, one payment for Level ${level}` : c ? `${c.price}, one payment. The full price is ${(next || p).price}, and your code takes off ${c.off}.` : `${p.price}, one payment${k === "reset" ? " for Level 1. Nothing more to pay unless you choose Level 2 later." : ""}`], ["If you cancel", ""]];
       $("[data-p-terms]", payDlg).replaceChildren(...rows.flatMap(([t, v]) => {
         const a = document.createElement("dt"), b = document.createElement("dd"); a.textContent = t; b.textContent = v;
         if (t === "If you cancel") b.innerHTML = 'Full refund within 24 hours of your payment. After that, no refund. <a href="refunds.html">Read the refund terms</a>';
         return [a, b];
       }));
-      $("[data-p-label]", payDlg).textContent = (next && !next.payUrl) || p.ask ? "Get the payment link on WhatsApp" : `Pay ${(next || c || p).price} on Razorpay`;
-      $("[data-p-go]", payDlg).href = next ? next.payUrl || wa(`Hi Agrim, I've finished Level ${level - 1} of the Lifestyle Reset and I'd like to join Level ${level} (${next.months} months, ${next.price}). Please send me the payment link.`) : c ? c.pay : p.pay;
-      setCpn(cpPay, k); if (next) cpPay.hidden = true;
+      $("[data-p-label]", payDlg).textContent = (next && !c && !next.payUrl) || p.ask ? "Get the payment link on WhatsApp" : `Pay ${(c || next || p).price} on Razorpay`;
+      $("[data-p-go]", payDlg).href = c ? c.pay : next ? next.payUrl || wa(`Hi Agrim, I've finished Level ${level - 1} of the Lifestyle Reset and I'd like to join Level ${level} (${next.months} months, ${next.price}). Please send me the payment link.`) : p.pay;
+      setCpn(cpPay, cid(k));
     };
     const openPay = (k) => { fillPay(k); swap(payDlg); track("BeforeYouPay", k); };
     $("[data-p-len]", payDlg).addEventListener("change", (e) => { level = +e.target.value; fillPay("reset"); });

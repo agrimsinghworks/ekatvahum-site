@@ -46,9 +46,10 @@ window.EKAT = {
     // LEVELS 2 AND 3. Level 1 is the price and payUrl above. Each level has 10 sessions.
     // The site asks people to confirm they finished the level before.
     // While payUrl is empty, the button asks for the payment link on WhatsApp. Paste the Razorpay link to take payment directly.
-    // Coupon codes work only with Level 1. The FAQ in programmes.html also names these prices.
+    // A coupon line here works like the one above, for that level only. Level 2's code works once: its Razorpay page has 1 unit.
+    // After it is used, set coupon: null. The FAQ in programmes.html also names these prices.
     levels: {
-      2: { payUrl: "https://rzp.io/rzp/ekatvahum-reset-4-months", price: "₹28,000", months: 4, adds: "Everything in Level 1, plus yoga therapy to understand your nervous system and calm it" },
+      2: { payUrl: "https://rzp.io/rzp/ekatvahum-reset-4-months", price: "₹28,000", months: 4, adds: "Everything in Level 1, plus yoga therapy to understand your nervous system and calm it", coupon: { check: "86d982d22616f386", price: "₹20,000", off: "₹8,000" } },
       3: { payUrl: "https://rzp.io/rzp/ekatvahum-reset-6-months", price: "₹35,000", months: 6, adds: "Everything in Levels 1 and 2, plus understanding your stress, managing it and using it well" },
     },
   },
